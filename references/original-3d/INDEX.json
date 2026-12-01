@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "source": "SRC-002",
+  "retrieved": "2026-12-01",
+  "preferenceSource": "SRC-010",
+  "note": "Images originales retrouvées dans la conversation. Préférence pour la direction 3D confirmée, sans validation individuelle ni licence de réutilisation présumée.",
+  "images": [
+    {
+      "id": "REF-3D-01",
+      "path": "references/original-3d/ref-01.jpg",
+      "alt": "Shangdi NEO, China by BEIJING CCI ARCHITECTURAL DESIGN CO.,LTD -  谷德设计网",
+      "sourceUrl": "https://images.openai.com/static-rsc-4/lelCn5VJd6hKS8k-ImRucnuWO4rMHLViZLOKRo1cvlSbM6x9_p9eNf_KH7Ad_McA9I3TJbByGGI1pvekNezAfPsjEyzJLGWIkpYVKOSPjukegYxJorwx5z2mQjkni4eUal5A-5mHNVO0-DAQXd4mE2zfopn1snqN7lN1Yhfp8kg?purpose=inline",
+      "group": "éclatés techniques"
+    },
+    {
+      "id": "REF-3D-02",
+      "path": "references/original-3d/ref-02.jpg",
+      "alt": "“爆炸图”——工业设计加分项！-优概念",
+      "sourceUrl": "https://images.openai.com/static-rsc-4/kwW6RcasLcTzsvM-xhk9ck_198Ae03uCaSg-3viS-g757ydZwSmF8ODc9D6Q4qB5iO4cKQ-2f18vCH0Dyp1w8mtnir8DHWAW5VkIoOu_Eh7wdaULT1L0Qg3SiWW-jHXPNu-EPkoad62-WhCKxdQqyz1HYqNWDORggkdbqqZ0o9k?purpose=inline",
+      "group": "éclatés techniques"
+    },
+    {
+      "id": "REF-3D-03",
+      "path": "references/original-3d/ref-03.jpg",
+      "alt": "AI Ergonomic Office Chair with Massage | HBADA X7 Prestige",
+      "sourceUrl": "https://images.openai.com/static-rsc-4/k4uDXZfILAItOmmGV71d74fozsw1QqPD03WKDIN5ouqOaVxLsAHxmFCsLKNvMemKyMb_7J0K83CnxdFhTeda-cd6j3R0G-tTGzGPzNCDrL1DUXXtcbFCR5i_hABYbuX2sojuiueu7duWw8k4EJnLbGIqENni7sHhmJ7faM4Qkf0?purpose=inline",
+      "group": "éclatés techniques"
+    },
+    {
+      "id": "REF-3D-04",
+      "path": "references/original-3d/ref-04.jpg",
+      "alt": "Lancer Tech Consulting | Placement, Staffing & Career Consulting",
+      "sourceUrl": "https://images.openai.com/static-rsc-4/DiwbvkwV9B2CNMI4a39ovdb0rBlpKNy8txYt6cP5NrSJcsVYRiLhmytonL_CZeO2lCzcCX3PuZhCHdB9dRZgSijYRireeHSHQhlkAzgDok80go-ccVT6EHHBI9t3bNVcA1-QZALfEJLDlLBXkl8VFX0QJgZSrEK7yUpYekDwQ1g?purpose=inline",
+      "group": "entreprises miniatures"
+    },
+    {
+      "id": "REF-3D-05",
+      "path": "references/original-3d/ref-05.jpg",
+      "alt": "INFERSTELLEN - Rendering Odd Things into Beautiful Chaos",
+      "sourceUrl": "https://images.openai.com/static-rsc-4/0wuLLEbax5lhuuUIlV5DXQwiNVBOERQ8dwsqAB8zliqeATxAJMZUxoAXj32galKGWPzOQxpX7vKSXYKRnUIWQbHaL03uq4nCIrhoXeoM4j9KjDNaxv7pO0z4kTOI0RD_ZlqdKLeseM1AeyhPti2RFZokipKiWwfMIro0Mmy4UTY?purpose=inline",
+      "group": "entreprises miniatures"
+    },
+    {
+      "id": "REF-3D-06",
+      "path": "references/original-3d/ref-06.jpg",
+      "alt": "Лучшие агентства digital-маркетинга в 2025 году: кого выбрать для продвижения",
+      "sourceUrl": "https://images.openai.com/static-rsc-4/G3n-wrooPXOiH8mklVIhBNbOpiu2hhGFwaJhDGtwzhT30C4vuYZgcEo7VWo0fgf05Gn1S1ONmTvSJOz-8lnfLVqsTMw-dNMf0CbMYlUfROma7beiVNSjJ5judle0JmyjF3UDOxIobYoI5g1tg0JJqB_X_qEh45EYr0ljseEn1bo?purpose=inline",
+      "group": "entreprises miniatures"
+    },
+    {
+      "id": "REF-3D-07",
+      "path": "references/original-3d/ref-07.jpg",
+      "alt": "Financial data visualized as colorful 3d bar graphs inside glass cubes",
+      "sourceUrl": "https://images.openai.com/static-rsc-4/ZwfgvlKvXosOkOTm6FgOAjDyrFtljJw_1BTsenG4aFPVXb7ncL_t3hb44b_1MA2-SfAk6m_UTMQ7T2_o4cQ9fum9c8yx0OzcAFNjZUNXHmv6VY_M4z6yzTLxqWZxnDCfL_MjkC89CnzHxVOp6yS8j33I7wJ4nwdq9DnTxSolOABEKqUGB40QEepw7F5ss_09?purpose=inline",
+      "group": "données et flux"
+    },
+    {
+      "id": "REF-3D-08",
+      "path": "references/original-3d/ref-08.jpg",
+      "alt": "Elantis.ai - Enterprise Digital Solutions",
+      "sourceUrl": "https://images.openai.com/static-rsc-4/q8X2rcOaZqW29y4HIIgJ_B2CziqmfHq97HN0cNkWaQ_eRoqPus7OffvpaXgEUTdVt7F4F4n5IMTrBG49GSpnBZPbbxa_NeZjxoH3mGdJVbgqvuuQsKK6nkOCI9Z4WfBrSgmgOX1q5FABR3f7DTctyR5zYSMrA3RxDaiAEf0SCC4?purpose=inline",
+      "group": "données et flux"
+    },
+    {
+      "id": "REF-3D-09",
+      "path": "references/original-3d/ref-09.jpg",
+      "alt": "SoftBank's Infrastructure Play Reveals the New AI Power Dynamic | Deal Box",
+      "sourceUrl": "https://images.openai.com/static-rsc-4/TptzoNjys7U6154VwZhJKwqwbxu2xPBuSmx-zyxeoelzm5KaX1POUEpORdW8ZwDAtb8gejyWbL5c2mJ-yaDNK67SlP4n9n2KmmMJMvcfS-2LdJb2Q2d3-SD4iyfXb7Jkt--X_J3ZSxnItmVAzH9RJw-yzAQZgeNaZ6tJHPwTjow?purpose=inline",
+      "group": "données et flux"
+    },
+    {
+      "id": "REF-3D-10",
+      "path": "references/original-3d/ref-10.jpg",
+      "alt": "Microsoft by the Numbers - Awwwards SOTD",
+      "sourceUrl": "https://images.openai.com/static-rsc-4/6-UcLl-x_yrU8ujZWp1_heVlQHkO5cKT5tDEZ15uIvCJVgI6nl2gm4hj4EMmTNJx_nHLteANIP560gyuZdE-bM9fWyeT1hjlAAobmtNJ52XMkLN52txEYc0jkkfEBWzaaUL9zSBUjOjQr4gEcG-fR-VjuUJ6WxQ-3UxhZz3GGX4?purpose=inline",
+      "group": "interfaces immersives"
+    },
+    {
+      "id": "REF-3D-11",
+      "path": "references/original-3d/ref-11.jpg",
+      "alt": "Digital Storytelling in Web Design: 3D & Interactive Guide",
+      "sourceUrl": "https://images.openai.com/static-rsc-4/xeRYpFTcLDVLNnRVzbSGsGxb5lOFjIQfGL27qjrtlmRT54XO4ed6jIp9_BrrsNa0rOUu909Ne7sqlsr-HaJ1JZL6ai9i4GNvNYe9f9Z6NqxNQvpSXwZMtKu50zykD_16xBiYbuFDMz4y7oHdFfb1C4LPQIy3pD7KtLgcfI_ih3I?purpose=inline",
+      "group": "interfaces immersives"
+    },
+    {
+      "id": "REF-3D-12",
+      "path": "references/original-3d/ref-12.jpg",
+      "alt": "Top Sites Of The Month That You Must See — April.2024 – Orpetron",
+      "sourceUrl": "https://images.openai.com/static-rsc-4/a0HuF58FgA6JghbqvcjQWnpJ1uMrxbh9lpmD1xPAZdix2vSHQTnQcV1HONoVl-zS7fu-0PYxJ-UTm0WXq6nXPGrthPNiZ-x9EvhzGoWfmotqp8-nsZQLbPHEZzUFceh5VRtWj6hK7WcC9YVOqoZEULWpJ4gAXmR78vTTmlCXL_g?purpose=inline",
+      "group": "interfaces immersives"
+    }
+  ]
+}

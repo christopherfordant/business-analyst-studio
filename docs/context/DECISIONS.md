@@ -22,3 +22,4 @@ Une décision proposée ne devient validée qu'avec une preuve d'accord utilisat
 | DEC-017 | Choix opérationnel réversible | A/Récit éditorial par défaut et B/Atelier interactif ; même logique/données. Ne pas les présenter comme deux frameworks validés. |
 | DEC-018 | Choix opérationnel observé | Gemini 3.8 Flash sélectionné dans Emergent ; modèle actif de Codex inchangé. Aucun réglage d'effort exposé ni gain de coût/tokens mesuré. |
 | DEC-019 | Décision validée par demande utilisateur | AGENTS.md porte le protocole senior ; CLAUDE.md y renvoie. Autonomie, preuves, contexte et absence de dépenses non autorisées, SRC-009. |
+| DEC-020 | Préférence validée par utilisateur | Direction 3D riche des références originales préférée à la maquette Emergent actuelle. La demande présente porte sur leur réaffichage ; ne pas lancer de nouvelle génération sans demande. Sélection individuelle et droits restent à préciser. |

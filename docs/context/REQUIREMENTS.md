@@ -26,5 +26,6 @@
 | REQ-021 | Demande utilisateur | Comparateur exploratoire dans Emergent avec deux variantes ; aucune option C | SRC-007/SRC-008 ; TASK-008 ; critères PAC |
 | REQ-022 | Demande utilisateur | Formaliser le protocole senior dans les instructions des agents | SRC-009 ; TASK-009 ; AGENTS.md partagé par CLAUDE.md |
 | REQ-023 | Demande utilisateur | Aucun achat ou action irréversible sans accord ; autonomie sur tâches autorisées et réversibles | SRC-009 ; protocole et limites du prototype |
+| REQ-024 | Préférence utilisateur confirmée | Revenir à la direction 3D des images originales de la conversation ; les réafficher avant la suite | SRC-010 ; references/original-3d/INDEX.json ; TASK-007 |
 
 Catalogue détaillé d'animations, liste de technologies à comparer et livrables d'architecture : intentions du cadrage historique SRC-002 ; différés aux tâches correspondantes, sans sélection ni installation implicite.

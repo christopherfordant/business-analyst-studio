@@ -1,6 +1,7 @@
 # Comparaison des maquettes — prototype Emergent
 Preview : https://analyse-sinistre--0juzdt2a.preview.emergentagent.com/
 Un projet, sélecteur A/Récit et B/Atelier ; aucune option C. Comparaison UX, pas certification de Next.js ou Vite. Direction artistique exploratoire, sans fidélité à des références artistiques validées.
+Mise à jour utilisateur SRC-010 : préférence pour les scènes 3D des images originales, retrouvées dans references/original-3d/INDEX.json. Les deux maquettes actuelles ne sont pas retenues comme direction artistique approuvée.
 
 | Critère observé | A · Récit | B · Atelier |
 |---|---|---|

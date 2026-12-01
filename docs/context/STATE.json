@@ -1,13 +1,13 @@
 {
     "schema_version":  1,
-    "phase":  "PROTOTYPE-01",
-    "task_id":  "TASK-008",
-    "status":  "prototype_verified_awaiting_visual_choice",
+    "phase":  "PHASE-07",
+    "task_id":  "TASK-007",
+    "status":  "original_references_retrieved_analysis_pending",
     "owner":  null,
     "lock":  null,
-    "last_checkpoint":  "PROTOTYPE-01",
+    "last_checkpoint":  "REFERENCES-01",
     "next_task":  "TASK-007",
-    "next_action":  "Revue visuelle A/Récit et B/Atelier ; retenir une direction puis reprendre TASK-007 sans considérer les stacks de production validées.",
+    "next_action":  "Réafficher les douze originaux puis cadrer les scènes 3D prioritaires sur demande ; aucune génération supplémentaire.",
     "next_phase_authorized":  true,
     "updated":  "2026-12-01",
     "completed_checkpoints":  [

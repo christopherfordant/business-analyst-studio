@@ -32,12 +32,12 @@
                       },
                       {
                           "path":  "docs/context/DECISIONS.md",
-                          "version":  4,
+                          "version":  5,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "docs/context/REQUIREMENTS.md",
-                          "version":  4,
+                          "version":  5,
                           "load":  "selon tâche"
                       },
                       {
@@ -47,22 +47,22 @@
                       },
                       {
                           "path":  "docs/context/OPEN_QUESTIONS.md",
-                          "version":  3,
+                          "version":  4,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "docs/context/CHANGELOG.md",
-                          "version":  4,
+                          "version":  5,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "docs/tasks/INDEX.md",
-                          "version":  4,
+                          "version":  5,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "references/README.md",
-                          "version":  4,
+                          "version":  5,
                           "load":  "selon tâche"
                       },
                       {
@@ -77,17 +77,17 @@
                       },
                       {
                           "path":  "docs/context/HANDOFF.md",
-                          "version":  4,
+                          "version":  5,
                           "load":  "démarrage selon agent"
                       },
                       {
                           "path":  "docs/context/MANIFEST.json",
-                          "version":  4,
+                          "version":  5,
                           "load":  "démarrage selon agent"
                       },
                       {
                           "path":  "docs/context/STATE.json",
-                          "version":  4,
+                          "version":  5,
                           "load":  "démarrage selon agent"
                       },
                       {
@@ -262,7 +262,7 @@
                       },
                       {
                           "path":  "docs/PROTOTYPE_COMPARISON.md",
-                          "version":  1,
+                          "version":  2,
                           "load":  "preuve QA et revue visuelle uniquement"
                       },
                       {
@@ -309,6 +309,71 @@
                           "path":  "artifacts/prototype-01/b-mobile-final.png",
                           "version":  1,
                           "load":  "preuve QA et revue visuelle uniquement"
+                      },
+                      {
+                          "path":  "references/original-3d/INDEX.json",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-01.jpg",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-02.jpg",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-03.jpg",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-04.jpg",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-05.jpg",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-06.jpg",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-07.jpg",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-08.jpg",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-09.jpg",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-10.jpg",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-11.jpg",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-12.jpg",
+                          "version":  1,
+                          "load":  "références artistiques TASK-007 seulement"
                       }
                   ],
     "task_context":  {
@@ -358,7 +423,8 @@
                                           "docs/ANIMATION_CATALOG.md",
                                           "docs/catalog/01-architecture.md",
                                           "docs/catalog/03-donnees-finance.md",
-                                          "docs/context/OPEN_QUESTIONS.md"
+                                          "docs/context/OPEN_QUESTIONS.md",
+                                          "references/original-3d/INDEX.json"
                                       ],
                          "TASK-008":  [
                                           "docs/EMERGENT_PROTOTYPE_BRIEF.md",
