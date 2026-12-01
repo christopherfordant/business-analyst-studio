@@ -1,0 +1,18 @@
+# Captures et traces de navigation contenant potentiellement des données personnelles
+.playwright-mcp/
+# Secrets et fichiers locaux
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+private/
+# Dépendances et sorties éventuelles
+node_modules/
+.next/
+dist/
+coverage/
+*.log
+.DS_Store
+Thumbs.db

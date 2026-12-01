@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "project": "Business Analyst Studio",
+  "updated": "2026-12-01",
+  "startup": [
+    "AGENTS.md ou CLAUDE.md",
+    "docs/context/MANIFEST.json",
+    "docs/context/STATE.json",
+    "docs/context/HANDOFF.md"
+  ],
+  "loading_policy": "Lire uniquement les fichiers pertinents ; source longue à charger seulement pour lever une ambiguïté.",
+  "documents": [
+    {
+      "path": "AGENTS.md",
+      "version": 1,
+      "load": "démarrage selon agent"
+    },
+    {
+      "path": "CLAUDE.md",
+      "version": 1,
+      "load": "démarrage selon agent"
+    },
+    {
+      "path": ".gitignore",
+      "version": 1,
+      "load": "selon tâche"
+    },
+    {
+      "path": "docs/context/PROJECT.md",
+      "version": 1,
+      "load": "selon tâche"
+    },
+    {
+      "path": "docs/context/DECISIONS.md",
+      "version": 1,
+      "load": "selon tâche"
+    },
+    {
+      "path": "docs/context/REQUIREMENTS.md",
+      "version": 1,
+      "load": "selon tâche"
+    },
+    {
+      "path": "docs/context/SECURITY_POLICY.md",
+      "version": 1,
+      "load": "selon tâche"
+    },
+    {
+      "path": "docs/context/OPEN_QUESTIONS.md",
+      "version": 1,
+      "load": "selon tâche"
+    },
+    {
+      "path": "docs/context/CHANGELOG.md",
+      "version": 1,
+      "load": "selon tâche"
+    },
+    {
+      "path": "docs/tasks/INDEX.md",
+      "version": 1,
+      "load": "selon tâche"
+    },
+    {
+      "path": "references/README.md",
+      "version": 1,
+      "load": "selon tâche"
+    },
+    {
+      "path": "references/PHASE_01_SOURCE.md",
+      "version": 1,
+      "load": "sur ambiguïté uniquement"
+    },
+    {
+      "path": "docs/tasks/PHASE_01.md",
+      "version": 1,
+      "load": "selon tâche"
+    },
+    {
+      "path": "docs/context/HANDOFF.md",
+      "version": 1,
+      "load": "démarrage selon agent"
+    },
+    {
+      "path": "docs/context/MANIFEST.json",
+      "version": 1,
+      "load": "démarrage selon agent"
+    },
+    {
+      "path": "docs/context/STATE.json",
+      "version": 1,
+      "load": "démarrage selon agent"
+    }
+  ],
+  "task_context": {
+    "TASK-001": [
+      "references/PHASE_01_SOURCE.md",
+      "docs/tasks/PHASE_01.md",
+      "docs/context/REQUIREMENTS.md"
+    ],
+    "TASK-002": [
+      "docs/context/SECURITY_POLICY.md",
+      "docs/context/OPEN_QUESTIONS.md",
+      "docs/context/PROJECT.md"
+    ]
+  }
+}
