@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "status": "proposal",
+  "source": "SRC-002",
+  "count": 35,
+  "entries": [
+    {
+      "id": "VIS-001",
+      "title": "Architecture métier en éclaté",
+      "document": "docs/catalog/01-architecture.md",
+      "anchor": "vis-001",
+      "criterion_id": "VAC-001",
+      "contract_kind": "3d-exploded",
+      "priority_proposal": "prototype"
+    },
+    {
+      "id": "VIS-002",
+      "title": "Entreprise miniature en 3D",
+      "document": "docs/catalog/01-architecture.md",
+      "anchor": "vis-002",
+      "criterion_id": "VAC-002",
+      "contract_kind": "miniature",
+      "priority_proposal": "prototype"
+    },
+    {
+      "id": "VIS-003",
+      "title": "Architecture SI interactive",
+      "document": "docs/catalog/01-architecture.md",
+      "anchor": "vis-003",
+      "criterion_id": "VAC-003",
+      "contract_kind": "graph",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-004",
+      "title": "Radiographie des couches applicatives",
+      "document": "docs/catalog/01-architecture.md",
+      "anchor": "vis-004",
+      "criterion_id": "VAC-004",
+      "contract_kind": "layers",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-005",
+      "title": "Analyse des dépendances",
+      "document": "docs/catalog/01-architecture.md",
+      "anchor": "vis-005",
+      "criterion_id": "VAC-005",
+      "contract_kind": "graph",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-006",
+      "title": "Gouvernance et traçabilité des données",
+      "document": "docs/catalog/01-architecture.md",
+      "anchor": "vis-006",
+      "criterion_id": "VAC-006",
+      "contract_kind": "lineage",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-007",
+      "title": "Simulation de migration informatique",
+      "document": "docs/catalog/01-architecture.md",
+      "anchor": "vis-007",
+      "criterion_id": "VAC-007",
+      "contract_kind": "migration",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-008",
+      "title": "Parcours client animé",
+      "document": "docs/catalog/02-processus.md",
+      "anchor": "vis-008",
+      "criterion_id": "VAC-008",
+      "contract_kind": "journey",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-009",
+      "title": "BPMN vivant",
+      "document": "docs/catalog/02-processus.md",
+      "anchor": "vis-009",
+      "criterion_id": "VAC-009",
+      "contract_kind": "process",
+      "priority_proposal": "candidate"
+    },
+    {
+      "id": "VIS-010",
+      "title": "Simulation de files d'attente",
+      "document": "docs/catalog/02-processus.md",
+      "anchor": "vis-010",
+      "criterion_id": "VAC-010",
+      "contract_kind": "queue",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-011",
+      "title": "Détection des goulots d'étranglement",
+      "document": "docs/catalog/02-processus.md",
+      "anchor": "vis-011",
+      "criterion_id": "VAC-011",
+      "contract_kind": "bottleneck",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-012",
+      "title": "Transformation AS-IS / TO-BE",
+      "document": "docs/catalog/02-processus.md",
+      "anchor": "vis-012",
+      "criterion_id": "VAC-012",
+      "contract_kind": "comparison",
+      "priority_proposal": "candidate"
+    },
+    {
+      "id": "VIS-013",
+      "title": "Process Mining",
+      "document": "docs/catalog/02-processus.md",
+      "anchor": "vis-013",
+      "criterion_id": "VAC-013",
+      "contract_kind": "event-log",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-014",
+      "title": "Replay historique",
+      "document": "docs/catalog/02-processus.md",
+      "anchor": "vis-014",
+      "criterion_id": "VAC-014",
+      "contract_kind": "replay",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-015",
+      "title": "Flux de données animés",
+      "document": "docs/catalog/03-donnees-finance.md",
+      "anchor": "vis-015",
+      "criterion_id": "VAC-015",
+      "contract_kind": "flow",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-016",
+      "title": "Diagrammes de Sankey",
+      "document": "docs/catalog/03-donnees-finance.md",
+      "anchor": "vis-016",
+      "criterion_id": "VAC-016",
+      "contract_kind": "sankey",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-017",
+      "title": "Diagrammes de Pareto",
+      "document": "docs/catalog/03-donnees-finance.md",
+      "anchor": "vis-017",
+      "criterion_id": "VAC-017",
+      "contract_kind": "pareto",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-018",
+      "title": "Décomposition des coûts en blocs 3D",
+      "document": "docs/catalog/03-donnees-finance.md",
+      "anchor": "vis-018",
+      "criterion_id": "VAC-018",
+      "contract_kind": "cost-blocks",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-019",
+      "title": "Cascades budgétaires",
+      "document": "docs/catalog/03-donnees-finance.md",
+      "anchor": "vis-019",
+      "criterion_id": "VAC-019",
+      "contract_kind": "waterfall",
+      "priority_proposal": "prototype"
+    },
+    {
+      "id": "VIS-020",
+      "title": "Indicateurs KPI animés",
+      "document": "docs/catalog/03-donnees-finance.md",
+      "anchor": "vis-020",
+      "criterion_id": "VAC-020",
+      "contract_kind": "kpi",
+      "priority_proposal": "candidate"
+    },
+    {
+      "id": "VIS-021",
+      "title": "Simulations de rentabilité",
+      "document": "docs/catalog/03-donnees-finance.md",
+      "anchor": "vis-021",
+      "criterion_id": "VAC-021",
+      "contract_kind": "value-simulation",
+      "priority_proposal": "candidate"
+    },
+    {
+      "id": "VIS-022",
+      "title": "Diagrammes d'Ishikawa",
+      "document": "docs/catalog/04-decision.md",
+      "anchor": "vis-022",
+      "criterion_id": "VAC-022",
+      "contract_kind": "causes",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-023",
+      "title": "Matrices de risques interactives",
+      "document": "docs/catalog/04-decision.md",
+      "anchor": "vis-023",
+      "criterion_id": "VAC-023",
+      "contract_kind": "risk-matrix",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-024",
+      "title": "Matrices de priorisation",
+      "document": "docs/catalog/04-decision.md",
+      "anchor": "vis-024",
+      "criterion_id": "VAC-024",
+      "contract_kind": "prioritization",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-025",
+      "title": "Arbres de décision",
+      "document": "docs/catalog/04-decision.md",
+      "anchor": "vis-025",
+      "criterion_id": "VAC-025",
+      "contract_kind": "decision-tree",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-026",
+      "title": "Roadmaps interactives",
+      "document": "docs/catalog/04-decision.md",
+      "anchor": "vis-026",
+      "criterion_id": "VAC-026",
+      "contract_kind": "roadmap",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-027",
+      "title": "Analyses de sensibilité",
+      "document": "docs/catalog/04-decision.md",
+      "anchor": "vis-027",
+      "criterion_id": "VAC-027",
+      "contract_kind": "sensitivity",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-028",
+      "title": "Comparateurs de scénarios",
+      "document": "docs/catalog/04-decision.md",
+      "anchor": "vis-028",
+      "criterion_id": "VAC-028",
+      "contract_kind": "comparison",
+      "priority_proposal": "candidate"
+    },
+    {
+      "id": "VIS-029",
+      "title": "Cartographies géographiques en relief",
+      "document": "docs/catalog/05-simulations.md",
+      "anchor": "vis-029",
+      "criterion_id": "VAC-029",
+      "contract_kind": "map",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-030",
+      "title": "Simulations Monte-Carlo",
+      "document": "docs/catalog/05-simulations.md",
+      "anchor": "vis-030",
+      "criterion_id": "VAC-030",
+      "contract_kind": "monte-carlo",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-031",
+      "title": "Digital Twins métier",
+      "document": "docs/catalog/05-simulations.md",
+      "anchor": "vis-031",
+      "criterion_id": "VAC-031",
+      "contract_kind": "digital-twin",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-032",
+      "title": "Effets domino organisationnels",
+      "document": "docs/catalog/05-simulations.md",
+      "anchor": "vis-032",
+      "criterion_id": "VAC-032",
+      "contract_kind": "propagation",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-033",
+      "title": "Simulation de montée en charge",
+      "document": "docs/catalog/05-simulations.md",
+      "anchor": "vis-033",
+      "criterion_id": "VAC-033",
+      "contract_kind": "load-model",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-034",
+      "title": "Simulation de conduite du changement",
+      "document": "docs/catalog/05-simulations.md",
+      "anchor": "vis-034",
+      "criterion_id": "VAC-034",
+      "contract_kind": "change-model",
+      "priority_proposal": "later"
+    },
+    {
+      "id": "VIS-035",
+      "title": "Serious Games métier",
+      "document": "docs/catalog/05-simulations.md",
+      "anchor": "vis-035",
+      "criterion_id": "VAC-035",
+      "contract_kind": "serious-game",
+      "priority_proposal": "later"
+    }
+  ]
+}

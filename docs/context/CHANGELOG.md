@@ -13,3 +13,10 @@ Les preuves finales sont consignées dans docs/tasks/PHASE_01.md.
 - Spec Kit, LangGraph et GitHub Projects évalués via sources officielles ; aucune installation ni publication.
 - Cadrage fonctionnel et stratégie de tests proposés ; choix de MVP et stack toujours non validés.
 - Contrôles finaux consignés dans docs/tasks/VERIFICATION_02_04.md après exécution.
+
+## 2026-12-01 — PHASE-05 et proposition PHASE-06
+- Catalogue de 35 fiches et index sélectif, sans composants développés.
+- Comparatif d'architecture et stack, contrats et exemples synthétiques, règles de calcul et protocole de performance proposés.
+- Transmission Claude préparée ; aucun envoi à un autre agent.
+- Sources officielles consultées ; conditions de bpmn-js relevées ; conditions GSAP non conclues.
+- Vérification documentaire et arithmétique de conception dans VERIFICATION_05_06.md ; aucun benchmark produit.

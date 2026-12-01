@@ -27,17 +27,17 @@
                       },
                       {
                           "path":  "docs/context/PROJECT.md",
-                          "version":  2,
+                          "version":  3,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "docs/context/DECISIONS.md",
-                          "version":  2,
+                          "version":  3,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "docs/context/REQUIREMENTS.md",
-                          "version":  2,
+                          "version":  3,
                           "load":  "selon tâche"
                       },
                       {
@@ -47,22 +47,22 @@
                       },
                       {
                           "path":  "docs/context/OPEN_QUESTIONS.md",
-                          "version":  2,
+                          "version":  3,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "docs/context/CHANGELOG.md",
-                          "version":  2,
+                          "version":  3,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "docs/tasks/INDEX.md",
-                          "version":  2,
+                          "version":  3,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "references/README.md",
-                          "version":  2,
+                          "version":  3,
                           "load":  "selon tâche"
                       },
                       {
@@ -77,17 +77,17 @@
                       },
                       {
                           "path":  "docs/context/HANDOFF.md",
-                          "version":  2,
+                          "version":  3,
                           "load":  "démarrage selon agent"
                       },
                       {
                           "path":  "docs/context/MANIFEST.json",
-                          "version":  2,
+                          "version":  3,
                           "load":  "démarrage selon agent"
                       },
                       {
                           "path":  "docs/context/STATE.json",
-                          "version":  2,
+                          "version":  3,
                           "load":  "démarrage selon agent"
                       },
                       {
@@ -154,6 +154,96 @@
                           "path":  "docs/tasks/VERIFICATION_02_04.md",
                           "version":  1,
                           "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/ANIMATION_CATALOG.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/catalog/01-architecture.md",
+                          "version":  1,
+                          "load":  "selon famille VIS uniquement"
+                      },
+                      {
+                          "path":  "docs/catalog/02-processus.md",
+                          "version":  1,
+                          "load":  "selon famille VIS uniquement"
+                      },
+                      {
+                          "path":  "docs/catalog/03-donnees-finance.md",
+                          "version":  1,
+                          "load":  "selon famille VIS uniquement"
+                      },
+                      {
+                          "path":  "docs/catalog/04-decision.md",
+                          "version":  1,
+                          "load":  "selon famille VIS uniquement"
+                      },
+                      {
+                          "path":  "docs/catalog/05-simulations.md",
+                          "version":  1,
+                          "load":  "selon famille VIS uniquement"
+                      },
+                      {
+                          "path":  "docs/catalog/INDEX.json",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/tasks/PHASE_05.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/ARCHITECTURE.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/TECH_STACK.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/DATA_CONTRACTS.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/SIMULATION_RULES.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/PERFORMANCE.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/AGENT_COLLABORATION.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/HANDOFF_CLAUDE.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/tasks/PHASE_06.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/contracts/EXAMPLES.json",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/tasks/VERIFICATION_05_06.md",
+                          "version":  1,
+                          "load":  "preuve de checkpoint"
                       }
                   ],
     "task_context":  {
@@ -180,9 +270,29 @@
                                           "docs/context/REQUIREMENTS.md"
                                       ],
                          "TASK-005":  [
+                                          "docs/ANIMATION_CATALOG.md",
+                                          "docs/catalog/INDEX.json",
                                           "docs/PRODUCT_SCOPE.md",
-                                          "docs/context/PROJECT.md",
-                                          "references/PHASE_01_SOURCE.md",
+                                          "docs/context/REQUIREMENTS.md",
+                                          "docs/tasks/PHASE_05.md"
+                                      ],
+                         "TASK-006":  [
+                                          "docs/ARCHITECTURE.md",
+                                          "docs/TECH_STACK.md",
+                                          "docs/DATA_CONTRACTS.md",
+                                          "docs/SIMULATION_RULES.md",
+                                          "docs/contracts/EXAMPLES.json",
+                                          "docs/PERFORMANCE.md",
+                                          "docs/AGENT_COLLABORATION.md",
+                                          "docs/tasks/PHASE_06.md"
+                                      ],
+                         "TASK-007":  [
+                                          "docs/HANDOFF_CLAUDE.md",
+                                          "docs/PRODUCT_SCOPE.md",
+                                          "docs/ARCHITECTURE.md",
+                                          "docs/ANIMATION_CATALOG.md",
+                                          "docs/catalog/01-architecture.md",
+                                          "docs/catalog/03-donnees-finance.md",
                                           "docs/context/OPEN_QUESTIONS.md"
                                       ]
                      }

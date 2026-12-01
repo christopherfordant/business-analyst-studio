@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "status": "synthetic_design_examples",
+  "examples": [
+    {
+      "schemaVersion": 1,
+      "caseId": "insurance-demo",
+      "scenarioId": "process-demo",
+      "datasetVersion": "demo-v1",
+      "modelVersion": "process-illustration-v1",
+      "origin": "simulated",
+      "sourceDescription": "Processus fictif de conception, non validé BPMN 2.0.",
+      "period": "not-applicable",
+      "contractKind": "process",
+      "payload": {
+        "initialNodeId": "start",
+        "nodes": [
+          {
+            "id": "start",
+            "label": "Réception",
+            "type": "start"
+          },
+          {
+            "id": "review",
+            "label": "Instruction",
+            "type": "task"
+          },
+          {
+            "id": "end",
+            "label": "Décision",
+            "type": "end"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "start",
+            "target": "review"
+          },
+          {
+            "id": "e2",
+            "source": "review",
+            "target": "end"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "caseId": "insurance-demo",
+      "scenarioId": "value-base",
+      "datasetVersion": "demo-v1",
+      "modelVersion": "value-model-v1",
+      "origin": "simulated",
+      "sourceDescription": "Hypothèses fictives, aucune économie client mesurée.",
+      "period": "one-model-month",
+      "contractKind": "value-simulation",
+      "payload": {
+        "monthlyVolume": 100,
+        "baselineMinutes": 30,
+        "targetMinutes": 24,
+        "hourlyCostEur": 30,
+        "monthlyOperatingCostEur": 100,
+        "setupCostEur": 1000,
+        "cashRealizationRate": 0,
+        "horizonMonths": 12
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "caseId": "insurance-demo",
+      "scenarioId": "value-hypothesis",
+      "datasetVersion": "demo-v1",
+      "modelVersion": "value-model-v1",
+      "origin": "simulated",
+      "sourceDescription": "Variante fictive, réalisation de 100 % supposée et non démontrée.",
+      "period": "one-model-month",
+      "contractKind": "value-simulation",
+      "payload": {
+        "monthlyVolume": 100,
+        "baselineMinutes": 30,
+        "targetMinutes": 24,
+        "hourlyCostEur": 30,
+        "monthlyOperatingCostEur": 100,
+        "setupCostEur": 1000,
+        "cashRealizationRate": 1,
+        "horizonMonths": 12
+      }
+    }
+  ]
+}

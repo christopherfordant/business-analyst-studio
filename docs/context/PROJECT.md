@@ -1,5 +1,5 @@
 # Business Analyst Studio
-Version : 2. Sources : SRC-001 à SRC-005.
+Version : 3. Sources : SRC-001 à SRC-006.
 
 ## Vision déclarée
 Portfolio professionnel interactif de Business Analyst, présentation de cas métier, bibliothèque de visualisations premium, Data Storytelling et simulations d'aide à la décision. Une évolution SaaS est une ambition ultérieure, pas le périmètre actuel.
@@ -18,3 +18,4 @@ Les images SRC-003 et SRC-004 sont des références de méthode à consulter ava
 ## Intentions à cadrer ultérieurement
 Cinq cas évoqués : assurance/sinistres, restauration/scoring, pizzeria/commandes téléphoniques, GetYourMentor/marketplace sportive, bâtiment/coûts et délais. Trois lectures : recruteur (trois minutes), décideur et expert.
 Le MVP assurance et les trois prototypes visuels sont des recommandations de la conversation à valider.
+Le catalogue des 35 visualisations est proposé dans ANIMATION_CATALOG ; architecture et contrats sont proposés dans ARCHITECTURE et DATA_CONTRACTS. Le simulateur distingue capacité, valeur et gain monétaire hypothétique. Ces documents ne constituent pas une approbation de stack ou de périmètre.

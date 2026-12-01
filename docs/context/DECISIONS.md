@@ -14,3 +14,7 @@ Une décision proposée ne devient validée qu'avec une preuve d'accord utilisat
 | DEC-009 | Choix opérationnel réversible | Spec Kit et LangGraph différés ; principes de spécification appliqués manuellement. Aucun besoin d'installation démontré. |
 | DEC-010 | Choix opérationnel réversible | GitHub Projects préparé localement ; aucune destination distante connue ou ajoutée. |
 | DEC-011 | Décision validée par demande utilisateur | Sobriété du contexte, préférence modèle économique et effort faible quand configurables ; aucun changement du modèle actif revendiqué. |
+| DEC-012 | Proposition | Catalogue complet de 35 fiches ; 5 candidats de première tranche, 3 prototypes et 27 extensions ; aucune sélection approuvée. |
+| DEC-013 | Proposition | Architecture statique orientée contenu et calculs locaux ; préférence Next.js, alternative Vite ; choix utilisateur requis avant installation. |
+| DEC-014 | Proposition | Séparer capacité libérée, valeur théorique et traduction monétaire ; taux de référence nul sans preuve de réalisation. |
+| DEC-015 | Proposition | Contrats versionnés et domaine pur ; charger les adaptateurs visuels selon besoin et fournir une alternative légère. |

@@ -19,7 +19,9 @@
 | REQ-014 | Déclaration de vision | Visualisations réutilisables alimentées par des données structurées ; origine réelle/simulée/estimée/proxy explicite | SRC-002 ; contrats futurs à définir |
 | REQ-015 | Demande utilisateur | Consulter les deux images et leurs informations avant chaque lot de tests, régression ou optimisation | SRC-003 à SRC-005 ; ANALYSIS_GUIDE et rapport de vérification |
 | REQ-016 | Demande utilisateur | Privilégier modèle/effort sobres quand configurables ; escalader seulement si nécessaire | EXECUTION_POLICY ; ne pas revendiquer de changement non réalisé |
-| REQ-017 | Demande utilisateur | Continuer proprement les étapes avec les skills pertinents et checkpoints | SRC-005 ; TASK-002 à TASK-004 |
+| REQ-017 | Demande utilisateur | Continuer proprement les étapes avec les skills pertinents et checkpoints | SRC-005 puis SRC-006 ; TASK-002 à TASK-006 |
 | REQ-018 | Permission conditionnelle | Utiliser Spec Kit, LangGraph et GitHub Projects si besoin démontré | Évaluation dans SKILLS_AND_MCP ; aucun usage obligatoire |
+| REQ-019 | Déclinaison proposée de la vision | Catalogue des 35 visualisations : besoin, données, interaction, invariant et alternative | TASK-005 ; VIS-001 à VIS-035 ; critères VAC associés |
+| REQ-020 | Déclinaison proposée de la vision | Architecture, contrats et calculs séparés du rendu, avec unités et limites | TASK-006 ; ARCHITECTURE, DATA_CONTRACTS, SIMULATION_RULES |
 
 Catalogue détaillé d'animations, liste de technologies à comparer et livrables d'architecture : intentions du cadrage historique SRC-002 ; différés aux tâches correspondantes, sans sélection ni installation implicite.
