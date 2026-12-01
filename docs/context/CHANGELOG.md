@@ -6,3 +6,10 @@
 - Mémoire documentaire, exigences, décisions, index, audit et procédure de reprise créés.
 - Aucun développement applicatif ni dépendance.
 Les preuves finales sont consignées dans docs/tasks/PHASE_01.md.
+
+## 2026-12-01 — poursuite PHASE-02 à PHASE-04
+- Autorisation de poursuivre reçue ; préférence d'économie et images de méthode persistées.
+- Audit documentaire de sécurité et inventaire des skills/outils rédigés avec limites explicites.
+- Spec Kit, LangGraph et GitHub Projects évalués via sources officielles ; aucune installation ni publication.
+- Cadrage fonctionnel et stratégie de tests proposés ; choix de MVP et stack toujours non validés.
+- Contrôles finaux consignés dans docs/tasks/VERIFICATION_02_04.md après exécution.

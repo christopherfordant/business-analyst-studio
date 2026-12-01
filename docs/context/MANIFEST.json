@@ -1,106 +1,189 @@
 {
-  "schema_version": 1,
-  "project": "Business Analyst Studio",
-  "updated": "2026-12-01",
-  "startup": [
-    "AGENTS.md ou CLAUDE.md",
-    "docs/context/MANIFEST.json",
-    "docs/context/STATE.json",
-    "docs/context/HANDOFF.md"
-  ],
-  "loading_policy": "Lire uniquement les fichiers pertinents ; source longue à charger seulement pour lever une ambiguïté.",
-  "documents": [
-    {
-      "path": "AGENTS.md",
-      "version": 1,
-      "load": "démarrage selon agent"
-    },
-    {
-      "path": "CLAUDE.md",
-      "version": 1,
-      "load": "démarrage selon agent"
-    },
-    {
-      "path": ".gitignore",
-      "version": 1,
-      "load": "selon tâche"
-    },
-    {
-      "path": "docs/context/PROJECT.md",
-      "version": 1,
-      "load": "selon tâche"
-    },
-    {
-      "path": "docs/context/DECISIONS.md",
-      "version": 1,
-      "load": "selon tâche"
-    },
-    {
-      "path": "docs/context/REQUIREMENTS.md",
-      "version": 1,
-      "load": "selon tâche"
-    },
-    {
-      "path": "docs/context/SECURITY_POLICY.md",
-      "version": 1,
-      "load": "selon tâche"
-    },
-    {
-      "path": "docs/context/OPEN_QUESTIONS.md",
-      "version": 1,
-      "load": "selon tâche"
-    },
-    {
-      "path": "docs/context/CHANGELOG.md",
-      "version": 1,
-      "load": "selon tâche"
-    },
-    {
-      "path": "docs/tasks/INDEX.md",
-      "version": 1,
-      "load": "selon tâche"
-    },
-    {
-      "path": "references/README.md",
-      "version": 1,
-      "load": "selon tâche"
-    },
-    {
-      "path": "references/PHASE_01_SOURCE.md",
-      "version": 1,
-      "load": "sur ambiguïté uniquement"
-    },
-    {
-      "path": "docs/tasks/PHASE_01.md",
-      "version": 1,
-      "load": "selon tâche"
-    },
-    {
-      "path": "docs/context/HANDOFF.md",
-      "version": 1,
-      "load": "démarrage selon agent"
-    },
-    {
-      "path": "docs/context/MANIFEST.json",
-      "version": 1,
-      "load": "démarrage selon agent"
-    },
-    {
-      "path": "docs/context/STATE.json",
-      "version": 1,
-      "load": "démarrage selon agent"
-    }
-  ],
-  "task_context": {
-    "TASK-001": [
-      "references/PHASE_01_SOURCE.md",
-      "docs/tasks/PHASE_01.md",
-      "docs/context/REQUIREMENTS.md"
-    ],
-    "TASK-002": [
-      "docs/context/SECURITY_POLICY.md",
-      "docs/context/OPEN_QUESTIONS.md",
-      "docs/context/PROJECT.md"
-    ]
-  }
+    "schema_version":  1,
+    "project":  "Business Analyst Studio",
+    "updated":  "2026-12-01",
+    "startup":  [
+                    "AGENTS.md ou CLAUDE.md",
+                    "docs/context/MANIFEST.json",
+                    "docs/context/STATE.json",
+                    "docs/context/HANDOFF.md"
+                ],
+    "loading_policy":  "Lire uniquement les fichiers pertinents ; source longue à charger seulement pour lever une ambiguïté.",
+    "documents":  [
+                      {
+                          "path":  "AGENTS.md",
+                          "version":  2,
+                          "load":  "démarrage selon agent"
+                      },
+                      {
+                          "path":  "CLAUDE.md",
+                          "version":  2,
+                          "load":  "démarrage selon agent"
+                      },
+                      {
+                          "path":  ".gitignore",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/context/PROJECT.md",
+                          "version":  2,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/context/DECISIONS.md",
+                          "version":  2,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/context/REQUIREMENTS.md",
+                          "version":  2,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/context/SECURITY_POLICY.md",
+                          "version":  2,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/context/OPEN_QUESTIONS.md",
+                          "version":  2,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/context/CHANGELOG.md",
+                          "version":  2,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/tasks/INDEX.md",
+                          "version":  2,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "references/README.md",
+                          "version":  2,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "references/PHASE_01_SOURCE.md",
+                          "version":  1,
+                          "load":  "sur ambiguïté uniquement"
+                      },
+                      {
+                          "path":  "docs/tasks/PHASE_01.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/context/HANDOFF.md",
+                          "version":  2,
+                          "load":  "démarrage selon agent"
+                      },
+                      {
+                          "path":  "docs/context/MANIFEST.json",
+                          "version":  2,
+                          "load":  "démarrage selon agent"
+                      },
+                      {
+                          "path":  "docs/context/STATE.json",
+                          "version":  2,
+                          "load":  "démarrage selon agent"
+                      },
+                      {
+                          "path":  "docs/context/EXECUTION_POLICY.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "references/methodology/ANALYSIS_GUIDE.md",
+                          "version":  1,
+                          "load":  "avant chaque lot QA/optimisation"
+                      },
+                      {
+                          "path":  "references/methodology/31431.jpg",
+                          "version":  1,
+                          "load":  "avant chaque lot QA/optimisation"
+                      },
+                      {
+                          "path":  "references/methodology/36547.jpg",
+                          "version":  1,
+                          "load":  "avant chaque lot QA/optimisation"
+                      },
+                      {
+                          "path":  "docs/SECURITY_AUDIT.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/SKILLS_AND_MCP.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/PROJECT_TRACKING.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/PRODUCT_SCOPE.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/TEST_STRATEGY.md",
+                          "version":  1,
+                          "load":  "avant chaque lot QA/optimisation"
+                      },
+                      {
+                          "path":  "docs/tasks/PHASE_02.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/tasks/PHASE_03.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/tasks/PHASE_04.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      },
+                      {
+                          "path":  "docs/tasks/VERIFICATION_02_04.md",
+                          "version":  1,
+                          "load":  "selon tâche"
+                      }
+                  ],
+    "task_context":  {
+                         "TASK-001":  [
+                                          "references/PHASE_01_SOURCE.md",
+                                          "docs/tasks/PHASE_01.md",
+                                          "docs/context/REQUIREMENTS.md"
+                                      ],
+                         "TASK-002":  [
+                                          "docs/SECURITY_AUDIT.md",
+                                          "docs/context/SECURITY_POLICY.md",
+                                          "docs/context/EXECUTION_POLICY.md",
+                                          "references/methodology/ANALYSIS_GUIDE.md"
+                                      ],
+                         "TASK-003":  [
+                                          "docs/SKILLS_AND_MCP.md",
+                                          "docs/PROJECT_TRACKING.md",
+                                          "docs/context/EXECUTION_POLICY.md"
+                                      ],
+                         "TASK-004":  [
+                                          "docs/PRODUCT_SCOPE.md",
+                                          "docs/TEST_STRATEGY.md",
+                                          "docs/context/PROJECT.md",
+                                          "docs/context/REQUIREMENTS.md"
+                                      ],
+                         "TASK-005":  [
+                                          "docs/PRODUCT_SCOPE.md",
+                                          "docs/context/PROJECT.md",
+                                          "references/PHASE_01_SOURCE.md",
+                                          "docs/context/OPEN_QUESTIONS.md"
+                                      ]
+                     }
 }

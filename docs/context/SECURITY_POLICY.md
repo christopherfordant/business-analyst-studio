@@ -1,5 +1,5 @@
 # Politique de confidentialité — phase 01
-Version 1 ; règles de la mission, pas un audit complet des paramètres des comptes.
+Version 2 ; poursuite documentaire autorisée par SRC-005. Audit des faits et limites : docs/SECURITY_AUDIT.md ; aucun audit complet des paramètres des comptes.
 
 - Travailler dans ce projet ; ne pas explorer les dossiers personnels voisins.
 - Les skills système nécessaires peuvent être lus à leur emplacement fourni.
@@ -11,6 +11,8 @@ Version 1 ; règles de la mission, pas un audit complet des paramètres des comp
 - Utiliser des données fictives ou anonymisées pour les démonstrations.
 - Gitignore n'est pas une garantie de sécurité : vérifier les chemins suivis et le contenu avant chaque snapshot.
 - Les modèles peuvent traiter des extraits à distance ; aucune confidentialité absolue ou exécution exclusivement locale n'est garantie par ces instructions.
-- Les permissions effectives, paramètres de confidentialité et règles des services restent à examiner en PHASE-02 après validation.
+- Les permissions annoncées par l'environnement sont consignées en PHASE-02. Les paramètres réels des comptes et droits OAuth restent non vérifiés ; la poursuite documentaire n'en dépend pas.
+- Les deux images explicitement fournies peuvent être lues et copiées dans references/methodology pour la méthode QA ; aucun droit de publication n'est présumé.
+- Spec Kit, LangGraph et GitHub Projects peuvent être évalués selon le besoin. Aucun ajout n'est nécessaire aujourd'hui ; une destination distante et les données à envoyer doivent être déterminées avant une éventuelle écriture.
 
 En cas de doute concret : arrêter l'action concernée, documenter le risque et demander la précision indispensable.

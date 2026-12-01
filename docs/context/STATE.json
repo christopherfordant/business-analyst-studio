@@ -1,13 +1,20 @@
 {
-  "schema_version": 1,
-  "phase": "PHASE-01",
-  "task_id": "TASK-001",
-  "status": "awaiting_user_validation",
-  "owner": null,
-  "lock": null,
-  "last_checkpoint": "PHASE-01",
-  "next_task": "TASK-002",
-  "next_action": "Attendre la validation explicite de PHASE-02 ; ensuite exécuter TASK-002.",
-  "next_phase_authorized": false,
-  "updated": "2026-12-01"
+    "schema_version":  1,
+    "phase":  "PHASE-04",
+    "task_id":  "TASK-004",
+    "status":  "proposal_ready_for_review",
+    "owner":  null,
+    "lock":  null,
+    "last_checkpoint":  "PHASE-04-PROPOSAL",
+    "next_task":  "TASK-005",
+    "next_action":  "TASK-005 : préparer le catalogue documentaire ; cadrage proposé à relire avant implémentation.",
+    "next_phase_authorized":  true,
+    "updated":  "2026-12-01",
+    "completed_checkpoints":  [
+                                  "PHASE-01",
+                                  "PHASE-02",
+                                  "PHASE-03",
+                                  "PHASE-04-PROPOSAL"
+                              ],
+    "verification_report":  "docs/tasks/VERIFICATION_02_04.md"
 }
