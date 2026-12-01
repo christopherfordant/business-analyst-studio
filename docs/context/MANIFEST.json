@@ -27,7 +27,7 @@
                       },
                       {
                           "path":  "docs/context/PROJECT.md",
-                          "version":  3,
+                          "version":  4,
                           "load":  "selon tâche"
                       },
                       {
@@ -47,22 +47,22 @@
                       },
                       {
                           "path":  "docs/context/OPEN_QUESTIONS.md",
-                          "version":  4,
+                          "version":  5,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "docs/context/CHANGELOG.md",
-                          "version":  5,
+                          "version":  6,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "docs/tasks/INDEX.md",
-                          "version":  5,
+                          "version":  6,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "references/README.md",
-                          "version":  5,
+                          "version":  6,
                           "load":  "selon tâche"
                       },
                       {
@@ -77,17 +77,17 @@
                       },
                       {
                           "path":  "docs/context/HANDOFF.md",
-                          "version":  5,
+                          "version":  6,
                           "load":  "démarrage selon agent"
                       },
                       {
                           "path":  "docs/context/MANIFEST.json",
-                          "version":  5,
+                          "version":  6,
                           "load":  "démarrage selon agent"
                       },
                       {
                           "path":  "docs/context/STATE.json",
-                          "version":  5,
+                          "version":  6,
                           "load":  "démarrage selon agent"
                       },
                       {
@@ -312,7 +312,7 @@
                       },
                       {
                           "path":  "references/original-3d/INDEX.json",
-                          "version":  1,
+                          "version":  2,
                           "load":  "références artistiques TASK-007 seulement"
                       },
                       {
@@ -374,6 +374,81 @@
                           "path":  "references/original-3d/ref-12.jpg",
                           "version":  1,
                           "load":  "références artistiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-13.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-14.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-15.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-16.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-17.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-18.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-19.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-20.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-21.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-22.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-23.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-24.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-25.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-26.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "references/original-3d/ref-27.jpg",
+                          "version":  1,
+                          "load":  "références historiques TASK-007 seulement"
                       }
                   ],
     "task_context":  {

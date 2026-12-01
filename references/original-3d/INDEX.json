@@ -1,93 +1,198 @@
 {
-  "schemaVersion": 1,
-  "source": "SRC-002",
-  "retrieved": "2026-12-01",
-  "preferenceSource": "SRC-010",
-  "note": "Images originales retrouvées dans la conversation. Préférence pour la direction 3D confirmée, sans validation individuelle ni licence de réutilisation présumée.",
-  "images": [
-    {
-      "id": "REF-3D-01",
-      "path": "references/original-3d/ref-01.jpg",
-      "alt": "Shangdi NEO, China by BEIJING CCI ARCHITECTURAL DESIGN CO.,LTD -  谷德设计网",
-      "sourceUrl": "https://images.openai.com/static-rsc-4/lelCn5VJd6hKS8k-ImRucnuWO4rMHLViZLOKRo1cvlSbM6x9_p9eNf_KH7Ad_McA9I3TJbByGGI1pvekNezAfPsjEyzJLGWIkpYVKOSPjukegYxJorwx5z2mQjkni4eUal5A-5mHNVO0-DAQXd4mE2zfopn1snqN7lN1Yhfp8kg?purpose=inline",
-      "group": "éclatés techniques"
-    },
-    {
-      "id": "REF-3D-02",
-      "path": "references/original-3d/ref-02.jpg",
-      "alt": "“爆炸图”——工业设计加分项！-优概念",
-      "sourceUrl": "https://images.openai.com/static-rsc-4/kwW6RcasLcTzsvM-xhk9ck_198Ae03uCaSg-3viS-g757ydZwSmF8ODc9D6Q4qB5iO4cKQ-2f18vCH0Dyp1w8mtnir8DHWAW5VkIoOu_Eh7wdaULT1L0Qg3SiWW-jHXPNu-EPkoad62-WhCKxdQqyz1HYqNWDORggkdbqqZ0o9k?purpose=inline",
-      "group": "éclatés techniques"
-    },
-    {
-      "id": "REF-3D-03",
-      "path": "references/original-3d/ref-03.jpg",
-      "alt": "AI Ergonomic Office Chair with Massage | HBADA X7 Prestige",
-      "sourceUrl": "https://images.openai.com/static-rsc-4/k4uDXZfILAItOmmGV71d74fozsw1QqPD03WKDIN5ouqOaVxLsAHxmFCsLKNvMemKyMb_7J0K83CnxdFhTeda-cd6j3R0G-tTGzGPzNCDrL1DUXXtcbFCR5i_hABYbuX2sojuiueu7duWw8k4EJnLbGIqENni7sHhmJ7faM4Qkf0?purpose=inline",
-      "group": "éclatés techniques"
-    },
-    {
-      "id": "REF-3D-04",
-      "path": "references/original-3d/ref-04.jpg",
-      "alt": "Lancer Tech Consulting | Placement, Staffing & Career Consulting",
-      "sourceUrl": "https://images.openai.com/static-rsc-4/DiwbvkwV9B2CNMI4a39ovdb0rBlpKNy8txYt6cP5NrSJcsVYRiLhmytonL_CZeO2lCzcCX3PuZhCHdB9dRZgSijYRireeHSHQhlkAzgDok80go-ccVT6EHHBI9t3bNVcA1-QZALfEJLDlLBXkl8VFX0QJgZSrEK7yUpYekDwQ1g?purpose=inline",
-      "group": "entreprises miniatures"
-    },
-    {
-      "id": "REF-3D-05",
-      "path": "references/original-3d/ref-05.jpg",
-      "alt": "INFERSTELLEN - Rendering Odd Things into Beautiful Chaos",
-      "sourceUrl": "https://images.openai.com/static-rsc-4/0wuLLEbax5lhuuUIlV5DXQwiNVBOERQ8dwsqAB8zliqeATxAJMZUxoAXj32galKGWPzOQxpX7vKSXYKRnUIWQbHaL03uq4nCIrhoXeoM4j9KjDNaxv7pO0z4kTOI0RD_ZlqdKLeseM1AeyhPti2RFZokipKiWwfMIro0Mmy4UTY?purpose=inline",
-      "group": "entreprises miniatures"
-    },
-    {
-      "id": "REF-3D-06",
-      "path": "references/original-3d/ref-06.jpg",
-      "alt": "Лучшие агентства digital-маркетинга в 2025 году: кого выбрать для продвижения",
-      "sourceUrl": "https://images.openai.com/static-rsc-4/G3n-wrooPXOiH8mklVIhBNbOpiu2hhGFwaJhDGtwzhT30C4vuYZgcEo7VWo0fgf05Gn1S1ONmTvSJOz-8lnfLVqsTMw-dNMf0CbMYlUfROma7beiVNSjJ5judle0JmyjF3UDOxIobYoI5g1tg0JJqB_X_qEh45EYr0ljseEn1bo?purpose=inline",
-      "group": "entreprises miniatures"
-    },
-    {
-      "id": "REF-3D-07",
-      "path": "references/original-3d/ref-07.jpg",
-      "alt": "Financial data visualized as colorful 3d bar graphs inside glass cubes",
-      "sourceUrl": "https://images.openai.com/static-rsc-4/ZwfgvlKvXosOkOTm6FgOAjDyrFtljJw_1BTsenG4aFPVXb7ncL_t3hb44b_1MA2-SfAk6m_UTMQ7T2_o4cQ9fum9c8yx0OzcAFNjZUNXHmv6VY_M4z6yzTLxqWZxnDCfL_MjkC89CnzHxVOp6yS8j33I7wJ4nwdq9DnTxSolOABEKqUGB40QEepw7F5ss_09?purpose=inline",
-      "group": "données et flux"
-    },
-    {
-      "id": "REF-3D-08",
-      "path": "references/original-3d/ref-08.jpg",
-      "alt": "Elantis.ai - Enterprise Digital Solutions",
-      "sourceUrl": "https://images.openai.com/static-rsc-4/q8X2rcOaZqW29y4HIIgJ_B2CziqmfHq97HN0cNkWaQ_eRoqPus7OffvpaXgEUTdVt7F4F4n5IMTrBG49GSpnBZPbbxa_NeZjxoH3mGdJVbgqvuuQsKK6nkOCI9Z4WfBrSgmgOX1q5FABR3f7DTctyR5zYSMrA3RxDaiAEf0SCC4?purpose=inline",
-      "group": "données et flux"
-    },
-    {
-      "id": "REF-3D-09",
-      "path": "references/original-3d/ref-09.jpg",
-      "alt": "SoftBank's Infrastructure Play Reveals the New AI Power Dynamic | Deal Box",
-      "sourceUrl": "https://images.openai.com/static-rsc-4/TptzoNjys7U6154VwZhJKwqwbxu2xPBuSmx-zyxeoelzm5KaX1POUEpORdW8ZwDAtb8gejyWbL5c2mJ-yaDNK67SlP4n9n2KmmMJMvcfS-2LdJb2Q2d3-SD4iyfXb7Jkt--X_J3ZSxnItmVAzH9RJw-yzAQZgeNaZ6tJHPwTjow?purpose=inline",
-      "group": "données et flux"
-    },
-    {
-      "id": "REF-3D-10",
-      "path": "references/original-3d/ref-10.jpg",
-      "alt": "Microsoft by the Numbers - Awwwards SOTD",
-      "sourceUrl": "https://images.openai.com/static-rsc-4/6-UcLl-x_yrU8ujZWp1_heVlQHkO5cKT5tDEZ15uIvCJVgI6nl2gm4hj4EMmTNJx_nHLteANIP560gyuZdE-bM9fWyeT1hjlAAobmtNJ52XMkLN52txEYc0jkkfEBWzaaUL9zSBUjOjQr4gEcG-fR-VjuUJ6WxQ-3UxhZz3GGX4?purpose=inline",
-      "group": "interfaces immersives"
-    },
-    {
-      "id": "REF-3D-11",
-      "path": "references/original-3d/ref-11.jpg",
-      "alt": "Digital Storytelling in Web Design: 3D & Interactive Guide",
-      "sourceUrl": "https://images.openai.com/static-rsc-4/xeRYpFTcLDVLNnRVzbSGsGxb5lOFjIQfGL27qjrtlmRT54XO4ed6jIp9_BrrsNa0rOUu909Ne7sqlsr-HaJ1JZL6ai9i4GNvNYe9f9Z6NqxNQvpSXwZMtKu50zykD_16xBiYbuFDMz4y7oHdFfb1C4LPQIy3pD7KtLgcfI_ih3I?purpose=inline",
-      "group": "interfaces immersives"
-    },
-    {
-      "id": "REF-3D-12",
-      "path": "references/original-3d/ref-12.jpg",
-      "alt": "Top Sites Of The Month That You Must See — April.2024 – Orpetron",
-      "sourceUrl": "https://images.openai.com/static-rsc-4/a0HuF58FgA6JghbqvcjQWnpJ1uMrxbh9lpmD1xPAZdix2vSHQTnQcV1HONoVl-zS7fu-0PYxJ-UTm0WXq6nXPGrthPNiZ-x9EvhzGoWfmotqp8-nsZQLbPHEZzUFceh5VRtWj6hK7WcC9YVOqoZEULWpJ4gAXmR78vTTmlCXL_g?purpose=inline",
-      "group": "interfaces immersives"
-    }
-  ]
+    "schemaVersion":  1,
+    "source":  "SRC-002",
+    "retrieved":  "2026-12-01",
+    "preferenceSource":  "SRC-010",
+    "note":  "27 images retrouvées. REF-3D-17 correspond aux colonnes en forme de ville décrites par SRC-011 ; sélection individuelle et droits non validés.",
+    "images":  [
+                   {
+                       "id":  "REF-3D-01",
+                       "path":  "references/original-3d/ref-01.jpg",
+                       "alt":  "Shangdi NEO, China by BEIJING CCI ARCHITECTURAL DESIGN CO.,LTD -  谷德设计网",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/lelCn5VJd6hKS8k-ImRucnuWO4rMHLViZLOKRo1cvlSbM6x9_p9eNf_KH7Ad_McA9I3TJbByGGI1pvekNezAfPsjEyzJLGWIkpYVKOSPjukegYxJorwx5z2mQjkni4eUal5A-5mHNVO0-DAQXd4mE2zfopn1snqN7lN1Yhfp8kg?purpose=inline",
+                       "group":  "éclatés techniques"
+                   },
+                   {
+                       "id":  "REF-3D-02",
+                       "path":  "references/original-3d/ref-02.jpg",
+                       "alt":  "“爆炸图”——工业设计加分项！-优概念",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/kwW6RcasLcTzsvM-xhk9ck_198Ae03uCaSg-3viS-g757ydZwSmF8ODc9D6Q4qB5iO4cKQ-2f18vCH0Dyp1w8mtnir8DHWAW5VkIoOu_Eh7wdaULT1L0Qg3SiWW-jHXPNu-EPkoad62-WhCKxdQqyz1HYqNWDORggkdbqqZ0o9k?purpose=inline",
+                       "group":  "éclatés techniques"
+                   },
+                   {
+                       "id":  "REF-3D-03",
+                       "path":  "references/original-3d/ref-03.jpg",
+                       "alt":  "AI Ergonomic Office Chair with Massage | HBADA X7 Prestige",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/k4uDXZfILAItOmmGV71d74fozsw1QqPD03WKDIN5ouqOaVxLsAHxmFCsLKNvMemKyMb_7J0K83CnxdFhTeda-cd6j3R0G-tTGzGPzNCDrL1DUXXtcbFCR5i_hABYbuX2sojuiueu7duWw8k4EJnLbGIqENni7sHhmJ7faM4Qkf0?purpose=inline",
+                       "group":  "éclatés techniques"
+                   },
+                   {
+                       "id":  "REF-3D-04",
+                       "path":  "references/original-3d/ref-04.jpg",
+                       "alt":  "Lancer Tech Consulting | Placement, Staffing \u0026 Career Consulting",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/DiwbvkwV9B2CNMI4a39ovdb0rBlpKNy8txYt6cP5NrSJcsVYRiLhmytonL_CZeO2lCzcCX3PuZhCHdB9dRZgSijYRireeHSHQhlkAzgDok80go-ccVT6EHHBI9t3bNVcA1-QZALfEJLDlLBXkl8VFX0QJgZSrEK7yUpYekDwQ1g?purpose=inline",
+                       "group":  "entreprises miniatures"
+                   },
+                   {
+                       "id":  "REF-3D-05",
+                       "path":  "references/original-3d/ref-05.jpg",
+                       "alt":  "INFERSTELLEN - Rendering Odd Things into Beautiful Chaos",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/0wuLLEbax5lhuuUIlV5DXQwiNVBOERQ8dwsqAB8zliqeATxAJMZUxoAXj32galKGWPzOQxpX7vKSXYKRnUIWQbHaL03uq4nCIrhoXeoM4j9KjDNaxv7pO0z4kTOI0RD_ZlqdKLeseM1AeyhPti2RFZokipKiWwfMIro0Mmy4UTY?purpose=inline",
+                       "group":  "entreprises miniatures"
+                   },
+                   {
+                       "id":  "REF-3D-06",
+                       "path":  "references/original-3d/ref-06.jpg",
+                       "alt":  "Лучшие агентства digital-маркетинга в 2025 году: кого выбрать для продвижения",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/G3n-wrooPXOiH8mklVIhBNbOpiu2hhGFwaJhDGtwzhT30C4vuYZgcEo7VWo0fgf05Gn1S1ONmTvSJOz-8lnfLVqsTMw-dNMf0CbMYlUfROma7beiVNSjJ5judle0JmyjF3UDOxIobYoI5g1tg0JJqB_X_qEh45EYr0ljseEn1bo?purpose=inline",
+                       "group":  "entreprises miniatures"
+                   },
+                   {
+                       "id":  "REF-3D-07",
+                       "path":  "references/original-3d/ref-07.jpg",
+                       "alt":  "Financial data visualized as colorful 3d bar graphs inside glass cubes",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/ZwfgvlKvXosOkOTm6FgOAjDyrFtljJw_1BTsenG4aFPVXb7ncL_t3hb44b_1MA2-SfAk6m_UTMQ7T2_o4cQ9fum9c8yx0OzcAFNjZUNXHmv6VY_M4z6yzTLxqWZxnDCfL_MjkC89CnzHxVOp6yS8j33I7wJ4nwdq9DnTxSolOABEKqUGB40QEepw7F5ss_09?purpose=inline",
+                       "group":  "données et flux"
+                   },
+                   {
+                       "id":  "REF-3D-08",
+                       "path":  "references/original-3d/ref-08.jpg",
+                       "alt":  "Elantis.ai - Enterprise Digital Solutions",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/q8X2rcOaZqW29y4HIIgJ_B2CziqmfHq97HN0cNkWaQ_eRoqPus7OffvpaXgEUTdVt7F4F4n5IMTrBG49GSpnBZPbbxa_NeZjxoH3mGdJVbgqvuuQsKK6nkOCI9Z4WfBrSgmgOX1q5FABR3f7DTctyR5zYSMrA3RxDaiAEf0SCC4?purpose=inline",
+                       "group":  "données et flux"
+                   },
+                   {
+                       "id":  "REF-3D-09",
+                       "path":  "references/original-3d/ref-09.jpg",
+                       "alt":  "SoftBank\u0027s Infrastructure Play Reveals the New AI Power Dynamic | Deal Box",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/TptzoNjys7U6154VwZhJKwqwbxu2xPBuSmx-zyxeoelzm5KaX1POUEpORdW8ZwDAtb8gejyWbL5c2mJ-yaDNK67SlP4n9n2KmmMJMvcfS-2LdJb2Q2d3-SD4iyfXb7Jkt--X_J3ZSxnItmVAzH9RJw-yzAQZgeNaZ6tJHPwTjow?purpose=inline",
+                       "group":  "données et flux"
+                   },
+                   {
+                       "id":  "REF-3D-10",
+                       "path":  "references/original-3d/ref-10.jpg",
+                       "alt":  "Microsoft by the Numbers - Awwwards SOTD",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/6-UcLl-x_yrU8ujZWp1_heVlQHkO5cKT5tDEZ15uIvCJVgI6nl2gm4hj4EMmTNJx_nHLteANIP560gyuZdE-bM9fWyeT1hjlAAobmtNJ52XMkLN52txEYc0jkkfEBWzaaUL9zSBUjOjQr4gEcG-fR-VjuUJ6WxQ-3UxhZz3GGX4?purpose=inline",
+                       "group":  "interfaces immersives"
+                   },
+                   {
+                       "id":  "REF-3D-11",
+                       "path":  "references/original-3d/ref-11.jpg",
+                       "alt":  "Digital Storytelling in Web Design: 3D \u0026 Interactive Guide",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/xeRYpFTcLDVLNnRVzbSGsGxb5lOFjIQfGL27qjrtlmRT54XO4ed6jIp9_BrrsNa0rOUu909Ne7sqlsr-HaJ1JZL6ai9i4GNvNYe9f9Z6NqxNQvpSXwZMtKu50zykD_16xBiYbuFDMz4y7oHdFfb1C4LPQIy3pD7KtLgcfI_ih3I?purpose=inline",
+                       "group":  "interfaces immersives"
+                   },
+                   {
+                       "id":  "REF-3D-12",
+                       "path":  "references/original-3d/ref-12.jpg",
+                       "alt":  "Top Sites Of The Month That You Must See — April.2024 – Orpetron",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/a0HuF58FgA6JghbqvcjQWnpJ1uMrxbh9lpmD1xPAZdix2vSHQTnQcV1HONoVl-zS7fu-0PYxJ-UTm0WXq6nXPGrthPNiZ-x9EvhzGoWfmotqp8-nsZQLbPHEZzUFceh5VRtWj6hK7WcC9YVOqoZEULWpJ4gAXmR78vTTmlCXL_g?purpose=inline",
+                       "group":  "interfaces immersives"
+                   },
+                   {
+                       "id":  "REF-3D-13",
+                       "path":  "references/original-3d/ref-13.jpg",
+                       "alt":  "Fissler’s business supported by the Exploded View",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/5jk6fDygbbOqWfVt6mM0p5gJKGxdJJLsfwQzSljsOmacnidHVma1QGQMEBs6IHOJj--XyOujIEEfytiyIvttGFmfsmPhAsCvtUf0IiWdgdHVVbIkpOZVs5eB9mmWgTW5dBkoaUh_8TOdWf23Oyxy1H5mGkIfELt-3UEZMhwhYQA?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   },
+                   {
+                       "id":  "REF-3D-14",
+                       "path":  "references/original-3d/ref-14.jpg",
+                       "alt":  "Why Customer Journey Mapping Is Essential for Business Growth",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/ut8qJd_owTf-jHWbddZV_Gk9lldPB8GN-uDK__zUKGswOhOfrbPwQukLvU3Rxrv31jpOr8PjEGCLKclDZSD2sh3fzyKwlaBPKBVYLfXc8N3ntU05rqNM903C01ofrIA48PMvsDlWS2EevvTpd_QKhX6HkI1zHfXllbR8AlBtDIA?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   },
+                   {
+                       "id":  "REF-3D-15",
+                       "path":  "references/original-3d/ref-15.jpg",
+                       "alt":  "Glonex Technologies International — Data · Insights · Decisions",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/j7Y8aKTlUXXM_YD2fZhDCGhIDKkbQpp61Jv8yewQdPAEXRXb6zeUlmOvc88qE6ny6vfHujihwozBSEviv5W7T6Hi_okne5eX_IAqzhgqwVbGlRvUsZpB-Xq6tLK5qPA3WKLdlXhdgI26BP__DwFpghCSCbySMJ61LEn_h6JFJdk?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   },
+                   {
+                       "id":  "REF-3D-16",
+                       "path":  "references/original-3d/ref-16.jpg",
+                       "alt":  "Symbe",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/Ch1BGJdtFI9L22M1ey8Eh7YqNDE6Jcu7IVAC2m_ViIQqRzk7O_XPm3ZIA4lDtL89qVaFXJzErM8IsLKMUKk0WW3rU8Yj3jgje51kdRZ4p5rHl5M7y_134jAMjpIpVA8AKSOHu2Xj95yv3RCENG9rncoYZYvGZey3N5ofaURaTEI?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   },
+                   {
+                       "id":  "REF-3D-17",
+                       "path":  "references/original-3d/ref-17.jpg",
+                       "alt":  "Infographics / Categories | Midjourney Compendium",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/LQhv-y0qlctivVB4YtQ4NlAgsJ4NPF8X4Sb1EAbEYChck5DVSD032rfzRHKqCFSEVxxs9h4prVn_7vb_F19SwQCSF8KHXUleITD9fZfqRnnv40UX9C9QIC41eWnzTW4QNR2ofK7Iff2aFwHaxLGfyQawvvGDbkiEXzhKhUFA8Bw?purpose=inline",
+                       "group":  "bâtons 3D en forme de ville ; correspondance proposée"
+                   },
+                   {
+                       "id":  "REF-3D-18",
+                       "path":  "references/original-3d/ref-18.jpg",
+                       "alt":  "Microsoft 2026 Q1 income statement Sankey diagram",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/piTSVSOqdl7kzo3jI_0Qy5UPiVfzD0hhYD8gOH6tlPp4S7oVj_RAZwMUfIKLeo4UZRoHvbbOxRDpxkfox2Ky6JEsJgGagnacm_jakzE_UT3bEFBNmIOBRYIyZ7KR27jGiuFaaBzAEe0rB2SniTwqZy-Fzv9AUes52KgVrQ4TSIg?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   },
+                   {
+                       "id":  "REF-3D-19",
+                       "path":  "references/original-3d/ref-19.jpg",
+                       "alt":  "Project Roadmap - Dashboard App by Barly Design for Dipa Inhouse on Dribbble",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/cEwD_ikkEU4mGmPDU167ANFbxjvO70IHpS4hF59ZlWMXE90bIL7CTGkZyfX4UA4_AaOl1kUJ6YqGNB0D2EXexyujtFMxqNW9vAkqS9LFRWpIDpHtvtO6sCD1380jjKOAk2-1DFE-bEGY3NXl-3gJMb2mH9EWx8pUZnzQKLB22n0?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   },
+                   {
+                       "id":  "REF-3D-20",
+                       "path":  "references/original-3d/ref-20.jpg",
+                       "alt":  "Key Metrics Monitoring and Reporting Software Solution | MetricStream",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/MuEnRlq-wLYBDniqyoBW1VK9hSjPKXDnt6JLGNOkpG4_xTlS0cbTp_BYFmutKqrDs1atIdqj46BV7VW7gaepMlgFfEi_hoFF5itNONHJhx2Q_WVcB8M77RyDPs3u1foCWYNgr2ctxlhX1IWALInocZC955apEBOrBrOpGAHwFOE?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   },
+                   {
+                       "id":  "REF-3D-21",
+                       "path":  "references/original-3d/ref-21.jpg",
+                       "alt":  "Join 70M+ Professionals — Sign Up Free in Seconds | Freelancer",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/vkKoCVDzFdiUewBxsr-pdVl54A7R34JF1GYiIpQ5uZESxiWPWVLaEam2Mm33EiXnBgvg6-JzcM8I9-osg-8QjXH61n8n-YB0J77kKpGQUxtysyTU6Wa7mwaJVTkt36DJuf99B3595Fotc89E3l5FApChvL408OGOHXNhhEKpOTE?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   },
+                   {
+                       "id":  "REF-3D-22",
+                       "path":  "references/original-3d/ref-22.jpg",
+                       "alt":  "How to Make a Decision Tree in Excel - Venngage",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/0h7Xb5VvXZKn53khYxDc7XeYq4yoLApkHQMhJvd-iMUljq4Nq8Qoj7rFPQbnwAfS5DmJsHHmSnzlFHFmDjW5on4NNfVGmCkeTK98Dog5aV9CSN7BtCa6n9J-Jrbjw6d82LZYSO9Kga7EFun25h90FzkpiGrx3LNGkY6g2bugc6o?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   },
+                   {
+                       "id":  "REF-3D-23",
+                       "path":  "references/original-3d/ref-23.jpg",
+                       "alt":  "IBM Bob Hackathon team: Repo-Archi-Graph Team",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/87hzdaXBYGazxwtf6eXWMTtK8sJ65osmGtMowpjqYBsQTSPrWiWDt4WSHN3SvTqHeasnYFtGavAwzfkqjorgYNmldBt-RHfO74FzuGFSK6AGOl_QhYRhPGpX5Wv_4NVpy2V6fMzwQ-As-EhYUZpRtwbNFx8jdUXtn_j6Ge2IUyA?purpose=inline",
+                       "group":  "graphe de connexions en volume"
+                   },
+                   {
+                       "id":  "REF-3D-24",
+                       "path":  "references/original-3d/ref-24.jpg",
+                       "alt":  "Migration Report 2023 :: Behance",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/yWIsTbIXHDunHp93zjeowfPuDib7VgPbOkkbxDQQ72pubqTHHLzs-P1co_r-kPNgpfO9AER146bX6DwkuUgwuX6RdgyZYg9n2N9XXEQ5DmS8tzv6vg7bmf9WciIxKDTC60nQnWq_yPWkAgMcxuEPCqRsb_5uYVPj8qCmrOgifs8?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   },
+                   {
+                       "id":  "REF-3D-25",
+                       "path":  "references/original-3d/ref-25.jpg",
+                       "alt":  "Copilot \u0026 chatGPT \u0026 AI in Dashboard by ByeWind on Dribbble",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/c9dC2C3JLX8AIyxt0tDD2ai_68adQNt2gIebrR48hewYqogiIvwaWsSBQbqFOschTzZU0Cy_mY-HDyKZzNri481qR4BJXh35fCeVLobiAYRbmXDYXiHmdPjXiSY1EAUW_3lEQV_cmpDc0cx6XYPzvFEq-zFhHa_Qbs7fiifIHEY?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   },
+                   {
+                       "id":  "REF-3D-26",
+                       "path":  "references/original-3d/ref-26.jpg",
+                       "alt":  "𝐏𝐞𝐧𝐝𝐚𝐧𝐭 𝐥𝐨𝐧𝐠𝐭𝐞𝐦𝐩𝐬, 𝐥𝐞 𝐩𝐢𝐥𝐨𝐭𝐚𝐠𝐞 𝐝𝐞 𝐥’𝐚𝐜𝐭𝐢𝐯𝐢𝐭𝐞́ 𝐫𝐞𝐩𝐨𝐬𝐚𝐢𝐭 𝐬𝐮𝐫 𝐝𝐞𝐬 𝐞́𝐥𝐞́𝐦𝐞𝐧𝐭𝐬 𝐟𝐫𝐚𝐠𝐦𝐞𝐧𝐭𝐞́𝐬\n\nLes données étaient bien présentes, mais… | Admin\u0027Home",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/4kHyVJeU6ZTaNTOb_obE_4KWYZycnlMCwENRtv-FWKaP4eIfM9YlrDFwjMxxuIUfwzeUoIp3ujzy8D5lQO2maTblSX4ZjR3TvLTPOE4ToGVvRhdnAIlvz8INpWRoq5YytDS4E2PDQpuRAJMZpSRKYXNVycZXkhMAWlwB47dgXx0?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   },
+                   {
+                       "id":  "REF-3D-27",
+                       "path":  "references/original-3d/ref-27.jpg",
+                       "alt":  "Business strategy game latest updates",
+                       "sourceUrl":  "https://images.openai.com/static-rsc-4/09_mebUDsigX2e3qachdg0fAv5z9iuxE6fWvRKmyhQeXQyqses2GFBzH_DkTS__RI5Fh-uHT5iWDQJgWHCViiTgijPLtIZEqsqLreSScTG_p0THmFb4taCLxvZRYYX0C5-AHVyhv1R-vdmF9WruF2Y1pHeYbEAanoOiq2TXp30Q?purpose=inline",
+                       "group":  "historique antérieur ; sélection à préciser"
+                   }
+               ]
 }

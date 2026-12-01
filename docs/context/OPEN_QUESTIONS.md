@@ -2,7 +2,7 @@
 | ID | Type | Sujet | Échéance |
 |---|---|---|---|
 | Q-001 | Résolue | Poursuite autorisée par SRC-005 le 2026-12-01 ; ancienne attente conservée dans l'historique | TASK-002 |
-| Q-002 | Références retrouvées, analyse à poursuivre | Douze images originales de SRC-002 conservées localement ; préférence 3D confirmée par SRC-010. Sélection individuelle, droits et critères détaillés à préciser | TASK-007 |
+| Q-002 | Références retrouvées, analyse à poursuivre | 27 images de SRC-002 conservées localement ; préférence 3D confirmée. REF-3D-17 correspond à la description des colonnes comme des immeubles de SRC-011 ; sélection individuelle, droits et critères à préciser | TASK-007 |
 | Q-003 | Proposition | Priorité MVP assurance et trois prototypes | Avant cadrage final |
 | Q-004 | Information inconnue | Public cible prioritaire, données disponibles et droits d'usage | Cadrage fonctionnel |
 | Q-005 | Information inconnue | Budget chiffré, déploiement, stack et périmètre SaaS | Architecture |

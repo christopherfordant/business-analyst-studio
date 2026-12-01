@@ -5,9 +5,9 @@
     "status":  "original_references_retrieved_analysis_pending",
     "owner":  null,
     "lock":  null,
-    "last_checkpoint":  "REFERENCES-01",
+    "last_checkpoint":  "REFERENCES-02",
     "next_task":  "TASK-007",
-    "next_action":  "Réafficher les douze originaux puis cadrer les scènes 3D prioritaires sur demande ; aucune génération supplémentaire.",
+    "next_action":  "Réafficher REF-3D-17 et REF-3D-23 puis attendre la sélection visuelle ; aucune génération supplémentaire.",
     "next_phase_authorized":  true,
     "updated":  "2026-12-01",
     "completed_checkpoints":  [

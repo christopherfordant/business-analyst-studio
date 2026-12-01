@@ -7,7 +7,7 @@
 | TASK-004 | PHASE-04 | Proposition vérifiée, à relire | TASK-003 | Cadrage fonctionnel |
 | TASK-005 | PHASE-05 | Terminée, catalogue documentaire | TASK-004 | Catalogue des visualisations ; pas d'implémentation |
 | TASK-006 | PHASE-06 | Proposition vérifiée, à relire | TASK-005 | Architecture technique, contrats et transmission |
-| TASK-007 | PHASE-07 | Douze références retrouvées, analyse à poursuivre | TASK-006 | Direction 3D originale préférée par utilisateur, SRC-010 |
+| TASK-007 | PHASE-07 | 27 références retrouvées, analyse à poursuivre | TASK-006 | Direction 3D préférée ; colonnes/immeubles REF-3D-17, SRC-010/SRC-011 |
 | TASK-008 | PROTOTYPE-01 | Livrée et vérifiée, revue visuelle à effectuer | Autorisation SRC-008/SRC-009, indépendant de TASK-007 | Deux maquettes comparatives, Playwright et preuves |
 | TASK-009 | PROTOCOL-01 | Terminée, vérifiée | SRC-009 | Méthode senior commune dans AGENTS/CLAUDE |
 Les phases suivantes seront détaillées à partir des exigences pertinentes au moment de leur autorisation.

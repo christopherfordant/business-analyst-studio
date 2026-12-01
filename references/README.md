@@ -12,3 +12,4 @@
 - SRC-008 : accord utilisateur « Ok continue fais le » sur la recommandation Emergent seul ; prototype exploratoire autorisé.
 - SRC-009 : consigne utilisateur du 2026-12-01 : méthodologie senior, exécution autonome, sobriété, confidentialité, checkpoints et preuves ; demande explicite de protocole dans AGENTS.md ou CLAUDE.md.
 - SRC-010 : l'utilisateur préfère le design 3D des images de la conversation ChatGPT et demande de les réafficher. Douze images sources retrouvées via Playwright, conservées dans original-3d avec leur index de provenance. Aucun droit de reproduction dans un produit publié n'est présumé.
+- SRC-011 : rappel d'autres images plus anciennes, notamment des graphiques en bâtons 3D comme des immeubles. Remontée supplémentaire par le conteneur Conversation ;15originaux supplémentaires retrouvés, numérotés13à27. REF-3D-17 est la ville de colonnes colorées ; REF-3D-23 le graphe en volume. Aucune nouvelle image générée.

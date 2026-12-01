@@ -6,7 +6,7 @@ Portfolio professionnel interactif de Business Analyst, présentation de cas mé
 
 ## Qualité attendue
 Animations 2D, 2,5D et 3D, scrollytelling, micro-interactions et graphiques alimentés par des données structurées. La compréhension métier, l'accessibilité, le responsive et la réduction des animations sont prioritaires. Awwwards et Herdr sont des inspirations citées, pas des références visuelles déjà analysées ou une garantie de rendu.
-Les références visuelles obligatoires restent à fournir. Aucun prototype n'est validé.
+27 images originales de la conversation ont été retrouvées dans references/original-3d/INDEX.json. La préférence pour une direction 3D riche est confirmée ; REF-3D-17 correspond aux bâtons en forme d'immeubles rappelés par le dernier message. Sélection individuelle, droits et critères détaillés restent ouverts. La direction artistique du prototype Emergent n'est pas approuvée.
 
 ## Contraintes déclarées, non mesurées
 Windows 11, VS Code, RAM 8 Go, GTX 1050 avec VRAM 3 Go, SSD 500 Go. Priorité au gratuit et à l'open source. Codex et Claude Code travaillent successivement. Prévoir ultérieurement un chargement différé de la 3D et une solution légère.
