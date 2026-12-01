@@ -9,7 +9,7 @@ Approche : fichiers Markdown/JSON locaux et Git. Base vectorielle différée : c
 - [x] Initialiser Git localement et créer les documents prescrits.
 - [x] Vérifier JSON, manifeste, identifiants, références, limites de mots et exclusions Git.
 - [x] Enregistrer les résultats observés et le checkpoint PHASE-01.
-- [ ] Réaliser un snapshot Git local si l'identité existante le permet.
+- [x] Réaliser un snapshot Git local avec l'identité existante, sans modification de configuration.
 
 ## Audit de périmètre
 Fait vérifié : aucun code applicatif initial ; dossier .playwright-mcp issu de la navigation.
@@ -22,6 +22,7 @@ UI/UX Pro Max, Impeccable et base vectorielle : non utilisés, non installés, d
 
 ## Checkpoint PHASE-01
 Statut : documentation vérifiée ; attente de validation de PHASE-02.
+Snapshot initial observé : 675ebd5, « docs: initialize phase 01 project memory », 16 fichiers. La présente ligne de preuve est enregistrée dans un commit documentaire de suivi.
 Fichiers modifiés : toutes les entrées du MANIFEST ; liste exhaustive à la vérification Git.
 Décisions : DEC-001 à DEC-006 ; aucune stack applicative validée.
 Exigences de cette tâche : REQ-001 à REQ-007.
