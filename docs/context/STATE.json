@@ -2,12 +2,12 @@
     "schema_version":  1,
     "phase":  "PROTOTYPE-01",
     "task_id":  "TASK-008",
-    "status":  "in_progress",
-    "owner":  "Codex",
-    "lock":  "TASK-008",
-    "last_checkpoint":  "PROTOCOL-01",
+    "status":  "prototype_verified_awaiting_visual_choice",
+    "owner":  null,
+    "lock":  null,
+    "last_checkpoint":  "PROTOTYPE-01",
     "next_task":  "TASK-007",
-    "next_action":  "TASK-008 : génération Emergent en cours ; inspecter le projet existant puis sa preview, sans resoumettre le brief.",
+    "next_action":  "Revue visuelle A/Récit et B/Atelier ; retenir une direction puis reprendre TASK-007 sans considérer les stacks de production validées.",
     "next_phase_authorized":  true,
     "updated":  "2026-12-01",
     "completed_checkpoints":  [
@@ -17,7 +17,21 @@
                                   "PHASE-04-PROPOSAL",
                                   "PHASE-05",
                                   "PHASE-06-PROPOSAL",
-                                  "PROTOCOL-01"
+                                  "PROTOCOL-01",
+                                  "PROTOTYPE-01"
                               ],
-    "verification_report":  "docs/tasks/PROTOCOL_01.md"
+    "verification_report":  "docs/tasks/PROTOTYPE_01.md",
+    "external_task":  {
+                          "provider":  "Emergent",
+                          "project_name":  "analyse-sinistre",
+                          "observed_task_id":  "c72da40c-2a40-4985-a082-9796996701bc",
+                          "editor_url":  "https://app.emergent.sh/chat",
+                          "preview_url":  "https://analyse-sinistre--0juzdt2a.preview.emergentagent.com/",
+                          "status":  "finished_preview_verified",
+                          "submitted_briefs":  4,
+                          "initial_included_credits":  10,
+                          "last_observed_credits":  1.2,
+                          "purchase_authorized":  false,
+                          "publication_requested":  false
+                      }
 }

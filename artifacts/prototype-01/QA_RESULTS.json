@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "preview": "https://analyse-sinistre--0juzdt2a.preview.emergentagent.com/",
+  "status": "verified_prototype",
+  "math": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "results": [
+      {
+        "name": "A_initial_heures",
+        "pass": true,
+        "details": {
+          "actual": 10,
+          "expected": 10
+        }
+      },
+      {
+        "name": "A_initial_capaciteValorisee",
+        "pass": true,
+        "details": {
+          "actual": 300,
+          "expected": 300
+        }
+      },
+      {
+        "name": "A_initial_netMensuel",
+        "pass": true,
+        "details": {
+          "actual": -100,
+          "expected": -100
+        }
+      },
+      {
+        "name": "A_initial_cumul",
+        "pass": true,
+        "details": {
+          "actual": -2200,
+          "expected": -2200
+        }
+      },
+      {
+        "name": "A_initial_roiTheorique",
+        "pass": true,
+        "details": {
+          "actual": -220,
+          "expected": -220
+        }
+      },
+      {
+        "name": "A_taux100_netMensuel",
+        "pass": true,
+        "details": {
+          "actual": 200,
+          "expected": 200
+        }
+      },
+      {
+        "name": "A_taux100_cumul",
+        "pass": true,
+        "details": {
+          "actual": 1400,
+          "expected": 1400
+        }
+      },
+      {
+        "name": "A_taux100_roiTheorique",
+        "pass": true,
+        "details": {
+          "actual": 140,
+          "expected": 140
+        }
+      },
+      {
+        "name": "A_taux100_delai",
+        "pass": true,
+        "details": {
+          "actual": 5,
+          "expected": 5
+        }
+      },
+      {
+        "name": "B_distinct_container",
+        "pass": true,
+        "details": "Atelier composition"
+      },
+      {
+        "name": "B_preserve_taux100",
+        "pass": true,
+        "details": "Shared input across variants"
+      },
+      {
+        "name": "B_taux100_netMensuel",
+        "pass": true,
+        "details": {
+          "actual": 200,
+          "expected": 200
+        }
+      },
+      {
+        "name": "B_taux100_cumul",
+        "pass": true,
+        "details": {
+          "actual": 1400,
+          "expected": 1400
+        }
+      },
+      {
+        "name": "B_reset_all",
+        "pass": true,
+        "details": {
+          "volume": "100",
+          "tempsInitial": "30",
+          "tempsCible": "24",
+          "coutHoraire": "30",
+          "coutRecurrent": "100",
+          "investissement": "1000",
+          "tauxRealisation": "0",
+          "horizon": "12"
+        }
+      },
+      {
+        "name": "B_zero_volume_hours",
+        "pass": true,
+        "details": "0 h/mois"
+      },
+      {
+        "name": "B_zero_volume_costs",
+        "pass": true,
+        "details": "-100 €/mois"
+      },
+      {
+        "name": "B_zero_investment_safe",
+        "pass": true,
+        "details": "Non défini (investissement = 0 €)"
+      },
+      {
+        "name": "B_slower_target_negative",
+        "pass": true,
+        "details": "-250 h/mois"
+      },
+      {
+        "name": "no_NaN_Infinity",
+        "pass": true,
+        "details": "Visible text"
+      }
+    ]
+  },
+  "initialUx": {
+    "results": [
+      {
+        "name": "reading_modes_change_content",
+        "pass": true,
+        "details": {
+          "decideur": "Sponsor Métier & Direction des Opérations",
+          "expert": "Lead Business Analyst & Architecte Fonctionnel"
+        }
+      },
+      {
+        "name": "to_be_step_value",
+        "pass": true,
+        "details": "ÉTAPE 1/5\n-2 min\nRéception\n4 min"
+      },
+      {
+        "name": "process_step_details",
+        "pass": true,
+        "details": "Selected step heading"
+      },
+      {
+        "name": "cta_scroll_to_simulator",
+        "pass": false,
+        "details": "CTA moves to simulator"
+      },
+      {
+        "name": "about_limits",
+        "pass": true,
+        "details": "Note de conception & cadrage\nÀ propos de la comparaison (A · Récit vs B · Atelier)\n\nCette maquette exploratoire front-end présente deux partis-pris de restitution pour un même cas d'étude Business Analyst en assurance :\n\nA · Récit (Éditorial & Stratégie)\n\nÉvoque une future architecture Next.js statique hautement éditoriale, pensée pour une revue de gouvernance, un comité de direction ou une consultation approfondie sur grand écran avec diagramme isométrique en couches.\n\nB · Atelier (Cockpit & Modélisation)\n\nÉvoque un outil de travail réactif React / Vite façon studio de conception, pensé pour "
+      },
+      {
+        "name": "modal_escape_close",
+        "pass": false,
+        "details": "Escape"
+      },
+      {
+        "name": "recit_mobile_no_page_overflow",
+        "pass": true,
+        "details": {
+          "viewport": 390,
+          "scrollWidth": 375
+        }
+      },
+      {
+        "name": "recit_mobile_switch_visible",
+        "pass": true,
+        "details": "Persistent selector"
+      },
+      {
+        "name": "atelier_mobile_no_page_overflow",
+        "pass": true,
+        "details": {
+          "viewport": 390,
+          "scrollWidth": 375
+        }
+      },
+      {
+        "name": "atelier_mobile_switch_visible",
+        "pass": true,
+        "details": "Persistent selector"
+      },
+      {
+        "name": "reduced_motion_enabled",
+        "pass": true,
+        "details": "Browser media setting"
+      },
+      {
+        "name": "keyboard_variant_switch",
+        "pass": true,
+        "details": "Enter on A switch"
+      },
+      {
+        "name": "keyboard_focus_style",
+        "pass": true,
+        "details": {
+          "outline": "auto",
+          "outlineWidth": "1px",
+          "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+        }
+      }
+    ]
+  },
+  "settledNavigation": {
+    "results": [
+      {
+        "name": "cta_navigation_settled",
+        "pass": true,
+        "details": {
+          "scrollY": 2274,
+          "heading": 292,
+          "hero": true
+        }
+      },
+      {
+        "name": "modal_escape_settled",
+        "pass": true
+      },
+      {
+        "name": "A_mobile_width",
+        "pass": true,
+        "details": {
+          "width": 390,
+          "scrollWidth": 375
+        }
+      }
+    ]
+  },
+  "interpretation": "Two immediate navigation checks were false negatives caused by asynchronous UI transitions; superseded by settledNavigation. The first B journey timeout was a test-path issue: the simulator tab must be opened. Real visual/content issues were sent to Emergent for correction. The negative chart label assertion was incorrect: +1000 is the upper axis bound. Geometry checks verify initial -1000 in both scenarios. A real pulse animation remains under reduced-motion in B; correction queued.",
+  "regression": {
+    "results": [
+      {
+        "name": "A_initial_heures",
+        "pass": true,
+        "details": {
+          "actual": 10,
+          "expected": 10
+        }
+      },
+      {
+        "name": "A_initial_capaciteValorisee",
+        "pass": true,
+        "details": {
+          "actual": 300,
+          "expected": 300
+        }
+      },
+      {
+        "name": "A_initial_netMensuel",
+        "pass": true,
+        "details": {
+          "actual": -100,
+          "expected": -100
+        }
+      },
+      {
+        "name": "A_initial_cumul",
+        "pass": true,
+        "details": {
+          "actual": -2200,
+          "expected": -2200
+        }
+      },
+      {
+        "name": "A_initial_roiTheorique",
+        "pass": true,
+        "details": {
+          "actual": -220,
+          "expected": -220
+        }
+      },
+      {
+        "name": "negative_investment_chart_label",
+        "pass": false,
+        "details": [
+          "0 €",
+          "+1000 €",
+          "-2200 €",
+          "M0",
+          "M6",
+          "M12"
+        ]
+      },
+      {
+        "name": "A_fictional_content",
+        "pass": true,
+        "details": "Unsupported claims removed"
+      },
+      {
+        "name": "title_descriptive",
+        "pass": true,
+        "details": "Business Analyst Studio — Comparateur (A · Récit / B · Atelier)"
+      },
+      {
+        "name": "A_100_netMensuel",
+        "pass": true,
+        "details": {
+          "actual": 200,
+          "expected": 200
+        }
+      },
+      {
+        "name": "A_100_cumul",
+        "pass": true,
+        "details": {
+          "actual": 1400,
+          "expected": 1400
+        }
+      },
+      {
+        "name": "A_100_roiTheorique",
+        "pass": true,
+        "details": {
+          "actual": 140,
+          "expected": 140
+        }
+      },
+      {
+        "name": "A_100_delai",
+        "pass": true,
+        "details": {
+          "actual": 5,
+          "expected": 5
+        }
+      },
+      {
+        "name": "B_shared_rate",
+        "pass": true,
+        "details": "preserved"
+      },
+      {
+        "name": "B_shared_net",
+        "pass": true,
+        "details": "+200 €/mois"
+      },
+      {
+        "name": "B_shared_cumul",
+        "pass": true,
+        "details": "+1 400 €"
+      },
+      {
+        "name": "B_reset_all",
+        "pass": true,
+        "details": {
+          "volume": "100",
+          "tempsInitial": "30",
+          "tempsCible": "24",
+          "coutHoraire": "30",
+          "coutRecurrent": "100",
+          "investissement": "1000",
+          "tauxRealisation": "0",
+          "horizon": "12"
+        }
+      },
+      {
+        "name": "B_KPI_text_fits",
+        "pass": true,
+        "details": [
+          {
+            "id": "sim-value-heures",
+            "width": 233,
+            "scrollWidth": 233,
+            "right": 1070.4375,
+            "parentRight": 1087.4375
+          },
+          {
+            "id": "sim-value-capaciteValorisee",
+            "width": 233,
+            "scrollWidth": 233,
+            "right": 1351,
+            "parentRight": 1368
+          },
+          {
+            "id": "sim-value-netMensuel",
+            "width": 233,
+            "scrollWidth": 233,
+            "right": 1070.4375,
+            "parentRight": 1087.4375
+          },
+          {
+            "id": "sim-value-cumul",
+            "width": 233,
+            "scrollWidth": 233,
+            "right": 1351,
+            "parentRight": 1368
+          }
+        ]
+      },
+      {
+        "name": "zero_volume",
+        "pass": true,
+        "details": "hours0/net-100"
+      },
+      {
+        "name": "zero_investment",
+        "pass": true,
+        "details": "Non défini (investissement = 0 €)"
+      },
+      {
+        "name": "negative_capacity",
+        "pass": true,
+        "details": "-250 h/mois"
+      },
+      {
+        "name": "no_invalid_numbers",
+        "pass": true,
+        "details": "visible values"
+      },
+      {
+        "name": "B_no_unsupported_claims",
+        "pass": true,
+        "details": "fictional generic case"
+      },
+      {
+        "name": "B_mobile_no_page_overflow",
+        "pass": true,
+        "details": "390px"
+      }
+    ],
+    "mobileButtons": [
+      {
+        "text": "Contexte et indicateursRecruteurAfficher",
+        "id": "atelier-mobile-sidebar-toggle",
+        "expanded": "false"
+      }
+    ]
+  },
+  "geometryAndMobile": {
+    "results": [
+      {
+        "name": "chart_baseline_starts_minus1000",
+        "pass": true,
+        "details": {
+          "startY": 123.125,
+          "zeroY": 71.5625,
+          "endY": 185,
+          "labels": [
+            "0 €",
+            "+1000 €",
+            "-2200 €",
+            "M0",
+            "M6",
+            "M12"
+          ],
+          "inferredStartValue": -1000
+        }
+      },
+      {
+        "name": "chart_positive_starts_minus1000",
+        "pass": true,
+        "details": {
+          "startY": 185,
+          "zeroY": 116.25,
+          "endY": 20,
+          "labels": [
+            "0 €",
+            "+1400 €",
+            "-1000 €",
+            "M0",
+            "M6",
+            "M12"
+          ],
+          "inferredStartValue": -1000
+        }
+      },
+      {
+        "name": "mobile_context_collapsed",
+        "pass": true,
+        "details": "collapsed by default"
+      },
+      {
+        "name": "mobile_context_opens",
+        "pass": true,
+        "details": "click opens"
+      },
+      {
+        "name": "mobile_context_keyboard_closes",
+        "pass": true,
+        "details": "Enter closes"
+      },
+      {
+        "name": "mobile_simulator_visible",
+        "pass": true,
+        "details": "simulator reachable"
+      },
+      {
+        "name": "A_mobile_no_overflow",
+        "pass": true,
+        "details": "390px"
+      },
+      {
+        "name": "keyboard_variant_B",
+        "pass": true,
+        "details": "keyboard switch"
+      },
+      {
+        "name": "reduced_motion_no_perpetual_animations",
+        "pass": false,
+        "details": {
+          "perpetual": 1,
+          "media": true
+        }
+      }
+    ]
+  },
+  "finalReducedMotion": {
+    "results": [
+      {
+        "name": "atelier_reduced_motion",
+        "pass": true,
+        "details": {
+          "reduced": true,
+          "running": 0,
+          "pulse": [
+            "none"
+          ]
+        }
+      },
+      {
+        "name": "recit_reduced_motion",
+        "pass": true,
+        "details": {
+          "reduced": true,
+          "running": 0,
+          "pulse": []
+        }
+      }
+    ]
+  },
+  "finalNavigation": {
+    "results": [
+      {
+        "name": "B_header_simulator_opens",
+        "pass": true,
+        "details": {
+          "inputs": 8
+        }
+      },
+      {
+        "name": "B_rate100_net",
+        "pass": true,
+        "details": "+200 €/mois"
+      },
+      {
+        "name": "B_header_case_opens",
+        "pass": true,
+        "details": "Process step visible"
+      },
+      {
+        "name": "B_navigation_preserves_parameters",
+        "pass": true,
+        "details": "rate100 persists"
+      },
+      {
+        "name": "B_mobile_header_navigation",
+        "pass": true,
+        "details": {
+          "rate": "100"
+        }
+      },
+      {
+        "name": "B_mobile_reset_baseline",
+        "pass": true,
+        "details": "-100 €/mois"
+      },
+      {
+        "name": "B_no_overflow",
+        "pass": true,
+        "details": "390px"
+      },
+      {
+        "name": "B_reduced_motion_preserved",
+        "pass": true,
+        "details": {
+          "running": 0
+        }
+      }
+    ]
+  },
+  "resolvedChecks": {
+    "negative_investment_chart_label": "Superseded by geometry checks: axis upper bound is not the first data value.",
+    "reduced_motion_no_perpetual_animations": "Resolved by motion-reduce:animate-none; both variants report zero perpetual animations.",
+    "B_global_navigation": "Resolved; desktop/mobile header selects simulator/process and preserves all parameter state tested."
+  },
+  "consoleLimit": "One preview development WebSocket Back-Forward Cache error during tab switching; no engine exception identified.",
+  "lastObservedIncludedCredits": 1.2,
+  "initialIncludedCredits": 10,
+  "vendorState": "Agent terminé; En attente de votre prochain message"
+}

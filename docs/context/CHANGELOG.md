@@ -27,3 +27,4 @@ Les preuves finales sont consignées dans docs/tasks/PHASE_01.md.
 - Modèle Flash sélectionné, template web disponible, A/Récit et formules détaillées choisis dans le questionnaire.
 - Aucune option C dans la comparaison ; aucune adoption finale de stack ni publication demandée.
 - Résultats réels et état de reprise à consigner dans PROTOTYPE_01.
+- Comparateur livré : preview effectivement testée, quatre envois (brief et trois corrections ciblées), huit captures avant/après et preuves JSON. Navigation Atelier, cartes KPI, textes fictifs, contexte mobile et mouvement réduit corrigés ; aucune publication ni achat exécuté.

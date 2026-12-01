@@ -92,7 +92,7 @@
                       },
                       {
                           "path":  "docs/context/EXECUTION_POLICY.md",
-                          "version":  1,
+                          "version":  2,
                           "load":  "selon tâche"
                       },
                       {
@@ -247,7 +247,7 @@
                       },
                       {
                           "path":  "docs/EMERGENT_PROTOTYPE_BRIEF.md",
-                          "version":  1,
+                          "version":  2,
                           "load":  "selon tâche prototype/protocole"
                       },
                       {
@@ -259,6 +259,56 @@
                           "path":  "docs/tasks/PROTOCOL_01.md",
                           "version":  1,
                           "load":  "selon tâche prototype/protocole"
+                      },
+                      {
+                          "path":  "docs/PROTOTYPE_COMPARISON.md",
+                          "version":  1,
+                          "load":  "preuve QA et revue visuelle uniquement"
+                      },
+                      {
+                          "path":  "artifacts/prototype-01/QA_RESULTS.json",
+                          "version":  1,
+                          "load":  "preuve QA et revue visuelle uniquement"
+                      },
+                      {
+                          "path":  "artifacts/prototype-01/a-desktop-initial.png",
+                          "version":  1,
+                          "load":  "preuve QA et revue visuelle uniquement"
+                      },
+                      {
+                          "path":  "artifacts/prototype-01/a-mobile-initial.png",
+                          "version":  1,
+                          "load":  "preuve QA et revue visuelle uniquement"
+                      },
+                      {
+                          "path":  "artifacts/prototype-01/b-desktop-initial.png",
+                          "version":  1,
+                          "load":  "preuve QA et revue visuelle uniquement"
+                      },
+                      {
+                          "path":  "artifacts/prototype-01/b-mobile-initial.png",
+                          "version":  1,
+                          "load":  "preuve QA et revue visuelle uniquement"
+                      },
+                      {
+                          "path":  "artifacts/prototype-01/a-desktop-final.png",
+                          "version":  1,
+                          "load":  "preuve QA et revue visuelle uniquement"
+                      },
+                      {
+                          "path":  "artifacts/prototype-01/a-mobile-final.png",
+                          "version":  1,
+                          "load":  "preuve QA et revue visuelle uniquement"
+                      },
+                      {
+                          "path":  "artifacts/prototype-01/b-desktop-final.png",
+                          "version":  1,
+                          "load":  "preuve QA et revue visuelle uniquement"
+                      },
+                      {
+                          "path":  "artifacts/prototype-01/b-mobile-final.png",
+                          "version":  1,
+                          "load":  "preuve QA et revue visuelle uniquement"
                       }
                   ],
     "task_context":  {
@@ -314,7 +364,9 @@
                                           "docs/EMERGENT_PROTOTYPE_BRIEF.md",
                                           "docs/tasks/PROTOTYPE_01.md",
                                           "docs/SIMULATION_RULES.md",
-                                          "references/methodology/ANALYSIS_GUIDE.md"
+                                          "references/methodology/ANALYSIS_GUIDE.md",
+                                          "docs/PROTOTYPE_COMPARISON.md",
+                                          "artifacts/prototype-01/QA_RESULTS.json"
                                       ],
                          "TASK-009":  [
                                           "AGENTS.md",

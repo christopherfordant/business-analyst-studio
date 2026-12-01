@@ -11,6 +11,7 @@ Poursuivre les étapes du projet avec les skills pertinents et des checkpoints l
 - Escalade : consigner tâche, motif, options exposées par l'outil et résultat. Pas d'essais de plusieurs modèles sans critère d'arrêt.
 - Un modèle moins coûteux ne consomme pas nécessairement moins de tokens. Mesurer entrée, sortie, latence et coût uniquement si des métriques fiables existent.
 - Cette session n'a pas modifié son propre modèle ou son effort ; aucun routage de modèles supplémentaire n'a été exécuté.
+- Mise à jour prototype : modèle actif de Codex inchangé ; Gemini3.8Flash a été sélectionné explicitement dans Emergent pour TASK-008. L'observation historique ci-dessus concernait la phase documentaire. Aucun réglage d'effort Emergent exposé ni économie de tokens mesurée.
 - Ne pas déléguer, multiplier les agents ou installer un orchestrateur pour une simple économie supposée.
 - Recherche ciblée : manifeste, fichier utile, extrait court. Les images sont rouvertes pour les lots de vérification selon l'instruction utilisateur.
 

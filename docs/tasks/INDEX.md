@@ -8,6 +8,6 @@
 | TASK-005 | PHASE-05 | Terminée, catalogue documentaire | TASK-004 | Catalogue des visualisations ; pas d'implémentation |
 | TASK-006 | PHASE-06 | Proposition vérifiée, à relire | TASK-005 | Architecture technique, contrats et transmission |
 | TASK-007 | PHASE-07 | Préparée, références artistiques attendues | TASK-006 | Analyse des références visuelles, prompt HANDOFF_CLAUDE |
-| TASK-008 | PROTOTYPE-01 | En cours dans Emergent | Autorisation SRC-008/SRC-009, indépendant de TASK-007 | Deux maquettes comparatives, Playwright et preuves |
+| TASK-008 | PROTOTYPE-01 | Livrée et vérifiée, revue visuelle à effectuer | Autorisation SRC-008/SRC-009, indépendant de TASK-007 | Deux maquettes comparatives, Playwright et preuves |
 | TASK-009 | PROTOCOL-01 | Terminée, vérifiée | SRC-009 | Méthode senior commune dans AGENTS/CLAUDE |
 Les phases suivantes seront détaillées à partir des exigences pertinentes au moment de leur autorisation.
