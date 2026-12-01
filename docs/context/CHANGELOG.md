@@ -20,3 +20,10 @@ Les preuves finales sont consignées dans docs/tasks/PHASE_01.md.
 - Transmission Claude préparée ; aucun envoi à un autre agent.
 - Sources officielles consultées ; conditions de bpmn-js relevées ; conditions GSAP non conclues.
 - Vérification documentaire et arithmétique de conception dans VERIFICATION_05_06.md ; aucun benchmark produit.
+
+## 2026-12-01 — protocole senior et prototype Emergent
+- Protocole persistant intégré à AGENTS.md avec renvoi CLAUDE.md.
+- Prototype comparatif autorisé ; brief fictif préparé et soumis une fois à Emergent.
+- Modèle Flash sélectionné, template web disponible, A/Récit et formules détaillées choisis dans le questionnaire.
+- Aucune option C dans la comparaison ; aucune adoption finale de stack ni publication demandée.
+- Résultats réels et état de reprise à consigner dans PROTOTYPE_01.

@@ -23,5 +23,8 @@
 | REQ-018 | Permission conditionnelle | Utiliser Spec Kit, LangGraph et GitHub Projects si besoin démontré | Évaluation dans SKILLS_AND_MCP ; aucun usage obligatoire |
 | REQ-019 | Déclinaison proposée de la vision | Catalogue des 35 visualisations : besoin, données, interaction, invariant et alternative | TASK-005 ; VIS-001 à VIS-035 ; critères VAC associés |
 | REQ-020 | Déclinaison proposée de la vision | Architecture, contrats et calculs séparés du rendu, avec unités et limites | TASK-006 ; ARCHITECTURE, DATA_CONTRACTS, SIMULATION_RULES |
+| REQ-021 | Demande utilisateur | Comparateur exploratoire dans Emergent avec deux variantes ; aucune option C | SRC-007/SRC-008 ; TASK-008 ; critères PAC |
+| REQ-022 | Demande utilisateur | Formaliser le protocole senior dans les instructions des agents | SRC-009 ; TASK-009 ; AGENTS.md partagé par CLAUDE.md |
+| REQ-023 | Demande utilisateur | Aucun achat ou action irréversible sans accord ; autonomie sur tâches autorisées et réversibles | SRC-009 ; protocole et limites du prototype |
 
 Catalogue détaillé d'animations, liste de technologies à comparer et livrables d'architecture : intentions du cadrage historique SRC-002 ; différés aux tâches correspondantes, sans sélection ni installation implicite.

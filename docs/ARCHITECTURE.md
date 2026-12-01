@@ -10,7 +10,8 @@ Le moteur métier doit rester indépendant du navigateur, de la caméra et de la
 |---|---|---|---|
 | A — React/TypeScript et Next.js avec export statique | Pages de cas préconstruites, interactions navigateur et éventuelle évolution serveur | Contraintes de l'export ; environnement de build à mesurer | Préférée pour le portfolio public, sous validation |
 | B — React/TypeScript et Vite | Base front-end simple pour prototypes et simulations | Stratégie de contenu indexable/prérendu à décider pour le portfolio | Alternative si priorité au prototype autonome |
-| C — Application avec backend, comptes, base et orchestration IA dès le départ | Possibilités futures de SaaS | Complexité, sécurité, coûts et exploitation sans besoin validé | Différée |
+
+L'ancienne option C est retirée de la comparaison sur demande explicite de l'utilisateur (SRC-007), sans effacer l'historique Git. Le comparateur Emergent autorisé en SRC-008 explore les expériences A/Récit et B/Atelier dans un même runtime ; il ne valide pas les deux stacks.
 
 Next.js permet l'export HTML/CSS/JS mais certaines fonctions serveur ne sont pas compatibles : cookies, Server Actions, logique dynamique requérant un serveur et optimisation d'image par défaut. Les paramètres des routes de cas doivent être connus au build. [Documentation officielle](https://nextjs.org/docs/app/guides/static-exports).
 Vite est une alternative de construction front-end ; son adoption ne choisit pas à elle seule une stratégie de contenu. [Guide officiel](https://vite.dev/guide/).

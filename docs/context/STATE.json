@@ -1,13 +1,13 @@
 {
     "schema_version":  1,
-    "phase":  "PHASE-06",
-    "task_id":  "TASK-006",
-    "status":  "proposal_ready_for_review",
-    "owner":  null,
-    "lock":  null,
-    "last_checkpoint":  "PHASE-06-PROPOSAL",
+    "phase":  "PROTOTYPE-01",
+    "task_id":  "TASK-008",
+    "status":  "in_progress",
+    "owner":  "Codex",
+    "lock":  "TASK-008",
+    "last_checkpoint":  "PROTOCOL-01",
     "next_task":  "TASK-007",
-    "next_action":  "Revoir MVP et architecture proposés ; TASK-007 : analyser les références artistiques effectivement disponibles via HANDOFF_CLAUDE.",
+    "next_action":  "TASK-008 : génération Emergent en cours ; inspecter le projet existant puis sa preview, sans resoumettre le brief.",
     "next_phase_authorized":  true,
     "updated":  "2026-12-01",
     "completed_checkpoints":  [
@@ -16,7 +16,8 @@
                                   "PHASE-03",
                                   "PHASE-04-PROPOSAL",
                                   "PHASE-05",
-                                  "PHASE-06-PROPOSAL"
+                                  "PHASE-06-PROPOSAL",
+                                  "PROTOCOL-01"
                               ],
-    "verification_report":  "docs/tasks/VERIFICATION_05_06.md"
+    "verification_report":  "docs/tasks/PROTOCOL_01.md"
 }

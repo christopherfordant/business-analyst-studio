@@ -18,3 +18,7 @@ Une décision proposée ne devient validée qu'avec une preuve d'accord utilisat
 | DEC-013 | Proposition | Architecture statique orientée contenu et calculs locaux ; préférence Next.js, alternative Vite ; choix utilisateur requis avant installation. |
 | DEC-014 | Proposition | Séparer capacité libérée, valeur théorique et traduction monétaire ; taux de référence nul sans preuve de réalisation. |
 | DEC-015 | Proposition | Contrats versionnés et domaine pur ; charger les adaptateurs visuels selon besoin et fournir une alternative légère. |
+| DEC-016 | Décision validée par demande d'exécution | Comparateur Emergent seul, un projet et deux maquettes ; option C écartée. Autorisation limitée au prototype et au brief fictif, SRC-007/SRC-008/SRC-009. |
+| DEC-017 | Choix opérationnel réversible | A/Récit éditorial par défaut et B/Atelier interactif ; même logique/données. Ne pas les présenter comme deux frameworks validés. |
+| DEC-018 | Choix opérationnel observé | Gemini 3.8 Flash sélectionné dans Emergent ; modèle actif de Codex inchangé. Aucun réglage d'effort exposé ni gain de coût/tokens mesuré. |
+| DEC-019 | Décision validée par demande utilisateur | AGENTS.md porte le protocole senior ; CLAUDE.md y renvoie. Autonomie, preuves, contexte et absence de dépenses non autorisées, SRC-009. |

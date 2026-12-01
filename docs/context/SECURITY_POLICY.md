@@ -14,5 +14,6 @@ Version 2 ; poursuite documentaire autorisée par SRC-005. Audit des faits et li
 - Les permissions annoncées par l'environnement sont consignées en PHASE-02. Les paramètres réels des comptes et droits OAuth restent non vérifiés ; la poursuite documentaire n'en dépend pas.
 - Les deux images explicitement fournies peuvent être lues et copiées dans references/methodology pour la méthode QA ; aucun droit de publication n'est présumé.
 - Spec Kit, LangGraph et GitHub Projects peuvent être évalués selon le besoin. Aucun ajout n'est nécessaire aujourd'hui ; une destination distante et les données à envoyer doivent être déterminées avant une éventuelle écriture.
+- Exception de portée explicitement autorisée par SRC-008/SRC-009 : créer un prototype dans Emergent et transmettre le brief fictif EMERGENT_PROTOTYPE_BRIEF, sans secrets ni dépôt privé. Pas d'achat, recharge, upgrade, connexion GitHub ou publication demandée.
 
 En cas de doute concret : arrêter l'action concernée, documenter le risque et demander la précision indispensable.
