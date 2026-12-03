@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react";
 import { JourneyHeader, JOURNEY_STEPS } from "@/components/common/NavigationAndModals";
 import { RecitSection } from "@/components/journey/RecitSection";
 import { DetailSection } from "@/components/journey/DetailSection";
+import { PilotageSection } from "@/components/journey/PilotageSection";
 import { Atelier } from "@/components/atelier/Atelier";
 import { PROFILES } from "@/data/caseStudyData";
 import { getCase } from "@/data/cases";
@@ -17,7 +18,7 @@ function scrollToSection(id) {
 }
 
 /**
- * Single journey (DEC-025): 1 · le cas (récit), 2 · l'atelier (3D + formules), 3 · le détail.
+ * Single journey (DEC-025): 1 · le cas (récit), 2 · l'atelier (3D + formules), 3 · le pilotage (lot 4), 4 · le détail.
  * One parameter state for the whole page; the atelier itself is the reusable component also served at /atelier/.
  */
 export default function App() {
@@ -71,6 +72,8 @@ export default function App() {
             <Atelier caseData={caseData} profile={profile} {...sim} />
           </div>
         </section>
+
+        <PilotageSection onInject={measured => Object.entries(measured).forEach(([k, v]) => sim.onParamChange(k, v))} />
 
         <DetailSection caseData={caseData} />
       </main>

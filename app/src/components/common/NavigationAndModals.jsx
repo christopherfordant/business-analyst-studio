@@ -1,5 +1,5 @@
 import React from "react";
-import { BookOpen, Box, FileSearch, HelpCircle, RotateCcw, ShieldCheck, ExternalLink } from "lucide-react";
+import { BarChart3, BookOpen, Box, FileSearch, HelpCircle, RotateCcw, ShieldCheck, ExternalLink } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -13,7 +13,8 @@ import { Button } from "@/components/ui/button";
 export const JOURNEY_STEPS = [
   { id: "section-overview", label: "1 · Le cas", icon: BookOpen },
   { id: "section-atelier", label: "2 · L'atelier", icon: Box },
-  { id: "section-detail", label: "3 · Le détail", icon: FileSearch },
+  { id: "section-pilotage", label: "3 · Le pilotage", icon: BarChart3 },
+  { id: "section-detail", label: "4 · Le détail", icon: FileSearch },
 ];
 
 export function JourneyHeader({ activeSection, onResetSimulation, isAboutOpen, setIsAboutOpen }) {

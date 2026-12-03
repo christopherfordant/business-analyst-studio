@@ -7,7 +7,7 @@ Le projet distingue volontairement la **capacité libérée** de l'**économie r
 Projet personnel de portfolio, conçu et piloté par Christopher Fordant.
 
 **Démo en ligne :** https://christopherfordant.github.io/business-analyst-studio/ (Chrome ou Edge récents ; la 3D bascule vers un tableau si la carte graphique est indisponible).
-La page suit un parcours unique : **1 · le cas** (problème et processus), **2 · l'atelier** (simulateur 3D), **3 · le détail** (recommandation, options, BPMN, matrice de traçabilité). L'atelier existe aussi seul : https://christopherfordant.github.io/business-analyst-studio/atelier/
+La page suit un parcours unique : **1 · le cas** (problème et processus), **2 · l'atelier** (simulateur 3D), **3 · le pilotage** (tableau de bord des 7 indicateurs sur six mois de pilote fictif), **4 · le détail** (recommandation, options, BPMN, matrice de traçabilité). L'atelier existe aussi seul : https://christopherfordant.github.io/business-analyst-studio/atelier/
 
 ![Ville de données : capacité valorisée (rang arrière) et cumul net (rang avant), pertes sous le plan zéro](artifacts/atelier-3d/fidelity/v18-a/city-default.png)
 
@@ -23,10 +23,12 @@ La page suit un parcours unique : **1 · le cas** (problème et processus), **2 
 | Cadrer un cas métier de bout en bout | [docs/cas-sinistres/](docs/cas-sinistres/) : irritants, RACI, BPMN AS-IS / TO-BE, 10 user stories, 7 indicateurs, options comparées, recommandation de pilote (cas fictif) |
 | Cadrer l'usage de l'IA sans se laisser porter par elle | [docs/cas-sinistres/ia-et-donnees.md](docs/cas-sinistres/ia-et-donnees.md) : règles d'abord, métriques adaptées (précision et rappel plutôt qu'exactitude), seuils fixés avant le développement, décision humaine |
 | Mesurer un résultat sans se tromper de cause | [docs/cas-sinistres/indicateurs.md](docs/cas-sinistres/indicateurs.md) : mesure de référence, groupe témoin, critères figés avant les résultats |
+| Modéliser des données et écrire du SQL qui répond à une question métier | [docs/cas-sinistres/donnees/](docs/cas-sinistres/donnees/) : modèle de 8 tables, dictionnaire de données, 3 requêtes commentées (différence de différences, médiane en jours ouvrés, règle de décision), chacune avec le piège qu'elle évite ; les tests vérifient que le SQL et le tableau de bord donnent les mêmes chiffres |
+| Piloter un projet par les indicateurs | Démo, partie « Le pilotage » : décision calculée avec la règle fixée avant le pilote, effet attribuable corrigé par la cellule témoin, mesures reportables dans l'atelier |
 | Relier chaque besoin à sa preuve | Démo, partie « Le détail » : matrice besoin → user story → indicateur → écran |
 | Tracer ses choix et ses compromis | [docs/tasks/ATELIER_3D_01.md](docs/tasks/ATELIER_3D_01.md) : chaque itération, sa mesure, ce qui a été retenu ou rejeté et pourquoi |
 
-En cours : modèle de données, requêtes SQL et tableau de bord des indicateurs.
+En cours : relecture critique de la démo et du README par un recruteur simulé (lot 5).
 
 ## Aperçu
 

@@ -74,3 +74,36 @@ html{scroll-padding-top:6rem}
 }
 .list-decimal{list-style:decimal}
 .pl-5{padding-left:1.25rem}
+
+/* Pilot dashboard (lot 4) */
+.pilot-section{background:#FAF8F2;color:#123B32;border-top:1px solid #DDD8C7}
+.pilot-verdict{display:grid;grid-template-columns:1fr;gap:1.5rem;padding:1.5rem;border-radius:1.5rem;background:#123B32;color:#F4F2EA}
+@media (min-width:900px){.pilot-verdict{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);padding:2rem;align-items:center}}
+.pilot-verdict-value{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(2.4rem,5vw,3.25rem);line-height:1.05;margin-top:.4rem}
+.pilot-checks{display:grid;gap:.6rem;font-size:.85rem;line-height:1.45}
+.pilot-checks li{display:flex;gap:.5rem;align-items:flex-start}
+.pilot-checks li svg{flex-shrink:0;margin-top:.15rem}
+.pilot-checks .dim{opacity:.7}
+.pilot-charts{display:grid;grid-template-columns:1fr;gap:1rem}
+@media (min-width:1024px){.pilot-charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pilot-chart{margin:0;padding:1rem 1rem .75rem;border:1px solid #DDD8C7;border-radius:1rem;background:#FFFEFA}
+.pilot-chart figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;font-size:.85rem;margin-bottom:.5rem}
+.pilot-chart svg{display:block;width:100%;height:auto}
+.pilot-chart rect[tabindex]:focus-visible{outline:2px solid #123B32;outline-offset:-2px}
+.pilot-legend{display:flex;gap:1rem;font-size:.75rem;color:#4B6358}
+.pilot-legend span{display:inline-flex;align-items:center;gap:.35rem}
+.pilot-legend i{display:inline-block;width:14px;height:2px;border-radius:1px}
+.pilot-tick{font:500 10.5px "JetBrains Mono",monospace;fill:#758A80;font-variant-numeric:tabular-nums}
+.pilot-label{font:600 11.5px Inter,system-ui,sans-serif;fill:#123B32}
+.pilot-readout{min-height:1.4em;margin-top:.4rem;font-size:.78rem;color:#4B6358}
+.pilot-readout b{color:#123B32}
+.pilot-inject{display:flex;flex-direction:column;gap:1rem;padding:1.25rem 1.5rem;border:1px solid #DDD8C7;border-radius:1rem;background:#F4F2EA;font-size:.9rem;line-height:1.55}
+@media (min-width:900px){.pilot-inject{flex-direction:row;align-items:center;justify-content:space-between}.pilot-inject .reco-cta{margin-top:0;flex-shrink:0}}
+.pilot-inject .reco-cta{background:#123B32;color:#F4F2EA}
+.pilot-inject .reco-cta:hover{background:#1D5547}
+.pilot-ok{color:#1F6B45;font-weight:600;white-space:nowrap}
+.pilot-ko{color:#9A3412;font-weight:600;white-space:nowrap}
+.pilot-details summary{cursor:pointer;font-size:.85rem;font-weight:600;color:#123B32;text-decoration:underline;text-underline-offset:3px}
+.pilot-verdict-note{color:#C9D8CF}
+.pilot-check-ko{color:#F2B8A0}
+@media (max-width:639px){.pilot-tick{font-size:13px}.pilot-label{font-size:15px}.pilot-chart{padding:.75rem .5rem .6rem}}
