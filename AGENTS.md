@@ -38,5 +38,11 @@ Vérifier chaque livrable contre ses critères ; consigner commandes/actions, r�
 Aucune tâche terminée sans preuve. Ne pas confondre prototype visuel, validation technique d'architecture, calcul de conception, test produit et benchmark.
 
 ## 7. Checkpoint et restitution
+Continuité de quota (consigne utilisateur) : dès que le quota hebdomadaire restant de l'outil actif atteint 1 % ou moins, si ce seuil est observé par un indicateur fiable ou signalé par l'utilisateur, préparer la reprise avec Claude. Ne pas confondre quota hebdomadaire, fenêtre de contexte et crédits Emergent. Sauvegarder immédiatement les modifications, décisions, preuves, tâches restantes et opérations externes en cours dans STATE/HANDOFF ; libérer le verrou à la fin de l'unité atomique. Éviter de lancer une nouvelle tâche longue sur le quota presque épuisé. Utiliser Claude seulement si une voie d'accès est effectivement disponible et autorisée, sans achat, clé ou transfert sensible implicite. Sinon fournir la consigne de reprise via CLAUDE.md et signaler que le relais attend son ouverture. Ne jamais prétendre surveiller un quota non exposé ni avoir basculé de modèle sans preuve.
 Après chaque unité : tâche, objectif, fichiers/ressources modifiés, décisions, exigences, vérifications, résultats réels, blocages, prochaine action et contexte minimal de reprise. Mettre à jour STATE, HANDOFF et les registres concernés.
 Restituer les résultats obtenus, preuves et liens utiles, décisions prises, limites et tâches restantes. Indiquer clairement tout livrable incomplet ou non vérifié. Arrêter l'action concernée en cas de confidentialité menacée, dépense non autorisée ou blocage réel ; poursuivre les travaux indépendants possibles.
+
+## 8. Contrat visuel
+Tout travail graphique (Claude ou Codex) applique VISUAL_CONTRACT.md et les protocoles de `protocols/` (dont skills-and-tools.md). Les critères d'acceptation §13 ne se modifient pas pour justifier un résultat insuffisant. Les échanges avec l'application ChatGPT suivent protocols/chatgpt-communication.md.
+
+Autonomie (autorisation utilisateur durable, 2026-12-02) : décisions graphiques et techniques couvertes par VISUAL_CONTRACT.md sans sollicitation ; solliciter l'utilisateur uniquement pour blocage réel, contradiction majeure, dépense ou action sensible. Ne jamais déclarer la conformité sans preuve par critère.

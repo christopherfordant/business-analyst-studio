@@ -16,3 +16,26 @@ coverage/
 *.log
 .DS_Store
 Thumbs.db
+# Dépôt public (décision utilisateur 2026-12-03) : contenus tiers ou privés gardés en local seulement
+references/original-3d/*.jpg
+references/original-3d/*.png
+references/methodology/*.jpg
+artifacts/atelier-3d/chatgpt/**/*.png
+artifacts/atelier-3d/chatgpt/*.png
+artifacts/atelier-3d/compare-*.png
+artifacts/atelier-3d/original-bundle.map
+artifacts/atelier-3d/playwright-results.json
+artifacts/atelier-3d/*.log
+artifacts/atelier-3d/test-output/
+# Itérations intermédiaires (111 Mo) : seule la version retenue v18-a est publiée, sans planches de comparaison
+artifacts/atelier-3d/fidelity/*
+!artifacts/atelier-3d/fidelity/v18-a/
+artifacts/atelier-3d/fidelity/v18-a/compare-*
+# Outils d'agents et skills tiers installés localement
+.agents/
+.claude/
+.specify/
+.impeccable/
+app/dist/
+app/test-results/
+app/playwright-report/

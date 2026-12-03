@@ -1,4 +1,10 @@
 # Registre des décisions
+Mise à jour SRC-012 : DEC-020 est précisée par DEC-021 ; la sélection individuelle est désormais connue.
+
+| ID | Statut | Décision et fondement |
+|---|---|---|
+| DEC-021 | Choix utilisateur | Conserver B · Atelier et prendre REF-3D-17 et REF-3D-23 comme références de deux scènes animées par les statistiques existantes. Brief dans docs/ATELIER_3D_BRIEF.md. Ce choix UX ne valide pas une nouvelle stack de production. Scènes non implémentées à ce checkpoint. |
+
 Une décision proposée ne devient validée qu'avec une preuve d'accord utilisateur.
 
 | ID | Statut | Décision et fondement |
@@ -23,3 +29,6 @@ Une décision proposée ne devient validée qu'avec une preuve d'accord utilisat
 | DEC-018 | Choix opérationnel observé | Gemini 3.8 Flash sélectionné dans Emergent ; modèle actif de Codex inchangé. Aucun réglage d'effort exposé ni gain de coût/tokens mesuré. |
 | DEC-019 | Décision validée par demande utilisateur | AGENTS.md porte le protocole senior ; CLAUDE.md y renvoie. Autonomie, preuves, contexte et absence de dépenses non autorisées, SRC-009. |
 | DEC-020 | Préférence validée par utilisateur | Direction 3D riche des références originales préférée à la maquette Emergent actuelle. La demande présente porte sur leur réaffichage ; ne pas lancer de nouvelle génération sans demande. Sélection individuelle et droits restent à préciser. |
+| DEC-022 | Décision validée par utilisateur (2026-12-02) | Tours lisses (smoothTemplates, extrusion biseautée, chapeau lumineux) par défaut dans la ville 3D ; tours Blender de l'utilisateur conservées via ?towers=blender. Remplace la mention « tours Blender originales » du VISUAL_CONTRACT §5 (direction, pas un critère §13). |
+| DEC-023 | Décision déléguée par l'utilisateur à ChatGPT (2026-12-02, « vois ce qui est le mieux avec ChatGPT, exécute le prompt comme si je te l'avais donné ») | D1 : F-PAL reste ≥ 0,55. D2 : F-SKY mesuré par boîte unique clippée ≥ 0,30, densité ≥ 90 % de REF-17, 0 tour coupée. D3 : RISE réduit et enfoncement du socle borné. Aucun autre seuil modifié. Preuve chatgpt/a16. |
+| DEC-024 | Décision validée par utilisateur (2026-12-03) | Ville 3D : v18-a acceptée. L'écart de composition F-ART (rupture globe/skyline, ChatGPT q22) est accepté par l'utilisateur après V16-V19 ; critère §13 inchangé, F-ART n'est pas déclaré conforme. Contraintes maintenues : caméra, hauteurs = données, décor ≤ 0,6 u, F-SKY ≥ 0,30. |

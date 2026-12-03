@@ -1,4 +1,4 @@
-{
+﻿{
     "schema_version":  1,
     "project":  "Business Analyst Studio",
     "updated":  "2026-12-01",
@@ -12,7 +12,7 @@
     "documents":  [
                       {
                           "path":  "AGENTS.md",
-                          "version":  3,
+                          "version":  4,
                           "load":  "démarrage selon agent"
                       },
                       {
@@ -32,7 +32,7 @@
                       },
                       {
                           "path":  "docs/context/DECISIONS.md",
-                          "version":  5,
+                          "version":  6,
                           "load":  "selon tâche"
                       },
                       {
@@ -57,12 +57,12 @@
                       },
                       {
                           "path":  "docs/tasks/INDEX.md",
-                          "version":  6,
+                          "version":  7,
                           "load":  "selon tâche"
                       },
                       {
                           "path":  "references/README.md",
-                          "version":  6,
+                          "version":  7,
                           "load":  "selon tâche"
                       },
                       {
@@ -77,7 +77,7 @@
                       },
                       {
                           "path":  "docs/context/HANDOFF.md",
-                          "version":  6,
+                          "version":  8,
                           "load":  "démarrage selon agent"
                       },
                       {
@@ -87,12 +87,12 @@
                       },
                       {
                           "path":  "docs/context/STATE.json",
-                          "version":  6,
+                          "version":  8,
                           "load":  "démarrage selon agent"
                       },
                       {
                           "path":  "docs/context/EXECUTION_POLICY.md",
-                          "version":  2,
+                          "version":  3,
                           "load":  "selon tâche"
                       },
                       {
@@ -449,6 +449,11 @@
                           "path":  "references/original-3d/ref-27.jpg",
                           "version":  1,
                           "load":  "références historiques TASK-007 seulement"
+                      },
+                      {
+                          "path":  "docs/ATELIER_3D_BRIEF.md",
+                          "version":  2,
+                          "load":  "selon tache"
                       }
                   ],
     "task_context":  {

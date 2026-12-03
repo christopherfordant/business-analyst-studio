@@ -5,6 +5,7 @@ Source : message utilisateur du 2026-12-01, SRC-005.
 Poursuivre les étapes du projet avec les skills pertinents et des checkpoints locaux. Évaluer Spec Kit, LangGraph et GitHub Projects selon le besoin. Pour toute tâche, privilégier le contexte utile le plus court et le niveau de modèle et d'effort le plus économique qui satisfait les critères de qualité. Avant tout lot de tests, régression ou optimisation, consulter les deux images de méthode et analyser les conséquences métier, techniques et humaines. Documenter les résultats réellement observés et les limites.
 
 ## Routage et coût
+- Seuil de continuité demandé par l'utilisateur : quota hebdomadaire restant de l'outil actif à 1 % ou moins → checkpoint puis relais Claude si accessible et autorisé. Déclenchement sur preuve fiable ou signalement utilisateur ; aucun accès au quota ou changement de modèle ne doit être présumé. Voir AGENTS.md, section 7. Ce seuil est indépendant des crédits Emergent et du contexte.
 - Lecture, classement, mise en forme, contrôles déterministes : outils locaux ; pas de modèle supplémentaire.
 - Transformation simple si un modèle est configurable : modèle économique disponible, effort faible ; sortie courte.
 - Ambiguïté métier, architecture, sécurité ou échec inexpliqué : augmenter l'effort seulement pour la question concernée.

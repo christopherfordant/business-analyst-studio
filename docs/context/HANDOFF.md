@@ -1,9 +1,60 @@
-# Transmission — prototype livré et protocole partagé
-Date : 2026-12-01. TASK-009 terminée : protocole senior dans AGENTS.md, renvoi CLAUDE.md. Preuve PROTOCOL-QA-001 dans PROTOCOL_01.md. TASK-008 livrée et vérifiée : deux maquettes exploratoires dans un projet Emergent, sans option C.
-Mises à jour SRC-010/SRC-011 : préférence pour les images 3D originales, notamment des bâtons comme des immeubles.27images retrouvées en remontant les messages chargés progressivement, copies et provenance dans references/original-3d/INDEX.json. REF-3D-17 (ville de colonnes orange/bleu sur socle cartographique) correspond à la description ; REF-3D-23 montre un graphe de connexions en volume. Sélection individuelle encore à confirmer. Demande actuelle : réafficher, aucune nouvelle génération. TASK-007 reste à approfondir.
-Preview : https://analyse-sinistre--0juzdt2a.preview.emergentagent.com/ ; sélecteur A/Récit et B/Atelier. Projet analyse-sinistre, identifiant observé c72da40c-2a40-4985-a082-9796996701bc. Éditeur générique https://app.emergent.sh/chat ; ne pas créer un doublon.
-Quatre envois : brief fictif, correction visuelle/texte, mouvement réduit, synchronisation navigation B. Modèle sélectionné Gemini3.8Flash. Solde final affiché1,20crédit sur10initiaux ; aucun achat/recharge/upgrade, publication ou connexion GitHub exécutés. Emergent en attente du prochain message.
-Preuves : PROTOTYPE_01.md, PROTOTYPE_COMPARISON.md, artifacts/prototype-01/QA_RESULTS.json et huit captures avant/après, indexés au manifeste. Calculs et état A/B, reset8variables, cas limites, profils, processus, géométrie du graphique, desktop1440 et mobile390, clavier et mouvement réduit examinés. Dernier lot de routage :8contrôles réussis. L'étiquette +1000 du graphique est une borne d'axe correcte, pas une erreur de point initial ; attentes de test rectifiées et conservées dans l'historique.
-Corrigés : cartes KPI, formulation du cas fictif, titre, contexte mobile repliable, pulse sous mouvement réduit et navigation globale B. Limites : sliders bornés seulement ; pas d'audit complet de conformité/accessibilité/sécurité ou benchmark matériel. Erreur WebSocket de preview liée au Back-Forward Cache observée lors des changements d'onglet, sans exception moteur identifiée. Code hébergé dans Emergent, non exporté localement.
-Prochaine décision : revue visuelle utilisateur et choix de direction, puis TASK-007 pour formaliser les références. Les stacks finales et le MVP de production restent proposés. Ne pas relancer une génération ou consommer les crédits restants sans besoin nouveau.
-Reprise : instruction agent, MANIFEST, STATE, puis le contexte utile. Avant tout nouveau lot QA : rouvrir les deux images de méthode et ANALYSIS_GUIDE ; préserver les résultats et le budget. Les deux images ne sont pas des références artistiques.
+# Transmission — Atelier 3D local, relais Claude
+Date : 2026-12-01. Checkpoint RELAY-CLAUDE-01. Version précédente de ce fichier : historique git (QUOTA-POLICY-01, VISUAL-BRIEF-01, PROTOTYPE-01).
+
+## Relais
+Quota hebdomadaire Codex épuisé, relais vers Claude autorisé par l'utilisateur. Claude a repris le verrou ATELIER-3D-01, terminé l'unité ci-dessous puis libéré le verrou. Rien n'est commité : app/, artifacts/atelier-3d/, docs/ATELIER_3D_BRIEF.md, docs/tasks/ATELIER_3D_01.md et docs/context modifiés. Commit seulement à la demande de l'utilisateur.
+
+## Où en est TASK-007
+Reprise locale du prototype B dans app/ (React 19 + Vite, sources récupérées depuis la sourcemap de notre preview). Deux scènes 3D intégrées à B, pilotées par le moteur existant (simulationEngine.js inchangé) :
+- Ville (REF-3D-17) : 2 séries mensuelles en € sur une échelle commune ; tours Blender originales (app/tools/build_towers.py → app/public/models/*.glb), recolorées et animées en hauteur ; négatifs sous la grille, teinte corail, mât inversé ; repli procédural si un .glb échoue.
+- Réseau (REF-3D-23) : 15 nœuds (paramètres et résultats), 16 liens = entrées arithmétiques ; bloom, cercles décoratifs bleu/vert, étiquettes sans chevauchement.
+Tableau de correspondance, paramètres visuels, écarts et limites : docs/tasks/ATELIER_3D_01.md, section « Relais Claude ».
+
+## Preuves
+npm test 5/5 ; build OK ; Playwright 7/7 (desktop 1440, mobile, clavier, mouvement réduit, reset, négatifs/indéfinis, perte de contexte → tableau) sur l'état final. Captures et planches comparatives dans artifacts/atelier-3d/ (compare-city-ref17.png, compare-network-ref23.png).
+
+## Points ouverts
+- Provenance du HDR studio_small_09_1k.hdr : vérifiée (Poly Haven CC0, MD5 identique), voir references/README.md.
+- Revue visuelle utilisateur des deux scènes ; densité de la skyline et du réseau volontairement limitée aux données réelles.
+- Rendu mesuré seulement en SwiftShader ; pas de mesure GPU.
+- Aperçu Emergent non mis à jour (1,20 crédit, ne pas consommer).
+
+## Prochaine action
+Revue visuelle par l'utilisateur (npm run dev dans app/, http://127.0.0.1:5173), puis décision : commit local, poursuite de la finition (densité décorative, globe) ou passage à la phase suivante. Avant tout nouveau lot QA : rouvrir les deux images de méthode et ANALYSIS_GUIDE.md.
+
+## Externe
+Projet Emergent analyse-sinistre (c72da40c-2a40-4985-a082-9796996701bc), preview https://analyse-sinistre--0juzdt2a.preview.emergentagent.com/ ; aucun achat, publication, push ou génération supplémentaire.
+
+## Checkpoint FIDELITY-03 (2026-12-02, Claude) — verrou libéré
+Contrat visuel : VISUAL_CONTRACT.md + protocols/ (référencés dans CLAUDE.md/AGENTS.md, autonomie graphique durable). Ville v5 : globe au premier plan encastré, socle en L + vitrine de verre pour les négatifs, tours Blender en monolithes, sol doré minéral, relief, GTAO, étiquettes légères. Supervision ChatGPT réelle via tools/chatgpt_bridge.ps1 (2 échanges, preuves artifacts/atelier-3d/chatgpt/). Verdicts par critère : docs/tasks/ATELIER_3D_01.md « Fidélité 03 ». Conformes : palette, vivacité, détail, contraste, globe, perf (GTX 1050 1080p h60 ≈ 60 i/s), tests 5/5 + 8/8. Non conformes : F-SKY (0,142 < 0,30), F-ART partiel. Décision utilisateur requise sur F-SKY. Skills installés : .claude/skills (+ .agents/skills pour Codex), Spec Kit .specify/.
+
+## Checkpoint FIDELITY-04 (2026-12-02, Claude) — verrou libéré
+Prompt ChatGPT « Exécution V6 » exécuté en partie : skyline en quinconce gauche → droite, terrain en pente continue, tours lisses par défaut (Blender via `?towers=blender`). v6-h : palette 0,582, vivacité 0,93, détail 1,04, contraste 0,97, globe 0,124 ; GTX 1050 1080p h60 33,8/39,5 ms high ; tests 5/5, build, 8/8. Non conformes : F-SKY (0,126 union), F-ART (P0-1 socle asymétrique). ChatGPT recommande F-SKY-01 (boîte englobante) : non appliqué, accord utilisateur requis. Détails : docs/tasks/ATELIER_3D_01.md « Fidélité 04 ».
+
+## Checkpoint FIDELITY-05 (2026-12-02, Claude) — verrou libéré
+Échelle stable (chaque critère fait visiblement varier les tours) + `app/tools/coherence.mjs` 16/16. Socle asymétrique extrudé, terrain triangulé, quadrillages décoratifs retirés. v7-c : palette 0,553, vivacité 0,88, contraste 0,98, ≈ 59 i/s ; tests 6/6, 8/8. Détails : ATELIER_3D_01.md « Fidélité 05 ».
+
+## Checkpoint FIDELITY-06 (2026-12-02, Claude) — verrou libéré
+Terrain minéral GLSL (ocre/sable/or, linéaire), terrain isolé palette 0,48 → 0,65 ; redistribution des cubes testée et rejetée ; D1 corrigé (cubes ≤ 0,6 u). v8-k : tests 6/6, Playwright 8/8, cohérence 16/16, ≈ 60 i/s. Non conformes : F-PAL 0,531 (fond contractuel = obstacle selon ChatGPT, décision utilisateur), F-SKY 0,126. Détails : ATELIER_3D_01.md « Fidélité 06 ».
+
+## Checkpoint FIDELITY-07 (2026-12-02, Claude) — verrou libéré
+Protocole plan zéro (ChatGPT q11) : `app/tools/zero-anchor.mjs` 24/24 ; 3 défauts corrigés (tour nulle centrée sur le plan, échelle après réinitialisation, note capacité) ; note explicative du cumul net dans l'UI. Tours lisses décidées (DEC-022). Tests 6/6, Playwright 8/8, cohérence 16/16. Détails : ATELIER_3D_01.md « Fidélité 07 ».
+
+## Checkpoint FIDELITY-08 (2026-12-02, Claude) — verrou libéré
+Halos instanciés au pied des tours (V9), skyline en forêt à décalages déterministes ; chevauchement de tours à h ≥ 48 corrigé + `overlap.mjs`. Tout vert (6/6, 8/8, 24/24, 16/16, ≈ 60 i/s). Non conformes : F-PAL 0,535, F-SKY 0,129 (décisions utilisateur). Détails : ATELIER_3D_01.md « Fidélité 08 ».
+
+## Checkpoint INTERACTIONS-09 (2026-12-02, Claude) — verrou libéré
+Échelle déterministe, textes d'interaction, `interactions.mjs` 252/252 dans les deux ordres. Tout vert (9/9, 8/8, 24/24, 16/16). F-PAL et F-SKY : ChatGPT recommande d'accepter A1 et A2, décision utilisateur requise. Détails : ATELIER_3D_01.md « Interactions 09 ».
+
+## Checkpoint FRAMING-10 (2026-12-02, Claude) — verrou libéré
+Message de palier d'échelle ajouté. Conflit de cadrage mesuré (tours entières vs F-GLO) : caméra inchangée, décision utilisateur. ChatGPT q15 : A2 accepter, A1 sous conditions (garder 0,55). Détails : ATELIER_3D_01.md « Cadrage et décisions 10 ».
+
+## Checkpoint FIDELITY-11 (2026-12-02, Claude) — verrou libéré
+Cadrage V12 et légende V13 exécutés, F-SKY redéfini (DEC-023). Tout vert. Reste F-PAL 0,52 (image sans panneaux HTML) et F-ART. Détails : ATELIER_3D_01.md « Fidélité 11 ».
+
+## Checkpoint FIDELITY-12 (2026-12-02, Claude) — verrou libéré
+Palette 0,60 (≥ 0,55, sans panneaux HTML) ; globe, relief et quartiers refaits (v15-g) ; Net moins masqué (5,1 % → 3,0 %). Tests verts, GPU ≈ 60 i/s. Reste F-ART non conforme (ChatGPT q19) ; suite : éclairage directionnel. Détails : ATELIER_3D_01.md « Fidélité 12 ».
+
+## Checkpoint FIDELITY-13 (2026-12-03, Claude) — verrou libéré
+V16-V19 exécutés avec ChatGPT, état retenu v18-a (socle diagonal, vitrine bleu-pétrole, tours 0,86, GTAO 0,85). Tout vert. F-ART : seule la composition reste un écart majeur ; itérations arrêtées sur avis de ChatGPT ; décision utilisateur requise. Détails : ATELIER_3D_01.md « Fidélité 13 ».
+Décision utilisateur 2026-12-03 (DEC-024) : v18-a acceptée, écart de composition accepté.
