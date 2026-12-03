@@ -28,7 +28,7 @@ const read = () => page.evaluate(() => { const s = document.querySelector('[data
   return { scale: Number(document.querySelector('[data-testid=scene-scale]').dataset.scale), towers: t, ui,
     text: document.querySelector('[data-testid=atelier-3d]').innerText + ' ' + document.querySelector('[data-testid=shared-simulation-container]').innerText }; });
 function check(p, r) {
-  const errors = [], cap = p.volume * (p.tempsInitial - p.tempsCible) / 60 * p.coutHoraire, net = cap * p.tauxRealisation / 100 - p.coutRecurrent;
+  const errors = [], cap = p.volume * (p.tempsInitial - p.tempsCible) / 60 * p.coutHoraire, net = (cap > 0 ? cap * p.tauxRealisation / 100 : cap) - p.coutRecurrent;
   if (Object.keys(r.towers).length !== 2 * (p.horizon + 1)) errors.push(`tower count ${Object.keys(r.towers).length}`);
   for (const [id, [value, current]] of Object.entries(r.towers)) { const m = Number(id.split('-')[1]), v = id.startsWith('cap') ? cap * m : net * m - p.investissement;
     if (!near(value, v)) errors.push(`${id} ${value} ≠ ${v}`);

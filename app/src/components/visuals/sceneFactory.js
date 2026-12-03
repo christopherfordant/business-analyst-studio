@@ -7,7 +7,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { formatMetric, RISE } from '../../lib/visualModel.js';
+import { formatMetric, RISE, sceneTicks } from '../../lib/visualModel.js';
 import { LAYOUT, bakeTemplate, smoothTemplates, proceduralTemplate, towerMaterial, buildDecor, vignetteTexture as cityVignette, precompensate, rng } from './cityArt.js';
 import land from '../../assets/land.geojson?raw';
 
@@ -203,7 +203,7 @@ export function createScene(host, kind, initial, callbacks, reduced, templates) 
     if (!city) return; ticks.splice(0).forEach(t => t.el.remove());
     const add = (kind, text, point) => { const el = document.createElement('span'); el.className = `scene-tick ${kind}`; el.textContent = text; el.setAttribute('aria-hidden', 'true'); el.dataset.testid = `tick-${kind}`; labelLayer.appendChild(el); ticks.push({ el, point }); };
     const last = countLastMonth(), W = LAYOUT.well;
-    for (const f of [0, .5, 1, -.5]) add('euro', formatMetric(f * model.scale, '€'), new THREE.Vector3(W.x1 + .1, f * 4 * RISE, W.z0));
+    for (const v of sceneTicks(model.scale)) add('euro', formatMetric(v, '€'), new THREE.Vector3(W.x1 + .1, v / model.scale * 4 * RISE, W.z0));
     const single = last < 13, months = single ? [...new Set([0, .25, .5, .75, 1].map(f => Math.round(f * last)))] : Array.from({ length: Math.floor(last / 13) + 1 }, (_, r) => r * 13); // several rows: first month of each row
     for (const m of months) { const o = objects.get(`net-${m}`); if (!o) continue; const p = o.positionTarget; add('month', `M${m}`, single ? new THREE.Vector3(p.x, 0, W.z1 + .95) : new THREE.Vector3(W.x0 + .15, 0, p.z)); }
   }

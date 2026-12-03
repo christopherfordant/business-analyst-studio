@@ -56,7 +56,9 @@ export function validateParams(raw) {
  * Calculs financiers et opérationnels stricts :
  * heures = volume * (tempsInitial - tempsCible) / 60
  * capaciteValorisee = heures * coutHoraire
- * netMensuel = capaciteValorisee * (tauxRealisation / 100) - coutRecurrent
+ * gainRealise = capaciteValorisee > 0 ? capaciteValorisee * (tauxRealisation / 100) : capaciteValorisee
+ *   (le taux ne s'applique qu'au temps gagné ; un temps perdu est un coût certain, compté en totalité, DEC-030)
+ * netMensuel = gainRealise - coutRecurrent
  * cumul = netMensuel * horizon - investissement
  * roiTheorique = investissement > 0 ? (100 * cumul / investissement) : null
  * delai = netMensuel > 0 ? (investissement / netMensuel) : null
@@ -81,8 +83,12 @@ export function computeSimulation(params) {
   // Capacité valorisée brute (€/mois)
   const capaciteValorisee = heures * coutHoraire;
 
+  // Part monétaire réalisée (€/mois) : le taux de concrétisation ne porte que sur un gain de temps.
+  // Une perte de temps (temps cible > temps initial) est un coût certain, comptée en totalité (DEC-030).
+  const gainRealise = capaciteValorisee > 0 ? capaciteValorisee * (tauxRealisation / 100) : capaciteValorisee;
+
   // Gain monétaire net mensuel (€/mois)
-  const netMensuel = capaciteValorisee * (tauxRealisation / 100) - coutRecurrent;
+  const netMensuel = gainRealise - coutRecurrent;
 
   // Gain cumulé sur l'horizon après déduction de l'investissement
   const cumul = netMensuel * horizon - investissement;
@@ -110,6 +116,7 @@ export function computeSimulation(params) {
     deltaMinutes,
     heures,
     capaciteValorisee,
+    gainRealise,
     netMensuel,
     cumul,
     roiTheorique,

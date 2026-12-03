@@ -10,7 +10,8 @@ export function AtelierVisualizations({caseData,params,results,onParamChange,onR
   const scenario=useMemo(()=>explainScenario(params,results),[params,results]);
   const shownScale=useRef(model.scale),[scaleNotice,setScaleNotice]=useState(''); // temporary message when the € scale changes rung (q15-4)
   useEffect(()=>{const before=shownScale.current;if(before===model.scale)return;shownScale.current=model.scale;
-    setScaleNotice(`Échelle ajustée de ± ${formatMetric(before,'€')} à ± ${formatMetric(model.scale,'€')} : comparez les valeurs, pas les hauteurs avant / après.`);
+    const ratio=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(model.scale/before);
+    setScaleNotice(`Échelle ajustée de ± ${formatMetric(before,'€')} à ± ${formatMetric(model.scale,'€')} (×${ratio}) : les tours ${model.scale>before?'rétrécissent':'grandissent'} d'autant ; comparez les valeurs en euros, pas les hauteurs avant / après.`);
     const t=setTimeout(()=>setScaleNotice(''),6000);return()=>clearTimeout(t);},[model.scale]);
   const [kind,setKind]=useState('city'),[selected,setSelected]=useState('net-12'),[hovered,setHovered]=useState(null);
   const [lite,setLite]=useState(false),[error,setError]=useState(''),[forcedReduced,setForcedReduced]=useState(false);
