@@ -15,15 +15,17 @@ Deux critères sont **éliminatoires** : une option qui ne les respecte pas est 
 
 Les autres critères sont pondérés et notés de 1 à 5 (notes et pondérations fictives, à faire valider par le sponsor) ; le score est ramené sur 100.
 
-| Critère | Poids | A. Statu quo | B. Pilote outillé | C. Généralisation immédiate | D. Décision automatisée des dossiers simples |
-|---|---|---|---|---|---|
-| Réduction du délai pour l'assuré | 30 | 1 | 4 | 4 | 5 |
-| Valeur mesurable à 12 mois | 25 | 1 | 3 | 3 | 4 |
-| Exposition financière et réversibilité | 25 | 5 | 4 | 1 | 2 |
-| Faisabilité et adoption | 20 | 5 | 4 | 2 | 2 |
-| **Score sur 100** | | **56** | **75** | **52** | 68, **écartée par E1** |
+| Critère | Poids | A. Statu quo | B. Pilote outillé | C. Généralisation immédiate | D. Décision automatisée des dossiers simples | E. Optimisation organisationnelle sans outil |
+|---|---|---|---|---|---|---|
+| Réduction du délai pour l'assuré | 30 | 1 | 4 | 4 | 5 | 2 |
+| Valeur mesurable à 12 mois | 25 | 1 | 3 | 3 | 4 | 2 |
+| Exposition financière et réversibilité | 25 | 5 | 4 | 1 | 2 | 5 |
+| Faisabilité et adoption | 20 | 5 | 4 | 2 | 2 | 5 |
+| **Score sur 100** | | **56** | **75** | **52** | 68, **écartée par E1** | **67** |
 
-**B arrive en tête et reste premier** quand on déplace 10 points de pondération d'un critère vers un autre, dans les 12 combinaisons possibles (avance minimale : 11 points). La recommandation ne dépend donc pas d'un réglage fin des poids.
+L'option E regroupe les mesures sans outil : liste des pièces envoyée dès la déclaration, modèles de courrier, file de travail unique.
+
+**B arrive en tête et reste premier** quand on déplace 10 points de pondération d'un critère vers un autre, dans les 12 combinaisons possibles. Mais son avance sur E tombe à 2 points si l'on privilégie la réversibilité ou la faisabilité. E est donc la vraie alternative, pas un faire-valoir. D'où le choix : **commencer le pilote par les mesures de E**, qui ne coûtent presque rien, puis ajouter l'outil. Le groupe témoin dira ce que l'outil apporte en plus (voir [indicateurs.md](indicateurs.md)).
 
 ## Pourquoi un pilote et pas une généralisation
 
@@ -60,8 +62,9 @@ Ce qui ne compte pas : du temps « disponible » sans activité associée.
 
 ## Prochaines étapes
 
-1. Chronométrer 30 dossiers réels pour fixer la référence de KPI-01 et KPI-02.
-2. Faire approuver le plan de réaffectation et la définition de KPI-06.
-3. Valider avec le DPO les données collectées en ligne et leurs durées de conservation.
-4. Livrer les stories « M » (US-01 à US-07 et US-10), puis lancer le pilote.
-5. Revue mensuelle des indicateurs, décision à 6 mois selon le tableau ci-dessus.
+1. Chronométrer 30 dossiers réels pour fixer la référence de KPI-01 et KPI-02, dans la cellule pilote et dans la cellule témoin.
+2. Appliquer les mesures sans outil de l'option E **dans les deux cellules**, pour que l'écart mesuré ensuite revienne à l'outil seul.
+3. Faire approuver le plan de réaffectation et la définition de KPI-06.
+4. Valider avec le DPO les données collectées en ligne et leurs durées de conservation.
+5. Livrer les stories « M » (US-01 à US-07 et US-10), puis lancer le pilote dans la cellule pilote.
+6. Revue mensuelle des indicateurs, décision à 6 mois selon le tableau ci-dessus.

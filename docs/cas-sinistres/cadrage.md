@@ -14,13 +14,13 @@ Le cas porte sur un **portefeuille pilote** de 100 dossiers par mois, soit l'act
 
 Irritants observés (fictifs, issus d'entretiens imaginés pour le cas) :
 
-| # | Irritant | Qui le subit | Conséquence |
-|---|---|---|---|
-| I-1 | Ressaisie de la déclaration reçue par e-mail ou téléphone | Gestionnaire | 6 min par dossier sans valeur ajoutée, erreurs de saisie |
-| I-2 | Pièces manquantes découvertes tard, relances manuelles | Gestionnaire, assuré | Allers-retours, dossier bloqué plusieurs jours |
-| I-3 | Aucun suivi visible pour l'assuré | Assuré | Appels de relance, insatisfaction |
-| I-4 | Courrier de décision rédigé à la main | Gestionnaire | Temps perdu, formulations hétérogènes |
-| I-5 | Le temps gagné par d'anciens projets n'a jamais été mesuré | Direction | Doute sur la valeur réelle des projets d'outillage |
+| # | Irritant | Qui le subit | Conséquence | Cause racine (hypothèse à vérifier en atelier) |
+|---|---|---|---|---|
+| I-1 | Ressaisie de la déclaration reçue par e-mail ou téléphone | Gestionnaire | 6 min par dossier sans valeur ajoutée, erreurs de saisie | Aucun canal de déclaration structuré : l'information arrive en texte libre |
+| I-2 | Pièces manquantes découvertes tard, relances manuelles | Gestionnaire, assuré | Allers-retours, dossier bloqué plusieurs jours | La liste des pièces attendues n'est communiquée qu'après le premier examen du dossier |
+| I-3 | Aucun suivi visible pour l'assuré | Assuré | Appels de relance, insatisfaction | L'état du dossier n'existe que dans l'outil interne |
+| I-4 | Courrier de décision rédigé à la main | Gestionnaire | Temps perdu, formulations hétérogènes | Pas de modèles de courrier partagés |
+| I-5 | Le temps gagné par d'anciens projets n'a jamais été mesuré | Direction | Doute sur la valeur réelle des projets d'outillage | Aucun indicateur de réaffectation défini avant les projets |
 
 L'irritant I-5 explique la prudence de la recommandation : un gain de temps n'a de valeur que s'il est **réaffecté**.
 
@@ -90,7 +90,15 @@ Le **taux de concrétisation** mesure la part des heures libérées qui produise
 
 ## 6. Échelle
 
-100 dossiers par mois, c'est petit pour un assureur ; c'est volontaire. Le temps libéré évolue proportionnellement au volume (6 minutes par dossier), mais l'investissement et le coût récurrent d'un déploiement réel seraient différents : toute extrapolation demande un nouveau chiffrage, pas une simple multiplication.
+100 dossiers par mois, c'est petit pour un assureur ; c'est volontaire. Le temps libéré évolue proportionnellement au volume (6 minutes par dossier) :
+
+| Périmètre (volumes fictifs) | Dossiers par mois | Capacité libérée par mois |
+|---|---|---|
+| Équipe pilote | 100 | 10 h |
+| Service sinistres | 2 000 | 200 h |
+| Direction opérationnelle | 20 000 | 2 000 h |
+
+En revanche, l'investissement, le coût récurrent et le taux de concrétisation atteignable changent avec le périmètre : toute extrapolation financière demande un nouveau chiffrage, pas une simple multiplication. Le simulateur permet de tester ces volumes, à condition d'ajuster aussi les coûts.
 
 ## 7. Risques
 
