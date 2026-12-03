@@ -7,6 +7,7 @@ Le projet distingue volontairement la **capacité libérée** de l'**économie r
 Projet personnel de portfolio, conçu et piloté par Christopher Fordant.
 
 **Démo en ligne :** https://christopherfordant.github.io/business-analyst-studio/ (Chrome ou Edge récents ; la 3D bascule vers un tableau si la carte graphique est indisponible).
+La page suit un parcours unique : **1 · le cas** (problème et processus), **2 · l'atelier** (simulateur 3D), **3 · le détail** (recommandation, options, BPMN, matrice de traçabilité). L'atelier existe aussi seul : https://christopherfordant.github.io/business-analyst-studio/atelier/
 
 ![Ville de données : capacité valorisée (rang arrière) et cumul net (rang avant), pertes sous le plan zéro](artifacts/atelier-3d/fidelity/v18-a/city-default.png)
 
@@ -22,9 +23,10 @@ Projet personnel de portfolio, conçu et piloté par Christopher Fordant.
 | Cadrer un cas métier de bout en bout | [docs/cas-sinistres/](docs/cas-sinistres/) : irritants, RACI, BPMN AS-IS / TO-BE, 10 user stories, 7 indicateurs, options comparées, recommandation de pilote (cas fictif) |
 | Cadrer l'usage de l'IA sans se laisser porter par elle | [docs/cas-sinistres/ia-et-donnees.md](docs/cas-sinistres/ia-et-donnees.md) : règles d'abord, métriques adaptées (précision et rappel plutôt qu'exactitude), seuils fixés avant le développement, décision humaine |
 | Mesurer un résultat sans se tromper de cause | [docs/cas-sinistres/indicateurs.md](docs/cas-sinistres/indicateurs.md) : mesure de référence, groupe témoin, critères figés avant les résultats |
+| Relier chaque besoin à sa preuve | Démo, partie « Le détail » : matrice besoin → user story → indicateur → écran |
 | Tracer ses choix et ses compromis | [docs/tasks/ATELIER_3D_01.md](docs/tasks/ATELIER_3D_01.md) : chaque itération, sa mesure, ce qui a été retenu ou rejeté et pourquoi |
 
-En cours : parcours de lecture « recruteur en 3 minutes », modèle de données et requêtes SQL.
+En cours : modèle de données, requêtes SQL et tableau de bord des indicateurs.
 
 ## Aperçu
 
@@ -62,7 +64,7 @@ Le projet est piloté comme un système d'agents encadré :
 - Les données du cas sont **fictives** et servent à illustrer la méthode, pas à décrire un assureur réel.
 - La fidélité artistique à l'image de référence n'est pas complète : la composition reste plus éloignée du modèle que l'éclairage et les matériaux. Cet écart est accepté et documenté (DEC-024).
 - Les images de référence et les captures de travail ne sont pas publiées (droits de tiers, données privées) ; les documents y renvoient par leur nom.
-- Un seul cas métier est modélisé à ce jour ; le composant 3D doit encore recevoir un contrat de données pour en accueillir d'autres.
+- Un seul cas métier est modélisé à ce jour. L'atelier en accepte d'autres par simple ajout de données ([contrat `atelier-case/1`](docs/CONTRAT_ATELIER.md), vérifié par un cas d'essai).
 
 ## Structure
 

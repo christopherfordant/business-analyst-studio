@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { computeSimulation, INITIAL_PARAMS, PARAM_LIMITS } from '../src/lib/simulationEngine.js';
-import { buildVisualModel, explainScenario, formatMetric, graphDefinitions, sceneScale } from '../src/lib/visualModel.js';
+import { buildVisualModel, explainScenario, formatMetric, graphDefinitions, sceneScale, sceneTicks, SCALE_RUNGS } from '../src/lib/visualModel.js';
 
 const model = (patch = {}) => {
   const p = { ...INITIAL_PARAMS, ...patch };
@@ -50,13 +50,30 @@ test('horizon changes month count, no orphan graph edges or fabricated topology'
   assert.ok(!m.links.some(l => l.source === 'volume' && l.target === 'rate'));
 });
 
-test('scale depends only on the criteria and leaves room for visible changes inside a rung', () => {
-  assert.equal(model().scale, 4000);                                           // capacity 3 600 €
-  assert.equal(model({ coutHoraire: 15 }).scale, 4000);                        // halved bars are visible
-  assert.equal(model({ coutHoraire: 60 }).scale, 10000);
-  assert.equal(model({ horizon: 60 }).scale, 25000);
+test('scale depends only on the criteria; a rung change never shrinks towers by more than 20 %', () => {
+  assert.equal(model().scale, 3900);                                           // capacity 3 600 €
+  assert.equal(model({ coutHoraire: 15 }).scale, 2200);                        // net cumul −2 200 € dominates
+  assert.equal(model({ coutHoraire: 60 }).scale, 8200);
+  assert.equal(model({ horizon: 60 }).scale, 18000);
   const at = max => sceneScale({ projection: [{ netCumule: -max, capaciteCumulee: 0 }] });
-  assert.deepEqual([0, 1000, 1001, 4000, 25000, 25001, 72e6].map(at), [1000, 1000, 4000, 4000, 25000, 40000, 100e6]);
+  assert.deepEqual([0, 1000, 1001, 4000, 25000, 25001, 72e6].map(at), [1000, 1000, 1200, 4700, 27000, 27000, 82e6]);
+  const rungs = [...SCALE_RUNGS, 10];
+  for (let i = 1; i < rungs.length; i++) assert.ok(rungs[i] / rungs[i - 1] <= 1.25 + 1e-9, `${rungs[i - 1]} → ${rungs[i]}`);
+  // Growing the volume: the tallest tower never loses more than 20 % of its height between two slider steps.
+  let before = null;
+  for (let v = 0; v <= 2000; v += 10) {
+    const m = model({ volume: v, tauxRealisation: 100 }), h = Math.max(...m.buildings.map(b => Math.abs(b.height)));
+    if (before !== null && h < before) assert.ok(h >= 0.8 * before - 1e-9, `volume ${v}: ${before} → ${h}`);
+    before = h;
+  }
+});
+test('axis marks use a round step and stay within the scale', () => {
+  assert.deepEqual(sceneTicks(3900), [0, 1000, 2000, 3000, -1000]);
+  assert.deepEqual(sceneTicks(18000), [0, 5000, 10000, 15000, -5000]);
+  for (const k of [1e3, 1e4, 1e5]) for (const r of SCALE_RUNGS) {
+    const t = sceneTicks(Math.round(r * k)), up = t.filter(v => v > 0);
+    assert.ok(up.length >= 1 && up.length <= 4 && Math.max(...up) <= Math.round(r * k), `${r * k}: ${t}`);
+  }
 });
 
 // q14-B3: 28 pairs × {min, default, max}², against formulas written here (not the engine).
@@ -66,7 +83,7 @@ const configs = keys.flatMap((a, i) => keys.slice(i + 1).flatMap(b => values(a).
 test('252 paired configurations: engine = independent oracle, finite heights, correct signs', () => {
   assert.equal(configs.length, 252);
   for (const p of configs) {
-    const r = computeSimulation(p), cap = p.volume * (p.tempsInitial - p.tempsCible) / 60 * p.coutHoraire, net = cap * p.tauxRealisation / 100 - p.coutRecurrent;
+    const r = computeSimulation(p), cap = p.volume * (p.tempsInitial - p.tempsCible) / 60 * p.coutHoraire, net = (cap > 0 ? cap * p.tauxRealisation / 100 : cap) - p.coutRecurrent;
     const total = net * p.horizon - p.investissement, m = buildVisualModel(p, r);
     assert.ok(near(r.capaciteValorisee, cap) && near(r.netMensuel, net) && near(r.cumul, total), JSON.stringify(p));
     assert.ok(p.investissement > 0 ? near(r.roiTheorique, 100 * total / p.investissement) : r.roiTheorique === null);

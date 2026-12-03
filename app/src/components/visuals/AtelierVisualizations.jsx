@@ -1,15 +1,17 @@
 import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { buildVisualModel, explainScenario, formatMetric } from '../../lib/visualModel.js';
-import { PARAM_LIMITS } from '../../lib/simulationEngine.js';
+import { paramMeta } from '../../lib/atelierContract.js';
 import './atelier3d.css';
 const SceneViewport=lazy(()=>import('./SceneViewport.jsx'));
 
-export function AtelierVisualizations({params,results,onParamChange,onReset}) {
-  const model=useMemo(()=>buildVisualModel(params,results),[params,results]);
+// Reusable atelier: every case-specific text comes from caseData (atelier-case/1, src/lib/atelierContract.js).
+export function AtelierVisualizations({caseData,params,results,onParamChange,onReset}) {
+  const model=useMemo(()=>buildVisualModel(params,results,caseData),[params,results,caseData]);
   const scenario=useMemo(()=>explainScenario(params,results),[params,results]);
   const shownScale=useRef(model.scale),[scaleNotice,setScaleNotice]=useState(''); // temporary message when the € scale changes rung (q15-4)
   useEffect(()=>{const before=shownScale.current;if(before===model.scale)return;shownScale.current=model.scale;
-    setScaleNotice(`Échelle ajustée de ± ${formatMetric(before,'€')} à ± ${formatMetric(model.scale,'€')} : comparez les valeurs, pas les hauteurs avant / après.`);
+    const ratio=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(model.scale/before);
+    setScaleNotice(`Échelle ajustée de ± ${formatMetric(before,'€')} à ± ${formatMetric(model.scale,'€')} (×${ratio}) : les tours ${model.scale>before?'rétrécissent':'grandissent'} d'autant ; comparez les valeurs en euros, pas les hauteurs avant / après.`);
     const t=setTimeout(()=>setScaleNotice(''),6000);return()=>clearTimeout(t);},[model.scale]);
   const [kind,setKind]=useState('city'),[selected,setSelected]=useState('net-12'),[hovered,setHovered]=useState(null);
   const [lite,setLite]=useState(false),[error,setError]=useState(''),[forcedReduced,setForcedReduced]=useState(false);
@@ -25,7 +27,7 @@ export function AtelierVisualizations({params,results,onParamChange,onReset}) {
   function failure(message){setError(message);setLite(true);}
   return <section className="atelier-3d" aria-label="Observatoire 3D des statistiques" data-testid="atelier-3d" data-motion={reduced?'reduced':'animated'}>
     <header className="observatory-heading">
-      <div><p className="eyebrow"><span className="live-dot"/> DONNÉES LIÉES · ATELIER B</p><h2>Voir les chiffres prendre forme<span>.</span></h2>
+      <div><p className="eyebrow"><span className="live-dot"/> DONNÉES LIÉES · {caseData.shortTitle.toUpperCase()}{caseData.fictional?' · CAS FICTIF':''}</p><h2>Voir les chiffres prendre forme<span>.</span></h2>
       <p className="intro">Deux perspectives, les mêmes hypothèses. Explorez votre scénario en volume.</p></div>
       <span className="scene-stamp">OBSERVATOIRE<br/><b>3D / 01—02</b></span>
     </header>
@@ -68,10 +70,10 @@ export function AtelierVisualizations({params,results,onParamChange,onReset}) {
           {kind==='network'&&<small>Référence de taille : {formatMetric(detail?.reference,detail?.unit)}. {detail?.value==null?'Résultat non défini, sans remplacement par zéro.':''}</small>}
         </div>
         <div className="live-criteria"><p className="eyebrow">FAIRE VARIER LE SCÉNARIO</p>
-          {['volume','tempsCible','tauxRealisation','horizon'].map(key=><label key={key}>
-            <span>{PARAM_LIMITS[key].label}<output>{formatMetric(params[key],PARAM_LIMITS[key].unit)}</output></span>
-            <input aria-label={`3D · ${PARAM_LIMITS[key].label}`} data-testid={`visual-input-${key}`} type="range" min={PARAM_LIMITS[key].min} max={PARAM_LIMITS[key].max} step={PARAM_LIMITS[key].step} value={params[key]} onChange={e=>onParamChange(key,Number(e.target.value))}/>
-          </label>)}
+          {['volume','tempsCible','tauxRealisation','horizon'].map(key=>{const m=paramMeta(caseData,key);return <label key={key}>
+            <span>{m.label}<output>{formatMetric(params[key],m.unit)}</output></span>
+            <input aria-label={`3D · ${m.label}`} data-testid={`visual-input-${key}`} type="range" min={m.min} max={m.max} step={m.step} value={params[key]} onChange={e=>onParamChange(key,Number(e.target.value))}/>
+          </label>;})}
           <button type="button" onClick={onReset} className="reset-scene" data-testid="visual-reset">↺ Réinitialiser les 8 paramètres</button>
         </div>
         <label className="motion-toggle"><input type="checkbox" checked={reduced} disabled={systemReduced} onChange={e=>setForcedReduced(e.target.checked)}/> Réduire les mouvements{systemReduced?' (système)':''}</label>
@@ -86,6 +88,6 @@ export function AtelierVisualizations({params,results,onParamChange,onReset}) {
     {showData&&<div className="scene-data-table"><table><caption>Données sources de la visualisation</caption><thead><tr><th>Élément</th><th>Valeur</th><th>Unité</th></tr></thead><tbody>
       {items.map(item=><tr key={item.id} data-testid={`data-${item.id}`}><th scope="row"><button onClick={()=>{setSelected(item.id);setHovered(null);}}>{item.label}</button></th><td>{item.value==null?'Non défini':new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(item.value+0)}</td><td>{item.unit}</td></tr>)}
     </tbody></table></div>}
-    <p className="observatory-note">Modèle pédagogique · Capacité libérée ≠ économies encaissées. Les 4 autres critères et le détail des calculs restent disponibles ci-dessous.</p>
+    <p className="observatory-note">Modèle pédagogique · Capacité libérée ≠ économies encaissées. Les 4 autres paramètres et le détail des calculs sont juste en dessous.</p>
   </section>;
 }

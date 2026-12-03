@@ -13,14 +13,10 @@ import {
 import { CASE_STUDY_METADATA } from "@/data/caseStudyData";
 import { IsometricDiagram } from "./IsometricDiagram";
 import { ProcessFlowComparator } from "@/components/common/ProcessFlowComparator";
-import { SharedSimulator } from "@/components/common/SharedSimulator";
 import { ProfileSelector } from "@/components/common/NavigationAndModals";
 
-export function CompositionRecit({
-  params,
-  onParamChange,
-  onResetSimulation,
-  results,
+// Part 1 of the single journey (DEC-025): the case told as a story, then the AS-IS / TO-BE comparison.
+export function RecitSection({
   profile,
   setProfile,
   onExploreCase,
@@ -28,8 +24,8 @@ export function CompositionRecit({
 }) {
   return (
     <div
-      data-testid="composition-a-recit"
-      className="min-h-screen bg-[#F4F2EA] text-[#123B32] font-sans selection:bg-[#D1E894] selection:text-[#0B2620]"
+      data-testid="journey-recit"
+      className="bg-[#F4F2EA] text-[#123B32] font-sans selection:bg-[#D1E894] selection:text-[#0B2620]"
     >
       {/* SECTION 1: HERO ÉDITORIAL AVEC DIAGRAMME ISOMÉTRIQUE À DROITE */}
       <section
@@ -45,7 +41,7 @@ export function CompositionRecit({
                 data-testid="hero-eyebrow-label"
                 className="text-xs font-mono font-bold uppercase tracking-wider text-[#123B32]"
               >
-                ANALYSE MÉTIER · DONNÉES · DÉCISION
+                1 · LE CAS · ANALYSE MÉTIER · DÉCISION
               </span>
             </div>
 
@@ -57,11 +53,11 @@ export function CompositionRecit({
             </h1>
 
             <p className="text-base sm:text-lg text-[#4B6358] leading-relaxed max-w-xl">
-              Explorer comment un Business Analyst structure un problème flou,
-              démêle les adhérences applicatives d'un assureur et transforme un
-              goulot d'étranglement de 30 minutes en une cible hypothétique de 24
-              minutes, avec un modèle financier transparent et sans promesse
-              démesurée.
+              Comment un business analyst cadre un problème flou chez un assureur
+              fictif : irritants, processus AS-IS et TO-BE, user stories,
+              indicateurs, puis une recommandation chiffrée. Le gain visé passe de
+              30 à 24 minutes par dossier, et la démo montre pourquoi ce temps ne
+              vaut de l'argent que s'il est réaffecté.
             </p>
 
             {/* CTA fonctionnels demandés */}
@@ -72,7 +68,7 @@ export function CompositionRecit({
                 className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#123B32] text-[#F4F2EA] hover:bg-[#0B2620] font-semibold text-sm transition-all shadow-md group"
               >
                 <span>Explorer le cas</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden="true" />
               </button>
 
               <button
@@ -80,7 +76,7 @@ export function CompositionRecit({
                 onClick={onManipulateScenario}
                 className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FAF8F2] text-[#123B32] hover:bg-[#EBE6D5] border border-[#DDD8C7] font-semibold text-sm transition-all shadow-sm"
               >
-                <Sliders className="w-4 h-4 text-[#123B32]" />
+                <Sliders className="w-4 h-4 text-[#123B32]" aria-hidden="true" />
                 <span>Manipuler le scénario</span>
               </button>
             </div>
@@ -195,46 +191,6 @@ export function CompositionRecit({
         <ProcessFlowComparator isA={true} />
       </section>
 
-      {/* SECTION 4: SIMULATEUR OPÉRATIONNEL & FINANCIER */}
-      <section
-        id="section-simulator"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20"
-      >
-        <div className="max-w-3xl mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF8F2] border border-[#DDD8C7] text-xs font-mono text-[#4B6358]">
-            <Sliders className="w-3.5 h-3.5" />
-            <span>Bac à Sable Décisionnel</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#123B32] mt-2">
-            Simulateur d'arbitrage économique & capacitaire
-          </h2>
-          <p className="text-sm sm:text-base text-[#4B6358] mt-2 leading-relaxed">
-            Testez la sensibilité du modèle en direct en modifiant les volumes,
-            coûts et taux de réallocation. Les valeurs et formules sont
-            strictement partagées avec la composition B · Atelier.
-          </p>
-        </div>
-
-        <SharedSimulator
-          params={params}
-          onParamChange={onParamChange}
-          onReset={onResetSimulation}
-          results={results}
-          profile={profile}
-          isA={true}
-        />
-      </section>
-
-      {/* FOOTER ÉDITORIAL ÉPURÉ */}
-      <footer className="border-t border-[#DDD8C7] bg-[#FAF8F2] py-8 text-xs text-[#758A80]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono">
-          <div>
-            Business Analyst Studio · Maquette exploratoire front-end (A ·
-            Récit)
-          </div>
-          <div>Cas fictif d'assurance · Données et formules simulées</div>
-        </div>
-      </footer>
     </div>
   );
 }

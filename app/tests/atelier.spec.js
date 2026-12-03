@@ -54,12 +54,11 @@ test('capture signed baseline, positive city and network after real slider inter
   await page.getByTestId('scene-network-tab').click();await expect(page.getByTestId('scene-viewport')).toHaveAttribute('data-render-state','idle',{timeout:15000});
   await page.getByTestId('atelier-3d').screenshot({path:'../artifacts/atelier-3d/network-positive.png'});
 });
-test('canvas loss falls back to usable data, original A and B share parameter state',async({page})=>{
+test('canvas loss falls back to usable data; 3D and formula sliders share one parameter state',async({page})=>{
   await open(page);await page.locator('.scene-viewport canvas').dispatchEvent('webglcontextlost');
   await expect(page.getByTestId('scene-lite-chart')).toBeVisible();await expect(page.getByText('Le contexte graphique a été perdu.',{exact:false})).toBeVisible();
-  await page.getByTestId('visual-input-volume').fill('200');
-  await page.getByTestId('composition-toggle-recit').click();await expect(page.getByTestId('sim-input-volume')).toHaveValue('200');
-  await page.getByTestId('composition-toggle-atelier').click();await expect(page.getByTestId('visual-input-volume')).toHaveValue('200');
+  await page.getByTestId('visual-input-volume').fill('200');await expect(page.getByTestId('sim-input-volume')).toHaveValue('200');
+  await page.getByTestId('sim-input-volume').fill('300');await expect(page.getByTestId('visual-input-volume')).toHaveValue('300');
 });
 test('rapid slider changes settle consistently; annotations match inspector and horizon slots',async({page})=>{
   await open(page);
@@ -76,19 +75,20 @@ test('rapid slider changes settle consistently; annotations match inspector and 
 });
 test('scale rung change is announced, then the message clears; same rung stays silent',async({page})=>{
   await open(page);const notice=page.getByTestId('scene-scale-notice'),volume=page.getByTestId('visual-input-volume');
-  await volume.fill('50');await expect(notice).toHaveText('');
-  await volume.fill('400');await expect(notice).toContainText(/4.000 €.*25.000 €/);
+  await page.getByTestId('visual-input-tauxRealisation').fill('50');await page.waitForTimeout(500);await expect(notice).toHaveText(''); // max stays 3 600 €: same 3 900 € rung
+  await volume.fill('400');await expect(notice).toContainText(/3.900 €.*15.000 €.*×3,85/);
   await expect(notice).toHaveText('',{timeout:15000});
 });
 test('legend names series, negatives and zero; axis marks follow scale and horizon; no overlap at 4 widths',async({page})=>{
+  test.setTimeout(120000); // 4 viewport widths rendered by the software GPU: ~40 s alone, over 60 s under full-suite load (lot 3)
   await open(page);const legend=page.getByTestId('scene-legend');
   for(const t of ['Capacité valorisée cumulée','Cumul net','Valeur négative','Plan zéro : 0 €'])await expect(legend).toContainText(t);
   const ready=()=>expect(page.getByTestId('scene-viewport')).toHaveAttribute('data-render-state','idle',{timeout:15000});
   const texts=k=>page.locator(`.scene-tick.${k}`).allTextContents();
   await ready();expect((await texts('month'))).toEqual(['M0','M3','M6','M9','M12']);
-  expect((await texts('euro')).map(t=>t.replace(/\s/g,''))).toEqual(['0€','2000€','4000€','-2000€']);
+  expect((await texts('euro')).map(t=>t.replace(/\s/g,''))).toEqual(['0€','1000€','2000€','3000€','-1000€']);
   await page.getByTestId('visual-input-horizon').fill('60');await ready();expect(await texts('month')).toEqual(['M0','M13','M26','M39','M52']);
-  expect((await texts('euro')).map(t=>t.replace(/\s/g,''))).toContain('25000€');
+  expect((await texts('euro')).map(t=>t.replace(/\s/g,''))).toContain('15000€');
   await page.getByTestId('visual-reset').click();
   for(const width of [390,768,1024,1440]){
     await page.setViewportSize({width,height:1000});await page.getByTestId('scene-viewport').scrollIntoViewIfNeeded();await ready();await page.waitForTimeout(800);
