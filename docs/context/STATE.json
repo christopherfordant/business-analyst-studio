@@ -5,9 +5,9 @@
     "status": "in_progress",
     "owner": null,
     "lock": null,
-    "last_checkpoint": "PORTFOLIO-01-LOT3",
+    "last_checkpoint": "PORTFOLIO-01-LOT4",
     "next_task": "TASK-007",
-    "next_action": "PR du lot 3 (branche lot-3-parcours-unique) en attente de l'accord utilisateur pour fusion. Ensuite lot 4 : modèle de données fictif, 3 requêtes SQL commentées, tableau de bord des indicateurs dans l'application.",
+    "next_action": "PR du lot 4 (branche lot-4-donnees) en attente de l'accord utilisateur pour fusion. Ensuite lot 5 : ChatGPT joue un recruteur BA sur la démo et le README, corrections justifiées, revue critère par critère.",
     "next_phase_authorized": true,
     "updated": "2026-12-03",
     "completed_checkpoints": [
@@ -36,7 +36,9 @@
         "PORTFOLIO-01-LOT1",
         "PORTFOLIO-01-LOT2",
         "PORTFOLIO-01-LOT2-MERGED",
-        "PORTFOLIO-01-LOT3"
+        "PORTFOLIO-01-LOT3",
+        "PORTFOLIO-01-LOT3-MERGED",
+        "PORTFOLIO-01-LOT4"
     ],
     "verification_report": "docs/tasks/ATELIER_3D_01.md",
     "external_task": {

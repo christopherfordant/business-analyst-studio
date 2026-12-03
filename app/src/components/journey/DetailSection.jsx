@@ -33,7 +33,7 @@ export function DetailSection({ caseData }) {
     <section id="section-detail" aria-labelledby="detail-title" className="bg-[#F4F2EA] text-[#123B32] border-t border-[#DDD8C7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 detail-stack">
         <header className="max-w-3xl">
-          <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#4B6358]">3 · Le détail</p>
+          <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#4B6358]">4 · Le détail</p>
           <h2 id="detail-title" className="text-3xl sm:text-4xl font-serif font-bold mt-2">Du besoin à la décision</h2>
           <p className="text-sm sm:text-base text-[#4B6358] mt-2 leading-relaxed">
             La recommandation, les options écartées, le processus en BPMN et la traçabilité de chaque besoin jusqu'à l'écran qui le montre.

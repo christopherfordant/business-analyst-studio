@@ -1,10 +1,17 @@
 import { test, expect } from '@playwright/test';
+import { PILOT, generatePilotData } from '../src/data/cases/sinistresPilote.js';
+import { computePilotKpis } from '../src/lib/pilotKpis.js';
 
-test('single journey: le cas, l’atelier, le détail in order, no A/B switch, one h1', async ({ page }) => {
+// Computed in Node, like the SQL tests: the browser must display exactly these figures.
+const kpis = computePilotKpis(generatePilotData(), PILOT);
+const fr = v => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(v);
+
+test('single journey: le cas, l’atelier, le pilotage, le détail in order, no A/B switch, one h1', async ({ page }) => {
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto('/');
   const ids = await page.locator('main > [id^="section-"], main > div[id^="section-"], main [id="section-overview"]').evaluateAll(els => els.map(e => e.id));
-  expect(ids.filter(id => ['section-overview', 'section-atelier', 'section-detail'].includes(id))).toEqual(['section-overview', 'section-atelier', 'section-detail']);
+  const steps = ['section-overview', 'section-atelier', 'section-pilotage', 'section-detail'];
+  expect(ids.filter(id => steps.includes(id))).toEqual(steps);
   await expect(page.locator('[data-testid^="composition-toggle"]')).toHaveCount(0);
   await expect(page.locator('h1')).toHaveCount(1);
   await page.getByTestId('nav-section-detail').click();
@@ -80,4 +87,26 @@ test('reduced motion: no smooth scrolling and the 3D scene is reduced', async ({
   await page.goto('/');
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');
   await expect(page.getByTestId('atelier-3d')).toHaveAttribute('data-motion', 'reduced');
+});
+
+test('pilot dashboard shows the figures of the SQL queries and sends the measures to the atelier', async ({ page }) => {
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await page.goto('/');
+  await expect(page.getByTestId('pilot-verdict-value')).toHaveText(kpis.verdict);
+  await expect(page.getByTestId('pilot-check-KPI-06')).toContainText(`${fr(kpis.windows.pilote.fin.kpi06)} %`);
+  await expect(page.getByTestId('pilot-check-KPI-01')).toContainText(`${fr(kpis.windows.pilote.fin.kpi01)} min`);
+  await expect(page.getByTestId('pilot-kpi-table').locator('tbody tr')).toHaveCount(7);
+  // Raw gain on KPI-03 looks like +20 points, but the control cell rose too: judged on the attributable effect, it is missed.
+  await expect(page.getByTestId('pilot-row-KPI-03')).toContainText('Non atteinte');
+  await expect(page.getByTestId('pilot-row-KPI-01')).toContainText('Atteinte');
+  await expect(page.getByTestId('pilot-sql-links').locator('a')).toHaveCount(4);
+
+  await page.getByTestId('chart-kpi06').locator('rect[tabindex]').first().focus();
+  await expect(page.getByTestId('chart-kpi06-readout')).toContainText(`févr. 2026 · ${fr(kpis.kpi06Monthly[0].heuresLiberees)} h`);
+
+  await page.getByTestId('pilot-inject-button').click();
+  await expect(page.getByTestId('sim-input-tempsCible')).toHaveValue(String(kpis.injection.tempsCible));
+  await expect(page.getByTestId('sim-input-tauxRealisation')).toHaveValue(String(kpis.injection.tauxRealisation));
+  await expect(page.locator('#section-atelier')).toBeInViewport();
+  expect(errors).toEqual([]);
 });
