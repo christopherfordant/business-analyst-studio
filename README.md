@@ -1,0 +1,63 @@
+# Business Analyst Studio
+
+**Un simulateur d'aide à la décision qui transforme un business case en scène 3D lisible.**
+Exemple traité : automatiser une partie du traitement des dossiers de sinistres. Combien de temps libère-t-on, que vaut ce temps, et quand l'investissement est-il remboursé ?
+Huit paramètres métier (volume, durées, coût horaire, taux de concrétisation, coûts, investissement, horizon) alimentent un moteur de calcul unique, puis une ville de données 3D et un graphe de dépendances.
+Le projet distingue volontairement la **capacité libérée** de l'**économie réellement encaissée** : une heure gagnée n'est pas un euro économisé tant qu'elle n'est pas réaffectée.
+Projet personnel de portfolio, conçu et piloté par Christopher Fordant.
+
+![Ville de données : capacité valorisée (rang arrière) et cumul net (rang avant), pertes sous le plan zéro](artifacts/atelier-3d/fidelity/v18-a/city-default.png)
+
+## Ce que le projet démontre
+
+| Compétence de business analyst | Où la voir |
+|---|---|
+| Cadrer un besoin et séparer faits, hypothèses et décisions | [docs/context/](docs/context/) : exigences, questions ouvertes, journal des décisions (DEC-001 à DEC-025) |
+| Modéliser un business case honnête | [docs/SIMULATION_RULES.md](docs/SIMULATION_RULES.md) : capacité ≠ trésorerie, ROI et délai « théoriques », cas de perte explicite |
+| Traduire des règles en critères d'acceptation mesurables | [VISUAL_CONTRACT.md](VISUAL_CONTRACT.md) §13 et [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) |
+| Vérifier la cohérence d'un modèle | 252 combinaisons de paramètres contrôlées contre un calcul indépendant ([app/tests/](app/tests/), [app/tools/interactions.mjs](app/tools/interactions.mjs)) |
+| Rendre une décision lisible pour un non-spécialiste | Légende, plan zéro, textes « sans effet » expliqués, vue tableau accessible |
+| Tracer ses choix et ses compromis | [docs/tasks/ATELIER_3D_01.md](docs/tasks/ATELIER_3D_01.md) : chaque itération, sa mesure, ce qui a été retenu ou rejeté et pourquoi |
+
+En cours : cadrage complet du cas « gestion des sinistres » (processus AS-IS / TO-BE en BPMN, user stories, indicateurs), parcours de lecture « recruteur en 3 minutes », modèle de données et requêtes SQL.
+
+## Aperçu
+
+| Projection à 60 mois | Graphe des dépendances entre paramètres et résultats |
+|---|---|
+| ![Ville de données à 60 mois](artifacts/atelier-3d/fidelity/v18-a/city-h60.png) | ![Graphe des paramètres](artifacts/atelier-3d/fidelity/v18-a/network.png) |
+
+## Lancer l'application
+
+Prérequis : Node.js 20.19 ou plus récent (exigence de Vite 7).
+
+```bash
+cd app
+npm ci
+npm run dev          # http://127.0.0.1:5173
+npm test             # contrôles du modèle de calcul
+npx playwright test  # parcours navigateur (Microsoft Edge)
+```
+
+Tout fonctionne en local, sans compte, sans clé d'API et sans service payant. La 3D vise un ordinateur modeste (carte GTX 1050, environ 60 images par seconde mesurées) et bascule vers un tableau si la carte graphique est indisponible.
+
+## Rôle de l'intelligence artificielle
+
+J'ai utilisé des assistants IA (Claude Code, Codex, ChatGPT) comme outils de production et de relecture, sous ma direction. Le cadrage, les arbitrages et la validation sont les miens : chaque décision qui m'appartenait est datée dans [docs/context/DECISIONS.md](docs/context/DECISIONS.md), et les règles de travail imposées aux agents sont dans [AGENTS.md](AGENTS.md) et [protocols/](protocols/). Les recommandations de l'IA y sont traitées comme des propositions, jamais comme des validations.
+
+## Limites connues
+
+- Les données du cas sont **fictives** et servent à illustrer la méthode, pas à décrire un assureur réel.
+- La fidélité artistique à l'image de référence n'est pas complète : la composition reste plus éloignée du modèle que l'éclairage et les matériaux. Cet écart est accepté et documenté (DEC-024).
+- Les images de référence et les captures de travail ne sont pas publiées (droits de tiers, données privées) ; les documents y renvoient par leur nom.
+- Un seul cas métier est modélisé à ce jour ; le composant 3D doit encore recevoir un contrat de données pour en accueillir d'autres.
+
+## Structure
+
+```
+app/          application React + Vite + Three.js, tests et outils de mesure
+docs/         cadrage, catalogue des visualisations, architecture, suivi des tâches
+protocols/    règles de vérification (fidélité visuelle, performance, passation)
+artifacts/    preuves de vérification et captures de la version retenue
+references/   provenance des sources (fichiers de tiers non publiés)
+```

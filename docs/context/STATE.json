@@ -1,13 +1,13 @@
 {
     "schema_version": 1,
-    "phase": "PHASE-07",
-    "task_id": "TASK-007",
+    "phase": "PORTFOLIO-01",
+    "task_id": "TASK-010",
     "status": "in_progress",
     "owner": null,
     "lock": null,
-    "last_checkpoint": "FIDELITY-13",
+    "last_checkpoint": "PORTFOLIO-01-LOT1",
     "next_task": "TASK-007",
-    "next_action": "v18-a acceptée (DEC-024). Ouvert : mode « échelle verrouillée » proposé par ChatGPT (non demandé par l'utilisateur) ; commit sur demande utilisateur uniquement.",
+    "next_action": "Lot 1 : choix de licence et accord GitHub Pages (utilisateur), puis PR. Ensuite lot 2 : cadrage du cas sinistres. Plan complet : prompt du 2026-12-03 (lots 1 à 5), DEC-025.",
     "next_phase_authorized": true,
     "updated": "2026-12-03",
     "completed_checkpoints": [
@@ -31,7 +31,8 @@
         "FRAMING-10",
         "FIDELITY-11",
         "FIDELITY-12",
-        "FIDELITY-13"
+        "FIDELITY-13",
+        "PUBLICATION-01"
     ],
     "verification_report": "docs/tasks/ATELIER_3D_01.md",
     "external_task": {

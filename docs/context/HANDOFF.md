@@ -58,3 +58,9 @@ Palette 0,60 (≥ 0,55, sans panneaux HTML) ; globe, relief et quartiers refaits
 ## Checkpoint FIDELITY-13 (2026-12-03, Claude) — verrou libéré
 V16-V19 exécutés avec ChatGPT, état retenu v18-a (socle diagonal, vitrine bleu-pétrole, tours 0,86, GTAO 0,85). Tout vert. F-ART : seule la composition reste un écart majeur ; itérations arrêtées sur avis de ChatGPT ; décision utilisateur requise. Détails : ATELIER_3D_01.md « Fidélité 13 ».
 Décision utilisateur 2026-12-03 (DEC-024) : v18-a acceptée, écart de composition accepté.
+
+## Publication GitHub (2026-12-03, Claude, demande utilisateur)
+Dépôt public github.com/christopherfordant/business-analyst-studio, branche main (ancienne master renommée). Historique local réécrit avant le premier push pour retirer les images de tiers ; ancien historique conservé uniquement dans la branche locale backup/avant-publication (jamais poussée). Exclus par .gitignore et restés en local : images de référence web (references/original-3d), captures LinkedIn (references/methodology), captures de l'application ChatGPT (titres de conversations privées), planches de comparaison avec REF, bundle Emergent, journaux contenant des chemins locaux, itérations intermédiaires de fidélité, skills tiers (.agents, .claude, .specify, .impeccable), caches. Adresse e-mail d'auteur conservée par choix utilisateur.
+
+## Checkpoint PORTFOLIO-01 / lot 1 (2026-12-03, Claude) — en cours
+Branche lot-1-vitrine-recruteur : README racine (recruteur), INDEX à jour, DEC-025. En attente utilisateur : choix de licence, accord pour GitHub Pages.
