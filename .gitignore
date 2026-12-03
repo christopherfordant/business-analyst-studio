@@ -39,3 +39,4 @@ artifacts/atelier-3d/fidelity/v18-a/compare-*
 app/dist/
 app/test-results/
 app/playwright-report/
+app/.vite/
