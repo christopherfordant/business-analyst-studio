@@ -1,0 +1,8 @@
+Claude Code (envoi automatisé autorisé). Nouveau lot, sans image. Joue un recruteur ou manager qui embauche un business analyst (assurance, banque, conseil). Le portfolio est en ligne ; l'utilisateur veut qu'il prouve des compétences de BA, pas seulement de la 3D.
+Cadrage actuel du cas fictif « Repenser le parcours d'un sinistre » (données simulées, signalées comme telles) :
+- Démarche annoncée : comprendre → modéliser → comparer → recommander.
+- Processus illustratif : Réception → Vérification → Instruction → Décision → Information ; hypothèse : 30 → 24 min de traitement par dossier, 100 dossiers par mois, 30 €/h, coût récurrent 100 €/mois, investissement 1 000 €, taux de concrétisation 0 à 100 %.
+- Simulateur : capacité libérée (h), capacité valorisée (€), gain net mensuel, cumul, ROI et délai « théoriques » ; message clé : la capacité libérée n'est pas une économie encaissée tant qu'elle n'est pas réaffectée.
+- 5 user stories de cadrage du site (recruteur, décideur, expert, accessibilité, réinitialisation).
+Je vais produire : problème et parties prenantes, BPMN AS-IS et TO-BE, 8 à 12 user stories avec critères d'acceptation, indicateurs, hypothèses chiffrées (sourcées ou marquées fictives), recommandation.
+Réponds en moins de 300 mots : 1. ce qui rend ce cadrage crédible ou non pour un recruteur BA ; 2. les 5 éléments qui manquent le plus (par ex. irritants, règles de gestion, exceptions, RACI, données, risques, conduite du changement), classés ; 3. l'échelle réaliste : 100 dossiers par mois est-il trop petit pour un assureur, et que proposes-tu ; 4. le piège à éviter dans la recommandation.

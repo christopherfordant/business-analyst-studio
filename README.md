@@ -19,9 +19,10 @@ Projet personnel de portfolio, conçu et piloté par Christopher Fordant.
 | Traduire des règles en critères d'acceptation mesurables | [VISUAL_CONTRACT.md](VISUAL_CONTRACT.md) §13 et [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) |
 | Vérifier la cohérence d'un modèle | 252 combinaisons de paramètres contrôlées contre un calcul indépendant ([app/tests/](app/tests/), [app/tools/interactions.mjs](app/tools/interactions.mjs)) |
 | Rendre une décision lisible pour un non-spécialiste | Légende, plan zéro, textes « sans effet » expliqués, vue tableau accessible |
+| Cadrer un cas métier de bout en bout | [docs/cas-sinistres/](docs/cas-sinistres/) : irritants, RACI, BPMN AS-IS / TO-BE, 10 user stories, 7 indicateurs, recommandation de pilote (cas fictif) |
 | Tracer ses choix et ses compromis | [docs/tasks/ATELIER_3D_01.md](docs/tasks/ATELIER_3D_01.md) : chaque itération, sa mesure, ce qui a été retenu ou rejeté et pourquoi |
 
-En cours : cadrage complet du cas « gestion des sinistres » (processus AS-IS / TO-BE en BPMN, user stories, indicateurs), parcours de lecture « recruteur en 3 minutes », modèle de données et requêtes SQL.
+En cours : parcours de lecture « recruteur en 3 minutes », modèle de données et requêtes SQL.
 
 ## Aperçu
 
