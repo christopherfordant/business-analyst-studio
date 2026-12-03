@@ -1,0 +1,24 @@
+// Real-GPU captures for art-direction iterations. Usage: node tools/capture.mjs <tag>
+import { chromium } from '@playwright/test';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const tag = process.argv[2] || 'iter';
+const dir = new URL(`../../artifacts/atelier-3d/fidelity/${tag}/`, import.meta.url);
+fs.mkdirSync(dir, { recursive: true });
+const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.text()); });
+await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || ''));
+const view = page.getByTestId('scene-viewport');
+await view.scrollIntoViewIfNeeded();
+const settle = async () => { await page.waitForFunction(() => { const v = document.querySelector('[data-testid=scene-viewport]'); return v?.dataset.renderState === 'idle' && v?.dataset.materials !== 'loading'; }, null, { timeout: 30000 }); await page.waitForTimeout(600); };
+const shot = async name => { await settle(); await view.screenshot({ path: fileURLToPath(new URL(`${name}.png`, dir)) }); };
+await shot('city-default');
+await page.getByTestId('visual-input-tauxRealisation').fill('100'); await shot('city-positive');
+await page.getByTestId('visual-input-horizon').fill('60'); await shot('city-h60');
+await page.getByTestId('visual-input-horizon').fill('12');
+await page.getByTestId('scene-network-tab').click(); await shot('network');
+const quality = await view.getAttribute('data-quality');
+await browser.close();
+fs.writeFileSync(new URL('log.json', dir), JSON.stringify({ tag, quality, errors }, null, 2));
+console.log(JSON.stringify({ tag, quality, errors: errors.slice(0, 10) }, null, 2));

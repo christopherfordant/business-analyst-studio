@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+const p = 'src/index.css';
+const s = fs.readFileSync(p, 'utf8');
+const marker = 'push([module.id, ';
+const start = s.indexOf(marker) + marker.length;
+const end = s.indexOf('`, ', start) + 1;
+if (start < marker.length || end < start || s[start] !== '`') throw new Error('CSS template missing');
+fs.writeFileSync(p, vm.runInNewContext(s.slice(start, end), {}, { timeout: 1000 }));
+console.log('Recovered existing compiled CSS');
