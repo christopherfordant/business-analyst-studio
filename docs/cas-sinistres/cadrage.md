@@ -100,6 +100,8 @@ Le **taux de concrétisation** mesure la part des heures libérées qui produise
 
 En revanche, l'investissement, le coût récurrent et le taux de concrétisation atteignable changent avec le périmètre : toute extrapolation financière demande un nouveau chiffrage, pas une simple multiplication. Le simulateur permet de tester ces volumes, à condition d'ajuster aussi les coûts.
 
+**Ordre de grandeur réel (source publique).** Les assureurs français ont indemnisé près de 4,2 millions de sinistres habitation en 2025, dont 39 % de dégâts des eaux, d'un coût moyen de 1 263 € ([France Assureurs, *L'assurance habitation en 2025*](https://www.franceassureurs.fr/nos-chiffres-cles/assurance-de-dommages-et-responsabilite/assurance-habitation-2025/)). Cela fait environ 350 000 sinistres habitation par mois pour l'ensemble du marché : la cellule pilote fictive en traite moins de 0,03 %, ce qui confirme qu'il s'agit d'un pilote et non d'un chiffrage de déploiement. Le même chiffre remet le gain en perspective : 30 minutes de gestion à 30 € de l'heure coûtent 15 €, soit environ 1 % de l'indemnité moyenne d'un dégât des eaux. L'enjeu du pilote est donc autant le délai et la qualité de service (KPI-02 à KPI-04) que le coût de gestion.
+
 ## 7. Risques
 
 | Risque | Probabilité | Impact | Réponse |

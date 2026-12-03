@@ -1,13 +1,21 @@
 # Business Analyst Studio
 
-**Un simulateur d'aide à la décision qui transforme un business case en scène 3D lisible.**
-Exemple traité : automatiser une partie du traitement des dossiers de sinistres. Combien de temps libère-t-on, que vaut ce temps, et quand l'investissement est-il remboursé ?
-Huit paramètres métier (volume, durées, coût horaire, taux de concrétisation, coûts, investissement, horizon) alimentent un moteur de calcul unique, puis une ville de données 3D et un graphe de dépendances.
-Le projet distingue volontairement la **capacité libérée** de l'**économie réellement encaissée** : une heure gagnée n'est pas un euro économisé tant qu'elle n'est pas réaffectée.
-Projet personnel de portfolio, conçu et piloté par Christopher Fordant.
+**Faut-il outiller la gestion des sinistres d'un assureur, et à quelle condition ? Un cas de business analyst traité de bout en bout, du problème à la décision.**
+Projet personnel de portfolio de Christopher Fordant. L'assureur et toutes les données du cas sont fictifs, et signalés comme tels.
+
+## En 30 secondes
+
+| | |
+|---|---|
+| **Question** | Un assureur veut outiller le traitement des sinistres habitation simples. Faut-il le faire ? |
+| **Réponse** | Oui, en pilote de 6 mois sur 100 dossiers par mois, à condition qu'un plan de réaffectation du temps libéré soit approuvé avant le démarrage. Une heure gagnée ne vaut de l'argent que si elle est réaffectée. |
+| **Chiffres clés (fictifs)** | 30 → 24 minutes par dossier. Sous 33,3 % de temps réaffecté, chaque mois perd de l'argent ; à partir de 61,1 %, l'investissement est remboursé en 12 mois. |
+| **Preuve** | Six mois de pilote simulés avec une cellule témoin : la règle fixée avant le pilote donne « Généraliser ». Un indicateur qui semble atteint en brut est manqué une fois corrigé par le témoin, et il est signalé. |
+| **Livrables** | Cadrage et RACI, BPMN AS-IS et TO-BE, 10 user stories, 7 indicateurs, options comparées, modèle de données et 3 requêtes SQL, simulateur, tableau de bord |
+| **À lire** | [Synthèse en 2 pages (PDF)](docs/cas-sinistres/synthese-ba.pdf) · [démo](https://christopherfordant.github.io/business-analyst-studio/) · [dossier du cas](docs/cas-sinistres/) |
 
 **Démo en ligne :** https://christopherfordant.github.io/business-analyst-studio/ (Chrome ou Edge récents ; la 3D bascule vers un tableau si la carte graphique est indisponible).
-La page suit un parcours unique : **1 · le cas** (problème et processus), **2 · l'atelier** (simulateur 3D), **3 · le pilotage** (tableau de bord des 7 indicateurs sur six mois de pilote fictif), **4 · le détail** (recommandation, options, BPMN, matrice de traçabilité). L'atelier existe aussi seul : https://christopherfordant.github.io/business-analyst-studio/atelier/
+La démo suit un parcours unique : **1 · le cas** (problème et processus), **2 · l'atelier** (simulateur 3D), **3 · le pilotage** (tableau de bord des 7 indicateurs sur six mois de pilote fictif), **4 · le détail** (recommandation, options, BPMN, matrice de traçabilité). L'atelier existe aussi seul : https://christopherfordant.github.io/business-analyst-studio/atelier/
 
 ![Ville de données : capacité valorisée (rang arrière) et cumul net (rang avant), pertes sous le plan zéro](artifacts/atelier-3d/fidelity/v18-a/city-default.png)
 
@@ -15,7 +23,7 @@ La page suit un parcours unique : **1 · le cas** (problème et processus), **2 
 
 | Compétence de business analyst | Où la voir |
 |---|---|
-| Cadrer un besoin et séparer faits, hypothèses et décisions | [docs/context/](docs/context/) : exigences, questions ouvertes, journal des décisions (DEC-001 à DEC-025) |
+| Cadrer un besoin et séparer faits, hypothèses et décisions | [docs/context/](docs/context/) : exigences, questions ouvertes, journal des décisions (DEC-001 à DEC-031) |
 | Modéliser un business case honnête | [docs/SIMULATION_RULES.md](docs/SIMULATION_RULES.md) : capacité ≠ trésorerie, ROI et délai « théoriques », cas de perte explicite |
 | Traduire des règles en critères d'acceptation mesurables | [VISUAL_CONTRACT.md](VISUAL_CONTRACT.md) §13 et [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) |
 | Vérifier la cohérence d'un modèle | 252 combinaisons de paramètres contrôlées contre un calcul indépendant ([app/tests/](app/tests/), [app/tools/interactions.mjs](app/tools/interactions.mjs)) |
@@ -30,6 +38,14 @@ La page suit un parcours unique : **1 · le cas** (problème et processus), **2 
 
 En cours : relecture critique de la démo et du README par un recruteur simulé (lot 5).
 
+## Trois arbitrages que j'ai tranchés
+
+Chacun est daté, avec sa justification, dans [docs/context/DECISIONS.md](docs/context/DECISIONS.md).
+
+1. **Compter une perte de temps en totalité** (DEC-030). En testant le simulateur, j'ai remarqué qu'un traitement plus lent coûtait d'autant moins que le taux de réaffectation était bas : le taux s'appliquait aussi aux pertes. J'ai choisi de corriger la règle de calcul plutôt que de l'expliquer à l'écran. Le taux ne porte que sur le temps gagné, et une perte compte toujours en entier. Le scénario de référence ne change pas ; les cas de perte deviennent cohérents.
+2. **Un parcours unique plutôt que deux maquettes** (DEC-025). Deux présentations concurrentes coexistaient, l'une narrative, l'autre centrée sur le simulateur. Je les ai fusionnées en un seul parcours, dans l'ordre où un lecteur comprend le cas : le problème, le simulateur, le pilotage, le détail. J'ai renoncé pour cela à une bascule déjà construite.
+3. **Arrêter d'investir dans la 3D** (DEC-024). Après plusieurs itérations mesurées, j'ai accepté un écart visuel résiduel plutôt que de continuer à polir la scène. La suite du travail a porté sur le cas métier, les données et le SQL.
+
 ## Aperçu
 
 | Projection à 60 mois | Graphe des dépendances entre paramètres et résultats |
@@ -38,7 +54,7 @@ En cours : relecture critique de la démo et du README par un recruteur simulé 
 
 ## Lancer l'application
 
-Prérequis : Node.js 20.19 ou plus récent (exigence de Vite 7).
+Prérequis : Node.js 22.13 ou plus récent (Vite 7, et SQLite intégré à Node pour les tests des requêtes SQL).
 
 ```bash
 cd app
@@ -52,18 +68,13 @@ Tout fonctionne en local, sans compte, sans clé d'API et sans service payant. L
 
 ## Rôle de l'intelligence artificielle
 
-J'ai utilisé des assistants IA (Claude Code, Codex, ChatGPT) comme outils de production et de relecture, sous ma direction. Le cadrage, les arbitrages et la validation sont les miens : chaque décision qui m'appartenait est datée dans [docs/context/DECISIONS.md](docs/context/DECISIONS.md), et les règles de travail imposées aux agents sont dans [AGENTS.md](AGENTS.md) et [protocols/](protocols/). Les recommandations de l'IA y sont traitées comme des propositions, jamais comme des validations.
+J'ai utilisé des assistants IA (Claude Code, Codex, ChatGPT) pour produire et relire. J'ai fixé les objectifs, les contraintes et les critères d'acceptation de chaque étape, tranché les arbitrages ci-dessus et validé chaque livraison avant de l'intégrer. Les assistants ont écrit l'essentiel du code et les premiers jets des documents ; ChatGPT a aussi joué un recruteur critique, et ses remarques ont été traitées comme des propositions, pas comme des validations.
 
-Le projet est piloté comme un système d'agents encadré :
-
-- **Objectif mesurable** : chaque itération est jugée sur des critères chiffrés fixés à l'avance ([VISUAL_CONTRACT.md](VISUAL_CONTRACT.md) §13), vérifiés un par un : un bon score global ne compense jamais un critère manqué, comme des formules de calcul modifiées. Les règles de sécurité (aucune dépense, aucune donnée sensible transmise) passent avant tout gain ([AGENTS.md](AGENTS.md)).
-- **Mémoire et reprise** : état courant, passation et registre des décisions ([docs/context/](docs/context/)) permettent à un agent de reprendre le travail d'un autre sans relire tout le projet.
-- **Contexte ciblé** : un manifeste ([docs/context/MANIFEST.json](docs/context/MANIFEST.json)) indique quels documents charger et quand, ce qui limite le volume transmis aux modèles.
-- **Vérification indépendante** : tests automatisés, parcours navigateur et mesures d'image, plutôt que la parole de l'agent.
+Ce qui permet de vérifier le travail sans croire personne sur parole : les tests automatisés (calculs, requêtes SQL comparées au tableau de bord, parcours dans le navigateur), le registre des décisions et les règles de travail imposées aux assistants ([AGENTS.md](AGENTS.md), [protocols/](protocols/)).
 
 ## Limites connues
 
-- Les données du cas sont **fictives** et servent à illustrer la méthode, pas à décrire un assureur réel.
+- Les données du cas sont **fictives** et servent à illustrer la méthode, pas à décrire un assureur réel. Deux références publiques ancrent l'échelle et la règle de décision humaine : les chiffres 2025 de l'assurance habitation de France Assureurs ([cadrage, § 6](docs/cas-sinistres/cadrage.md)) et l'article 22 du RGPD tel que présenté par la CNIL ([ia-et-donnees.md](docs/cas-sinistres/ia-et-donnees.md)).
 - La fidélité artistique à l'image de référence n'est pas complète : la composition reste plus éloignée du modèle que l'éclairage et les matériaux. Cet écart est accepté et documenté (DEC-024).
 - Les images de référence et les captures de travail ne sont pas publiées (droits de tiers, données privées) ; les documents y renvoient par leur nom.
 - Un seul cas métier est modélisé à ce jour. L'atelier en accepte d'autres par simple ajout de données ([contrat `atelier-case/1`](docs/CONTRAT_ATELIER.md), vérifié par un cas d'essai).

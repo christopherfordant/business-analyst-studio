@@ -1,0 +1,19 @@
+Claude Code (envoi automatisé autorisé). Lot 5, revue finale. Joue un recruteur qui embauche un business analyst junior à confirmé (assurance, banque, conseil). Sois exigeant et concret, pas complaisant.
+
+Démo publique : https://christopherfordant.github.io/business-analyst-studio/
+README public : https://github.com/christopherfordant/business-analyst-studio
+Si tu peux ouvrir ces pages, juge-les directement ; sinon juge sur l'image jointe (accueil, scène 3D, tableau de bord) et le résumé ci-dessous.
+
+Parcours de la démo (cas fictif d'assureur, données simulées et signalées) :
+1 · Le cas : problème, irritants, processus AS-IS 30 min → TO-BE 24 min par dossier.
+2 · L'atelier : simulateur 3D à 8 curseurs ; message clé : une heure libérée ne vaut de l'argent que si elle est réaffectée (sous 33,3 % de réaffectation le projet perd de l'argent, 61,1 % pour rembourser en 12 mois).
+3 · Le pilotage : 6 mois de pilote fictif, cellule pilote contre cellule témoin ; 7 indicateurs ; décision calculée par une règle fixée avant le pilote (« Généraliser ») ; un indicateur semble atteint en brut mais ne l'est plus une fois corrigé par le témoin ; bouton qui reporte les mesures dans le simulateur.
+4 · Le détail : recommandation, 5 options pondérées avec critères éliminatoires, BPMN, matrice besoin → user story → indicateur → écran.
+Dépôt : cadrage (RACI, hypothèses, risques), 10 user stories Given/When/Then, cadrage de l'IA (règles d'abord, précision/rappel), modèle de données 8 tables, 3 requêtes SQL commentées, tests automatisés ; README avec un tableau « compétence → où la voir » et une section honnête sur l'usage d'assistants IA.
+
+Réponds en moins de 400 mots :
+1. Ton impression dans les 30 premières secondes (démo puis README) : qu'as-tu compris, qu'est-ce qui t'arrête ?
+2. Pour chaque compétence BA (cadrage, modélisation de processus, exigences, données et SQL, indicateurs et décision, communication), une note de 1 à 5 et une phrase.
+3. Les 5 faiblesses qui coûtent le plus d'entretiens, classées, chacune avec une correction précise et faisable en une journée.
+4. Les signaux d'alerte : jargon, sur-promesse, doute sur la part réelle du candidat face à l'IA, 3D jugée gadget ?
+5. Verdict : convoquerais-tu le candidat, et pour quel poste ?

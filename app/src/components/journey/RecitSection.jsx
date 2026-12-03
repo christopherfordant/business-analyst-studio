@@ -49,15 +49,14 @@ export function RecitSection({
               data-testid="hero-main-title"
               className="text-4xl sm:text-5xl lg:text-6xl font-serif font-black tracking-tight leading-[1.08] text-[#123B32]"
             >
-              Rendre les décisions métier évidentes.
+              Outiller la gestion des sinistres : à quelle condition ?
             </h1>
 
             <p className="text-base sm:text-lg text-[#4B6358] leading-relaxed max-w-xl">
-              Comment un business analyst cadre un problème flou chez un assureur
-              fictif : irritants, processus AS-IS et TO-BE, user stories,
-              indicateurs, puis une recommandation chiffrée. Le gain visé passe de
-              30 à 24 minutes par dossier, et la démo montre pourquoi ce temps ne
-              vaut de l'argent que s'il est réaffecté.
+              <strong className="text-[#123B32]">Réponse : oui, en pilote de 6 mois, si le temps libéré est réaffecté.</strong>{" "}
+              Le travail d'un business analyst sur un assureur fictif : irritants, processus AS-IS et TO-BE,
+              user stories, indicateurs, données et SQL, puis une décision vérifiée sur six mois de pilote simulé.
+              Le temps de traitement visé passe de 30 à 24 minutes par dossier.
             </p>
 
             {/* CTA fonctionnels demandés */}
