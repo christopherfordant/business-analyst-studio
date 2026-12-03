@@ -125,7 +125,7 @@ export const ISOMETRIC_LAYERS = [
     layerNumber: 4,
     name: "Décision & Gouvernance",
     tag: "Règles Métier",
-    color: "#D1E894",
+    color: "#E8CF9F",
     bgDark: "#1E3628",
     description:
       "Le seuil de délégation reste en place, toute décision défavorable reste humaine et chaque correction est tracée (RG-02, RG-05).",
@@ -170,7 +170,7 @@ export const ISOMETRIC_LAYERS = [
     layerNumber: 1,
     name: "Processus Métier Opérationnel",
     tag: "Expérience Équipes",
-    color: "#123B32",
+    color: "#3F7C86",
     bgDark: "#0B2620",
     description:
       "Séquence des 5 étapes opérationnelles (Réception, Vérification, Instruction, Décision, Information).",

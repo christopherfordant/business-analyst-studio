@@ -12,8 +12,8 @@ const SQL_FILES = [
   { label: "Requête 2 · délai médian en jours ouvrés", href: `${DATA_DOCS}/requetes/2_delai_median_jours_ouvres.sql`, icon: FileCode },
   { label: "Requête 3 · décision de fin de pilote", href: `${DATA_DOCS}/requetes/3_decision_fin_de_pilote.sql`, icon: FileCode },
 ];
-// Validated with the dataviz palette checker on #FAF8F2 (CVD separation in the 6-8 band: both lines carry direct labels).
-const COLOR = { pilote: "#0E8A5F", temoin: "#B9852F", grid: "#E3DECF", axis: "#758A80", text: "#4B6358" };
+// Validated with the dataviz palette checker in dark mode on #152438: all checks pass; both lines also carry direct labels.
+const COLOR = { pilote: "#22AE9C", temoin: "#C98428", grid: "#283E5C", axis: "#5E7891", text: "#9EB8C7", surface: "#152438", window: "#1B2B40" };
 const MONTH = { "01": "janv.", "02": "févr.", "03": "mars", "04": "avr.", "05": "mai", "06": "juin", "07": "juil." };
 
 const nf = (v, d = 1) => (v === null || v === undefined ? "—" : new Intl.NumberFormat("fr-FR", { maximumFractionDigits: d, minimumFractionDigits: 0 }).format(v));
@@ -60,7 +60,7 @@ function MinutesChart({ monthly }) {
         {["temoin", "pilote"].map(g => (
           <g key={g}>
             <path d={path(g)} fill="none" stroke={COLOR[g]} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-            <circle cx={x(i)} cy={y(data[g][i])} r="4.5" fill={COLOR[g]} stroke="#FAF8F2" strokeWidth="2" />
+            <circle cx={x(i)} cy={y(data[g][i])} r="4.5" fill={COLOR[g]} stroke={COLOR.surface} strokeWidth="2" />
           </g>
         ))}
         <text x={W - R + 8} y={y(data.temoin.at(-1)) + 4} className="pilot-label">témoin</text>
@@ -93,7 +93,7 @@ function ReallocationChart({ rows }) {
     <figure className="pilot-chart" data-testid="chart-kpi06">
       <figcaption><strong>KPI-06 · Taux de concrétisation, mois par mois</strong><span className="pilot-legend">seuils : équilibre du mois, investissement remboursé en 12 mois</span></figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Part des heures libérées réellement réaffectées, de février à juillet 2026 : de ${nf(rows[0].kpi06, 0)} % à ${nf(rows.at(-1).kpi06, 0)} %, seuils à ${nf(THRESHOLDS.breakEven)} % et ${nf(THRESHOLDS.payback12)} %. Valeurs dans le tableau mensuel.`}>
-        <rect x={L + band * first} y={Tp} width={band * (rows.length - first)} height={H - Tp - B} fill="#EFEADB" />
+        <rect x={L + band * first} y={Tp} width={band * (rows.length - first)} height={H - Tp - B} fill={COLOR.window} />
         <text x={L + band * first + 4} y={Tp + 11} className="pilot-tick">fenêtre de décision</text>
         {[0, 50, 100].map(v => (
           <g key={v}>
@@ -139,12 +139,12 @@ export function PilotageSection({ onInject }) {
   const controlMonths = kpis.monthly.filter(m => m.groupe === "temoin");
 
   return (
-    <section id="section-pilotage" aria-labelledby="pilotage-title" className="pilot-section">
+    <section id="section-pilotage" aria-labelledby="pilotage-title" className="pilot-section journey-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 detail-stack">
         <header className="max-w-3xl">
-          <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#4B6358]">3 · Le pilotage</p>
-          <h2 id="pilotage-title" className="text-3xl sm:text-4xl font-serif font-bold mt-2">Six mois de pilote, mesurés</h2>
-          <p className="text-sm sm:text-base text-[#4B6358] mt-2 leading-relaxed">
+          <p className="journey-eyebrow">3 · Le pilotage</p>
+          <h2 id="pilotage-title" className="journey-title text-3xl sm:text-4xl mt-2">Six mois de pilote, mesurés</h2>
+          <p className="text-sm sm:text-base text-[#8BA2C1] mt-2 leading-relaxed">
             {nf(kpis.monthly.reduce((a, m) => a + m.declares, 0), 0)} dossiers
             fictifs, une cellule pilote outillée et une cellule témoin sans outil. Les indicateurs sont calculés sur les lignes de dossiers, avec les mêmes définitions que les requêtes SQL ;
             la décision applique la règle approuvée avant le pilote.
@@ -153,7 +153,7 @@ export function PilotageSection({ onInject }) {
 
         <div className="pilot-verdict" data-testid="pilot-verdict">
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider text-[#D1E894]">Décision calculée · données fictives · mai à juillet 2026</p>
+            <p className="text-xs font-mono uppercase tracking-wider text-[#6DDCCF]">Décision calculée · données fictives · mai à juillet 2026</p>
             <p className="pilot-verdict-value" data-testid="pilot-verdict-value">{kpis.verdict}</p>
             <p className="text-sm pilot-verdict-note mt-2 leading-relaxed">
               {kpis.checks.every(c => c.ok)
@@ -165,7 +165,7 @@ export function PilotageSection({ onInject }) {
           <ul className="pilot-checks">
             {kpis.checks.map(c => (
               <li key={c.id} data-testid={`pilot-check-${c.id}`}>
-                {c.ok ? <Check className="w-4 h-4 text-[#D1E894]" aria-hidden="true" /> : <X className="w-4 h-4 pilot-check-ko" aria-hidden="true" />}
+                {c.ok ? <Check className="w-4 h-4 text-[#6DDCCF]" aria-hidden="true" /> : <X className="w-4 h-4 pilot-check-ko" aria-hidden="true" />}
                 <span><b>{c.id}</b> {c.label} : {nf(c.value)} {c.id === "KPI-01" ? "min" : c.id === "KPI-02" ? "j" : "%"} <span className="dim">(règle {c.rule}{c.ok ? ", remplie" : ", non remplie"})</span></span>
               </li>
             ))}
@@ -216,7 +216,7 @@ export function PilotageSection({ onInject }) {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-[#4B6358] mt-3 leading-relaxed">
+          <p className="text-xs text-[#8BA2C1] mt-3 leading-relaxed">
             Fin de pilote = mai à juillet 2026. Une cible relative (−30 %, +20 points) est jugée sur l'effet attribuable : évolution de la cellule pilote moins celle de la cellule témoin.
             Un dossier compte dans le mois de sa déclaration ; un dossier encore ouvert n'a ni temps complet ni délai et n'entre pas dans KPI-01 et KPI-02.
           </p>
@@ -243,8 +243,8 @@ export function PilotageSection({ onInject }) {
         </div>
 
         <div>
-          <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#123B32]">Les données et les requêtes</h3>
-          <p className="text-sm text-[#4B6358] mt-2 max-w-3xl leading-relaxed">
+          <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#F0F6FC]">Les données et les requêtes</h3>
+          <p className="text-sm text-[#8BA2C1] mt-2 max-w-3xl leading-relaxed">
             8 tables (dossiers, temps par étape, corrections, appels, réaffectations, calendrier des jours ouvrés…), un dictionnaire de données et trois requêtes SQL commentées,
             chacune avec la question métier, le piège évité et la lecture du résultat. Les tests vérifient que les requêtes et ce tableau de bord donnent les mêmes chiffres.
           </p>

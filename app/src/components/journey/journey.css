@@ -1,7 +1,18 @@
-/* Single journey (DEC-025): styles the static utility build (index.css) does not contain. */
-.skip-link{position:absolute;left:1rem;top:-3rem;z-index:100;padding:.5rem .9rem;border-radius:.5rem;background:#123B32;color:#F4F2EA;font-size:.8rem;font-weight:600}
+/* Single journey (DEC-025), dark identity of the workshop for every step (DEC-034).
+   Palette = interface B / atelier: night #101B2A, panels #152438 / #1B2B40, lines #283E5C, text #F0F6FC,
+   secondary #8BA2C1, accent teal #6DDCCF, annotation gold #E8CF9F, negative coral #FFA38D.
+   Type = Playfair Display for section titles, Space Grotesk for panel titles and figures, JetBrains Mono for eyebrows. */
+[data-testid="journey"]{background:#101B2A;color:#F0F6FC;color-scheme:dark}
+.skip-link{position:absolute;left:1rem;top:-3rem;z-index:100;padding:.5rem .9rem;border-radius:.5rem;background:#6DDCCF;color:#101B2A;font-size:.8rem;font-weight:600}
 .skip-link:focus{top:1rem}
-.focus-ring:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.focus-ring:focus-visible{outline:2px solid #B1F4DD;outline-offset:2px}
+
+/* Section surfaces: the vignette of the contract (§4), seamless from one step to the next */
+.journey-surface{background:radial-gradient(ellipse 70% 55% at 85% 0,#23575526,transparent 70%),radial-gradient(ellipse 60% 50% at 0 100%,#152a3166,transparent 70%),#101B2A;border-top:1px solid #283E5C}
+.journey-eyebrow{font-family:"JetBrains Mono",monospace;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6DDCCF}
+.journey-title{font-family:"Playfair Display",serif;font-weight:800;color:#F0F6FC}
+.journey-lead{color:#8BA2C1}
+.journey-panel{border:1px solid #283E5C;border-radius:18px;background:#0d1925;box-shadow:0 24px 70px #0003}
 
 .detail-stack>*+*{margin-top:3.5rem}
 .detail-grid-3{display:grid;grid-template-columns:1fr;gap:1rem}
@@ -10,35 +21,40 @@
 @media (min-width:640px){.detail-docs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1024px){.detail-docs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-.reco-card{padding:1.5rem;border-radius:1.5rem;background:#123B32;color:#F4F2EA}
+/* Highlight cards (recommendation, verdict): the observatory heading of the workshop */
+.reco-card{padding:1.5rem;border-radius:18px;border:1px solid #2b4051;background:radial-gradient(ellipse at 85% 0,#2357554d,transparent 65%),#10212e;color:#E7F2F5;box-shadow:0 24px 70px #0003}
 @media (min-width:640px){.reco-card{padding:2rem}}
-.reco-card dt{color:#D1E894;font-family:"JetBrains Mono",monospace;font-size:.75rem}
-.reco-cta{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;padding:.55rem 1rem;border-radius:.75rem;background:#D1E894;color:#123B32;font-size:.875rem;font-weight:600}
-.reco-cta:hover{background:#E2F2B5}
+.reco-card dt{color:#E8CF9F;font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.04em}
+.reco-card dd{color:#9EB8C7}
+.reco-cta{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;padding:.55rem 1rem;border-radius:.6rem;background:#6DDCCF;color:#0a141e;font-size:.875rem;font-weight:600}
+.reco-cta:hover{background:#8EE6DB}
 
-.journey-table-wrap{overflow-x:auto;border:1px solid #DDD8C7;border-radius:1rem;background:#FAF8F2}
-.journey-table{width:100%;min-width:720px;border-collapse:collapse;text-align:left;font-size:.875rem}
+.journey-table-wrap{overflow-x:auto;border:1px solid #283E5C;border-radius:1rem;background:#0d1925}
+.journey-table{width:100%;min-width:720px;border-collapse:collapse;text-align:left;font-size:.875rem;color:#D5E2EC}
 .journey-table.is-wide{min-width:820px}
-.journey-table thead{background:#EBE6D5;font-family:"JetBrains Mono",monospace;font-size:.75rem}
+.journey-table thead{background:#102030;font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.03em;color:#8CA8B8}
 .journey-table th,.journey-table td{padding:.75rem;vertical-align:top}
-.journey-table tbody tr+tr{border-top:1px solid #DDD8C7}
-.journey-table .is-recommended{background:#E7EFD0}
-.journey-table .code{display:block;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:#4B6358}
-.trace-link{text-align:left;text-decoration:underline;text-decoration-color:#123B3255;text-underline-offset:2px}
-.trace-link:hover{text-decoration-color:#123B32}
+.journey-table tbody th{color:#F0F6FC}
+.journey-table tbody tr+tr{border-top:1px solid #2b4051}
+.journey-table .is-recommended{background:#173940}
+.journey-table .code{display:block;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:#8CA8B8}
+.trace-link{text-align:left;color:#B6E3DC;text-decoration:underline;text-decoration-color:#6DDCCF66;text-underline-offset:2px}
+.trace-link:hover{text-decoration-color:#6DDCCF}
 
-.bpmn-switch button{padding:.4rem .8rem;border-radius:.5rem;border:1px solid #DDD8C7;background:#FAF8F2;font-size:.75rem;font-weight:600;color:#123B32}
-.bpmn-switch button[aria-pressed="true"]{background:#123B32;border-color:#123B32;color:#F4F2EA}
-.bpmn-figure{border:1px solid #DDD8C7;border-radius:1rem;background:#fff}
-.bpmn-scroll{overflow-x:auto;padding:.75rem}
+.bpmn-switch button{padding:.4rem .8rem;border-radius:.5rem;border:1px solid #31515d;background:#152733;font-size:.75rem;font-weight:600;color:#B1CCCF}
+.bpmn-switch button[aria-pressed="true"]{background:#6DDCCF;border-color:#6DDCCF;color:#0a141e}
+/* The BPMN diagram is a white document: framed as a sheet on the night surface */
+.bpmn-figure{border:1px solid #283E5C;border-radius:1rem;background:#0d1925;overflow:hidden}
+.bpmn-scroll{overflow-x:auto;padding:.75rem;background:#F4F7F8}
 .bpmn-img{max-width:none;width:900px;height:auto}
 @media (min-width:768px){.bpmn-img{width:100%}}
-.bpmn-figure figcaption{padding:.75rem 1rem;border-top:1px solid #DDD8C7;font-size:.75rem;color:#4B6358}
+.bpmn-figure figcaption{padding:.75rem 1rem;border-top:1px solid #283E5C;font-size:.75rem;color:#9EB8C7}
 
-.doc-link{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:1rem;border-radius:.75rem;background:#FAF8F2;border:1px solid #DDD8C7;font-size:.875rem;font-weight:600;color:#123B32}
-.doc-link:hover{background:#EBE6D5}
+.doc-link{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:1rem;border-radius:.75rem;background:#152438;border:1px solid #283E5C;font-size:.875rem;font-weight:600;color:#E7F2F5}
+.doc-link svg{color:#6DDCCF}
+.doc-link:hover{background:#1B2B40;border-color:#31515d}
 
-/* Atelier band inside the light journey */
+/* Atelier band (reference of the theme) */
 .atelier-band{background:#101B2A;color:#F0F6FC;border-top:1px solid #283E5C}
 .atelier-band-inner{max-width:1600px;margin:0 auto;padding:3.5rem .5rem}
 @media (min-width:640px){.atelier-band-inner{padding:5rem 1.5rem}}
@@ -49,19 +65,19 @@
 .atelier-standalone-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:.75rem;font-size:.8rem;font-weight:600;color:#6DDCCF;text-decoration:underline;text-underline-offset:3px}
 
 /* Journey header */
-.journey-nav a[aria-current="true"]{background:#123B32;color:#F4F2EA}
-.journey-steps{display:flex;gap:.25rem;padding:.25rem;border:1px solid #DDD8C7;border-radius:999px;background:#FAF8F2}
-.journey-steps a{display:flex;align-items:center;gap:.35rem;padding:.4rem .85rem;border-radius:999px;font-size:.75rem;font-weight:500;color:#4B6358;white-space:nowrap}
-.journey-steps a:hover{color:#123B32;background:#EBE6D5}
-.journey-steps a[aria-current="true"]{background:#123B32;color:#F4F2EA}
-.journey-steps-mobile{display:flex;gap:.25rem;overflow-x:auto;padding:.5rem 1rem;border-top:1px solid #DDD8C7}
-.journey-steps-mobile a{padding:.25rem .6rem;border-radius:.375rem;font-size:.75rem;color:#4B6358;white-space:nowrap}
-.journey-steps-mobile a[aria-current="true"]{background:#123B32;color:#F4F2EA}
+.journey-nav a[aria-current="true"]{background:#6DDCCF;color:#0a141e}
+.journey-steps{display:flex;gap:.25rem;padding:.25rem;border:1px solid #283E5C;border-radius:999px;background:#152438}
+.journey-steps a{display:flex;align-items:center;gap:.35rem;padding:.4rem .85rem;border-radius:999px;font-size:.75rem;font-weight:500;color:#8BA2C1;white-space:nowrap}
+.journey-steps a:hover{color:#F0F6FC;background:#1B2B40}
+.journey-steps a[aria-current="true"]{background:#6DDCCF;color:#0a141e}
+.journey-steps-mobile{display:flex;gap:.25rem;overflow-x:auto;padding:.5rem 1rem;border-top:1px solid #283E5C}
+.journey-steps-mobile a{padding:.25rem .6rem;border-radius:.375rem;font-size:.75rem;color:#8BA2C1;white-space:nowrap}
+.journey-steps-mobile a[aria-current="true"]{background:#6DDCCF;color:#0a141e}
 @media (min-width:768px){.journey-steps-mobile{display:none}}
 .journey-steps{display:none}
 @media (min-width:768px){.journey-steps{display:flex}}
 
-html{scroll-padding-top:6rem}
+html{scroll-padding-top:6rem;background:#101B2A}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 
 /* Utilities missing from the frozen build */
@@ -76,34 +92,42 @@ html{scroll-padding-top:6rem}
 .pl-5{padding-left:1.25rem}
 
 /* Pilot dashboard (lot 4) */
-.pilot-section{background:#FAF8F2;color:#123B32;border-top:1px solid #DDD8C7}
-.pilot-verdict{display:grid;grid-template-columns:1fr;gap:1.5rem;padding:1.5rem;border-radius:1.5rem;background:#123B32;color:#F4F2EA}
+.pilot-section{color:#F0F6FC}
+.pilot-verdict{display:grid;grid-template-columns:1fr;gap:1.5rem;padding:1.5rem;border-radius:18px;border:1px solid #2b4051;background:radial-gradient(ellipse at 85% 0,#2357554d,transparent 65%),#10212e;color:#E7F2F5;box-shadow:0 24px 70px #0003}
 @media (min-width:900px){.pilot-verdict{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);padding:2rem;align-items:center}}
-.pilot-verdict-value{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(2.4rem,5vw,3.25rem);line-height:1.05;margin-top:.4rem}
-.pilot-checks{display:grid;gap:.6rem;font-size:.85rem;line-height:1.45}
+.pilot-verdict-value{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;letter-spacing:-1.5px;color:#80E7D2;font-size:clamp(2.4rem,5vw,3.25rem);line-height:1.05;margin-top:.4rem}
+.pilot-checks{display:grid;gap:.6rem;font-size:.85rem;line-height:1.45;color:#C8D9E2}
 .pilot-checks li{display:flex;gap:.5rem;align-items:flex-start}
+.pilot-checks li b{color:#F0F6FC}
 .pilot-checks li svg{flex-shrink:0;margin-top:.15rem}
-.pilot-checks .dim{opacity:.7}
+.pilot-checks .dim{color:#8CA8B8}
 .pilot-charts{display:grid;grid-template-columns:1fr;gap:1rem}
 @media (min-width:1024px){.pilot-charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pilot-chart{margin:0;padding:1rem 1rem .75rem;border:1px solid #DDD8C7;border-radius:1rem;background:#FFFEFA}
-.pilot-chart figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;font-size:.85rem;margin-bottom:.5rem}
+.pilot-chart{margin:0;padding:1rem 1rem .75rem;border:1px solid #283E5C;border-radius:18px;background:#152438}
+.pilot-chart figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;font-size:.85rem;margin-bottom:.5rem;color:#E7F2F5}
+.pilot-chart figcaption strong{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500}
 .pilot-chart svg{display:block;width:100%;height:auto}
-.pilot-chart rect[tabindex]:focus-visible{outline:2px solid #123B32;outline-offset:-2px}
-.pilot-legend{display:flex;gap:1rem;font-size:.75rem;color:#4B6358}
+.pilot-chart rect[tabindex]:focus-visible{outline:2px solid #B1F4DD;outline-offset:-2px}
+.pilot-legend{display:flex;gap:1rem;font-size:.75rem;color:#9EB8C7}
 .pilot-legend span{display:inline-flex;align-items:center;gap:.35rem}
 .pilot-legend i{display:inline-block;width:14px;height:2px;border-radius:1px}
-.pilot-tick{font:500 10.5px "JetBrains Mono",monospace;fill:#758A80;font-variant-numeric:tabular-nums}
-.pilot-label{font:600 11.5px Inter,system-ui,sans-serif;fill:#123B32}
-.pilot-readout{min-height:1.4em;margin-top:.4rem;font-size:.78rem;color:#4B6358}
-.pilot-readout b{color:#123B32}
-.pilot-inject{display:flex;flex-direction:column;gap:1rem;padding:1.25rem 1.5rem;border:1px solid #DDD8C7;border-radius:1rem;background:#F4F2EA;font-size:.9rem;line-height:1.55}
+.pilot-tick{font:500 10.5px "JetBrains Mono",monospace;fill:#8CA8B8;font-variant-numeric:tabular-nums}
+.pilot-label{font:600 11.5px "Space Grotesk",system-ui,sans-serif;fill:#E7F2F5}
+.pilot-readout{min-height:1.4em;margin-top:.4rem;font-size:.78rem;color:#9EB8C7}
+.pilot-readout b{color:#F0F6FC}
+.pilot-inject{display:flex;flex-direction:column;gap:1rem;padding:1.25rem 1.5rem;border:1px solid #283E5C;border-radius:18px;background:#10212e;font-size:.9rem;line-height:1.55;color:#C8D9E2}
+.pilot-inject b{color:#F0F6FC}
 @media (min-width:900px){.pilot-inject{flex-direction:row;align-items:center;justify-content:space-between}.pilot-inject .reco-cta{margin-top:0;flex-shrink:0}}
-.pilot-inject .reco-cta{background:#123B32;color:#F4F2EA}
-.pilot-inject .reco-cta:hover{background:#1D5547}
-.pilot-ok{color:#1F6B45;font-weight:600;white-space:nowrap}
-.pilot-ko{color:#9A3412;font-weight:600;white-space:nowrap}
-.pilot-details summary{cursor:pointer;font-size:.85rem;font-weight:600;color:#123B32;text-decoration:underline;text-underline-offset:3px}
-.pilot-verdict-note{color:#C9D8CF}
-.pilot-check-ko{color:#F2B8A0}
+.pilot-ok{color:#80E7D2;font-weight:600;white-space:nowrap}
+.pilot-ko{color:#FFA38D;font-weight:600;white-space:nowrap}
+.pilot-details summary{cursor:pointer;font-size:.85rem;font-weight:600;color:#6DDCCF;text-decoration:underline;text-underline-offset:3px}
+.pilot-verdict-note{color:#9EB8C7}
+.pilot-check-ko{color:#FFA38D}
 @media (max-width:639px){.pilot-tick{font-size:13px}.pilot-label{font-size:15px}.pilot-chart{padding:.75rem .5rem .6rem}}
+
+/* Utilities introduced by the dark journey (frozen build has no rule for them) */
+.hover\:bg-\[\#8EE6DB\]:hover{background-color:#8EE6DB}
+.hover\:bg-\[\#152438\]:hover{background-color:#152438}
+.bg-\[\#101B2A\]\/90{background-color:#101B2Ae6}
+.text-\[\#F0F6FC\]\/40{color:#F0F6FC66}
+.text-\[\#E8CF9F\]{color:#E8CF9F}
