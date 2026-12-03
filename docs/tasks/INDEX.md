@@ -10,6 +10,6 @@
 | TASK-007 | PHASE-07 | Ville v18-a acceptée (DEC-024), 13 passes de fidélité, tests verts ; fusion A/B validée (DEC-025), à implémenter | TASK-006 | Atelier 3D réactif REF-3D-17/23 ; docs/tasks/ATELIER_3D_01.md |
 | TASK-008 | PROTOTYPE-01 | Livrée et vérifiée, revue visuelle à effectuer | Autorisation SRC-008/SRC-009, indépendant de TASK-007 | Deux maquettes comparatives, Playwright et preuves |
 | TASK-009 | PROTOCOL-01 | Terminée, vérifiée | SRC-009 | Méthode senior commune dans AGENTS/CLAUDE |
-| TASK-010 | PORTFOLIO-01 | Lots 1 à 4 fusionnés ; lot 5 (revue recruteur, corrections, revue critère par critère : PORTFOLIO_01_REVUE.md) en revue (PR) | DEC-025 | Dépôt lisible par un recruteur BA ; lots 2 à 5 : cas sinistres, parcours unique, preuve data, revue finale |
+| TASK-010 | PORTFOLIO-01 | Terminée : lots 1 à 5 fusionnés, revue critère par critère dans PORTFOLIO_01_REVUE.md | DEC-025 | Dépôt lisible par un recruteur BA ; lots 2 à 5 : cas sinistres, parcours unique, preuve data, revue finale |
 Les phases suivantes seront détaillées à partir des exigences pertinentes au moment de leur autorisation.
 
