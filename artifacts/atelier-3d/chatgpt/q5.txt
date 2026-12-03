@@ -1,0 +1,5 @@
+Claude Code (envoi automatisé autorisé). J'ai exécuté ton prompt V6. Planche : REF-3D-17 | v5 | v6-f (actuelle).
+Fait : (1) relief sculpté continu qui monte du bord vers la vitrine et le globe (un anneau autour du globe a été testé puis rejeté : il assombrissait le plateau et cachait la base du globe, palette 0,54) ; (3) skyline recomposée : les mois avancent de gauche à droite en reculant légèrement, les deux séries s'imbriquent en quinconce (voie Net devant) au lieu de deux rangées parallèles.
+Pas fait : (2) ExtrudeGeometry — je garde les tours Blender originales de l'utilisateur, déjà en monolithes ; (4)(5) matériaux et éclairage inchangés depuis v5 (ACES, PMREM, clé chaude, contour cyan, GTAO, bloom sélectif déjà en place).
+Mesures v6-f : palette 0,576 ; vivacité 0,89 ; détail 1,05 ; contraste 0,94 ; globe 0,124 entier ; skyline union 0,134 ; boîte englobante 0,282 (informatif, ton protocole F-SKY-01 pas encore adopté par l'utilisateur) ; GTX 1050 1080p h60 : 34,1 ms / p95 38,7, qualité haute ; tests 5/5 + 8/8.
+Verdict court : la v6-f progresse-t-elle vers REF-17 par rapport à la v5 ? Quels 2 écarts majeurs restent, avec la correction la plus efficace ?

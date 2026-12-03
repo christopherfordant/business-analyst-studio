@@ -1,0 +1,488 @@
+{
+  "date": "2026-12-02T23:45:01.201Z",
+  "scenarios": [
+    {
+      "name": "volume-min",
+      "key": "volume",
+      "value": 0,
+      "scale": 4000,
+      "positive": 0,
+      "negative": 13,
+      "zero": 13,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "volume-default",
+      "key": "volume",
+      "value": 100,
+      "scale": 4000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "volume-max",
+      "key": "volume",
+      "value": 2000,
+      "scale": 100000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "tempsInitial-min",
+      "key": "tempsInitial",
+      "value": 0,
+      "scale": 25000,
+      "positive": 0,
+      "negative": 25,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée est aussi négative : temps cible (24 min) supérieur au temps initial (0 min).",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "tempsInitial-default",
+      "key": "tempsInitial",
+      "value": 30,
+      "scale": 4000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "tempsInitial-max",
+      "key": "tempsInitial",
+      "value": 180,
+      "scale": 100000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "tempsCible-min",
+      "key": "tempsCible",
+      "value": 0,
+      "scale": 25000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "tempsCible-default",
+      "key": "tempsCible",
+      "value": 24,
+      "scale": 4000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "tempsCible-max",
+      "key": "tempsCible",
+      "value": 180,
+      "scale": 100000,
+      "positive": 0,
+      "negative": 25,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée est aussi négative : temps cible (180 min) supérieur au temps initial (30 min).",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "coutHoraire-min",
+      "key": "coutHoraire",
+      "value": 0,
+      "scale": 4000,
+      "positive": 0,
+      "negative": 13,
+      "zero": 13,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "coutHoraire-default",
+      "key": "coutHoraire",
+      "value": 30,
+      "scale": 4000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "coutHoraire-max",
+      "key": "coutHoraire",
+      "value": 200,
+      "scale": 25000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "coutRecurrent-min",
+      "key": "coutRecurrent",
+      "value": 0,
+      "scale": 4000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": 0,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel 0 € : le cumul net est constant et reste sous le zéro. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "coutRecurrent-default",
+      "key": "coutRecurrent",
+      "value": 100,
+      "scale": 4000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "coutRecurrent-max",
+      "key": "coutRecurrent",
+      "value": 3000,
+      "scale": 40000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -3000,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -3 000 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "investissement-min",
+      "key": "investissement",
+      "value": 0,
+      "scale": 4000,
+      "positive": 12,
+      "negative": 12,
+      "zero": 2,
+      "netMensuel": -100,
+      "netMonth0": 0,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : 0 € (aucun investissement initial), sur le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; dès le mois 1, le cumul net reste sous le zéro. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "investissement-default",
+      "key": "investissement",
+      "value": 1000,
+      "scale": 4000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "investissement-max",
+      "key": "investissement",
+      "value": 30000,
+      "scale": 40000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -30000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −30 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "tauxRealisation-min",
+      "key": "tauxRealisation",
+      "value": 0,
+      "scale": 4000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "tauxRealisation-default",
+      "key": "tauxRealisation",
+      "value": 0,
+      "scale": 4000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "tauxRealisation-max",
+      "key": "tauxRealisation",
+      "value": 100,
+      "scale": 4000,
+      "positive": 19,
+      "negative": 5,
+      "zero": 2,
+      "netMensuel": 200,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel 200 € : équilibre exact (0 €) au mois 5, bénéfice ensuite.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "horizon-min",
+      "key": "horizon",
+      "value": 1,
+      "scale": 4000,
+      "positive": 1,
+      "negative": 2,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "horizon-default",
+      "key": "horizon",
+      "value": 12,
+      "scale": 4000,
+      "positive": 12,
+      "negative": 13,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "horizon-max",
+      "key": "horizon",
+      "value": 60,
+      "scale": 25000,
+      "positive": 60,
+      "negative": 61,
+      "zero": 1,
+      "netMensuel": -100,
+      "netMonth0": -1000,
+      "formula": "capacité(m) = heures × coûtHoraire × m ; net(m) = (capacité × taux/100 − coûtRécurrent) × m − investissement",
+      "note": "Cumul net au mois 0 : −1 000 € (investissement initial), donc sous le plan zéro. Gain net mensuel -100 € : la part encaissée, capacité × taux de concrétisation, ne couvre pas le coût récurrent ; le cumul net reste sous le zéro sur tout l'horizon. La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "zeroPlane": [
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ],
+    [
+      0.006,
+      0.006,
+      0.006
+    ]
+  ],
+  "failures": 0
+}

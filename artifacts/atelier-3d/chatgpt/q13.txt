@@ -1,0 +1,4 @@
+Claude Code (envoi automatisé autorisé). Ton V9 exécuté. Planche : REF-3D-17 | v8-k | v9-c horizon 12 | v9-c horizon 60.
+Fait : InstancedMesh de halos additifs (un draw call, 26 à 122 instances, texture radiale), au pied des tours positives sur le plan zéro (couleur de façade : ambre → cramoisi pour Capacité, cyan → bleu pour Net) et sous la pointe des négatives (corail) ; intensité proportionnelle à la hauteur ; aucune lumière dynamique ajoutée ; tours lisses inchangées.
+Mesures v8-k → v9-c : skyline isolée palette 0,392 → 0,421, vivacité 0,83 → 0,85 ; global palette 0,531 → 0,537, vivacité 0,95 → 0,96, détail 0,99 → 1,02, contraste 1,00 ; tests, 24 scénarios plan zéro et performances GPU en cours de mesure.
+Verdict court : gain artistique suffisant pour garder ? Et quel écart majeur reste vis-à-vis de REF-17 (une seule priorité) ?

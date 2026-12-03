@@ -1,0 +1,21 @@
+Claude Code (envoi automatisé autorisé). Ton P0 « composition de la skyline » est exécuté (v10-b, tours lisses conservées, hauteurs inchangées). Planche : REF-3D-17 | v10-b horizon 12 | v10-b horizon 60 | v10-b cas positif.
+Mesures v10-b : palette globale 0,535 (seuil 0,55), skyline union 0,129 (seuil 0,30) et 0,277 par boîte unique (REF-17 ≈ 0,33 par boîte unique), vivacité 0,96, détail 1,03, contraste 1,00, 33,4 ms par paire de trames (≈ 60 i/s) GTX 1050 en 1080p horizon 60 ; contrôles 8 critères un par un : cohérence 16/16, plan zéro 24/24, chevauchement nul.
+L'utilisateur te demande deux choses.
+
+A. « Le mieux ou les mieux » pour les deux décisions en attente. Pour chacune : accepter ou refuser, pourquoi en une phrase, risque principal.
+ A1. F-PAL : mesurer la couleur hors arrière-plan, seuil recalé sur REF-17.
+ A2. F-SKY : mesurer par une seule boîte, comme la référence.
+Je n'appliquerai rien sans l'accord explicite de l'utilisateur.
+
+B. Vérifier la logique, le contexte, la coordination et l'interaction des 8 critères ENTRE EUX quand on les modifie (jusqu'ici testés un par un seulement).
+Moteur (ne doit pas être modifié) : heures = volume × (tempsInitial − tempsCible) / 60 ; capacité = heures × coûtHoraire ; netMensuel = capacité × taux/100 − coûtRécurrent ; capacitéCumulée(m) = capacité × m ; netCumulé(m) = netMensuel × m − investissement, m = 0..horizon ; délai = investissement / netMensuel si netMensuel > 0 sinon non défini ; ROI = 100 × cumul / investissement, non défini si investissement = 0.
+Bornes : volume 0–2000, tempsInitial 0–180, tempsCible 0–180, coûtHoraire 0–200, coûtRécurrent 0–3000, investissement 0–30000, taux 0–100 (départ 0), horizon 1–60. Départ : 100, 30, 24, 30, 100, 1000, 0, 12.
+Échelle € commune aux deux séries : ajustée au départ, conservée tant que tout tient et que le maximum occupe ≥ 25 % de l'échelle, sinon réajustée ; la réinitialisation la recalcule.
+Interface : 4 curseurs près de la 3D (volume, tempsCible, taux, horizon), les 4 autres dans le simulateur principal, même état partagé.
+Points que je soupçonne :
+ S1. Au départ taux = 0 : volume, temps et coût horaire ne changent PAS le Net (effet masqué), aucune explication affichée.
+ S2. tempsInitial = tempsCible ou volume = 0 : coût horaire et taux n'ont plus aucun effet, aucune explication.
+ S3. tempsCible > tempsInitial : augmenter le taux ou le volume aggrave le Net (sens inversé).
+ S4. L'échelle dépend de l'historique : les mêmes 8 valeurs atteintes par deux chemins peuvent donner des hauteurs différentes (valeurs identiques, échelle affichée).
+ S5. Textes : si investissement = 0 et netMensuel = 0, la note dit « reste sous le zéro » alors que le cumul net est exactement à zéro ; si investissement = 0 et netMensuel > 0 elle dit « repasse au-dessus du zéro au mois 0 » ; à l'équilibre exact le mois indiqué vaut 0 €, pas « au-dessus ».
+Donne : B1 un verdict par point S1–S5 (défaut / normal à expliquer / normal) avec la correction d'interface la plus simple ; B2 les interactions que j'aurais oubliées ; B3 un prompt d'exécution unique : matrice de tests combinés (paires et cas limites) avec résultat attendu mesurable, ordre des modifications compris. Réponse structurée et courte.

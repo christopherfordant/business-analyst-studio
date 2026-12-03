@@ -1,0 +1,874 @@
+[
+  {
+    "label": "baseline-before",
+    "horizon": 12,
+    "date": "2026-12-01T22:54:13.605Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.3,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "jsHeapMB": 23.1
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.43,
+        "p95Ms": 33.9,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "jsHeapMB": 23
+      }
+    }
+  },
+  {
+    "label": "baseline-before",
+    "horizon": 60,
+    "date": "2026-12-01T22:54:55.660Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 51.36,
+        "p95Ms": 63.3,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "jsHeapMB": 55.2
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.31,
+        "p95Ms": 33.9,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "jsHeapMB": 26.6
+      }
+    }
+  },
+  {
+    "label": "after-v2h",
+    "horizon": 12,
+    "date": "2026-12-01T23:11:40.410Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.33,
+        "p95Ms": 34.6,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "jsHeapMB": 26.1
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.31,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "jsHeapMB": 26.9
+      }
+    }
+  },
+  {
+    "label": "after-v2h",
+    "horizon": 60,
+    "date": "2026-12-01T23:12:24.172Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 34.1,
+        "p95Ms": 40.9,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "jsHeapMB": 34
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.31,
+        "p95Ms": 33.9,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "jsHeapMB": 24.9
+      }
+    }
+  },
+  {
+    "label": "after-v2h-1080p",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-01T23:13:09.176Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.38,
+        "p95Ms": 36,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 31.4
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.31,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 23.9
+      }
+    }
+  },
+  {
+    "label": "final",
+    "horizon": 12,
+    "viewport": "1440x1000",
+    "date": "2026-12-01T23:32:02.487Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.36,
+        "p95Ms": 36,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 34.2
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.33,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 24.9
+      }
+    }
+  },
+  {
+    "label": "final-1080p",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-01T23:32:45.208Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.66,
+        "p95Ms": 36.6,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 27.1
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.25,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 30
+      }
+    }
+  },
+  {
+    "label": "v4b-1080p",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T00:25:01.504Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.59,
+        "p95Ms": 36.4,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 35.8
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.33,
+        "p95Ms": 33.6,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 24.1
+      }
+    }
+  },
+  {
+    "label": "v4b",
+    "horizon": 12,
+    "viewport": "1440x1000",
+    "date": "2026-12-02T00:25:23.363Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.26,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 29.8
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.29,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 25.6
+      }
+    }
+  },
+  {
+    "label": "v5a-1080p",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T00:33:41.834Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.35,
+        "p95Ms": 36.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 27.6
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.31,
+        "p95Ms": 33.6,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 30.5
+      }
+    }
+  },
+  {
+    "label": "v6-f",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T08:39:08.707Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 34.06,
+        "p95Ms": 38.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 30.4
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.42,
+        "p95Ms": 34.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 24.2
+      }
+    }
+  },
+  {
+    "label": "v6-g-smooth",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T08:43:03.842Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.28,
+        "p95Ms": 36.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 24.4
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.42,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 28.4
+      }
+    }
+  },
+  {
+    "label": "v6-h",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T08:49:39.960Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.84,
+        "p95Ms": 39.5,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 25.7
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.32,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 21.3
+      }
+    }
+  },
+  {
+    "label": "v7-c",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T09:23:24.527Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.66,
+        "p95Ms": 38.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 23.2
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.32,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 21.3
+      }
+    }
+  },
+  {
+    "label": "v8-h",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T09:47:02.988Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 38.71,
+        "p95Ms": 60.1,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "low",
+        "jsHeapMB": 23.8
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 59.1,
+        "p95Ms": 91.1,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 27.8
+      }
+    }
+  },
+  {
+    "label": "v8-j",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T10:00:10.768Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.27,
+        "p95Ms": 35.9,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 29.9
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.31,
+        "p95Ms": 33.6,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 22.4
+      }
+    }
+  },
+  {
+    "label": "v8-k",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T10:18:33.382Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.39,
+        "p95Ms": 35.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 24.6
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.32,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 28.6
+      }
+    }
+  },
+  {
+    "label": "v9-c",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T11:39:28.231Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.39,
+        "p95Ms": 36.2,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 25.6
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.33,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 21.4
+      }
+    }
+  },
+  {
+    "label": "v10-b",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T11:50:50.321Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.38,
+        "p95Ms": 36.1,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 26.1
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.28,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 21.7
+      }
+    }
+  },
+  {
+    "label": "v11",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T18:07:46.668Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.39,
+        "p95Ms": 39.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 25.7
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.32,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 29.4
+      }
+    }
+  },
+  {
+    "label": "v13-h12",
+    "horizon": 12,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T19:14:12.842Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.26,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 33.8
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.31,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 26.5
+      }
+    }
+  },
+  {
+    "label": "v13-h60",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T19:14:56.220Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.39,
+        "p95Ms": 36.4,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 30.2
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.26,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 22.6
+      }
+    }
+  },
+  {
+    "label": "v14-b-h12",
+    "horizon": 12,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T21:49:51.733Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.25,
+        "p95Ms": 36.1,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 25.7
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.29,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 21.3
+      }
+    }
+  },
+  {
+    "label": "v14-b-h60",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T21:50:34.959Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.34,
+        "p95Ms": 35.3,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 24.8
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.28,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 28.6
+      }
+    }
+  },
+  {
+    "label": "v15-f-h12",
+    "horizon": 12,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T22:08:21.670Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.32,
+        "p95Ms": 34.9,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 29.9
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.31,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 21.5
+      }
+    }
+  },
+  {
+    "label": "v15-f-h60",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T22:09:05.181Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 34.06,
+        "p95Ms": 37.4,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 26.9
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.32,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 22.2
+      }
+    }
+  },
+  {
+    "label": "v15-g-h12",
+    "horizon": 12,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T22:18:24.218Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.43,
+        "p95Ms": 33.6,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 32.7
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.3,
+        "p95Ms": 33.6,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 20.6
+      }
+    }
+  },
+  {
+    "label": "v15-g-h60",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T22:19:06.218Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.25,
+        "p95Ms": 36,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 31
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 36.54,
+        "p95Ms": 53.1,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 23.5
+      }
+    }
+  },
+  {
+    "label": "v15-g-h60-r1",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T22:21:55.609Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.5,
+        "p95Ms": 38.9,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 31
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.31,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 22.5
+      }
+    }
+  },
+  {
+    "label": "v15-g-h60-r2",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T22:22:30.134Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.32,
+        "p95Ms": 37,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 25.2
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.33,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 29
+      }
+    }
+  },
+  {
+    "label": "v17-d-h12",
+    "horizon": 12,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T23:21:30.246Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.34,
+        "p95Ms": 35.4,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 22.4
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 34.07,
+        "p95Ms": 40.3,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 23.2
+      }
+    }
+  },
+  {
+    "label": "v17-d-h60",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T23:22:15.226Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.37,
+        "p95Ms": 37.2,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 30.2
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.31,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 22.6
+      }
+    }
+  },
+  {
+    "label": "v18-a-h12",
+    "horizon": 12,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T23:50:18.637Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.22,
+        "p95Ms": 33.6,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 25.5
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.31,
+        "p95Ms": 33.8,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 21.7
+      }
+    }
+  },
+  {
+    "label": "v18-a-h60",
+    "horizon": 60,
+    "viewport": "1920x1080",
+    "date": "2026-12-02T23:51:01.569Z",
+    "scenes": {
+      "city": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.38,
+        "p95Ms": 35.2,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 31
+      },
+      "network": {
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C91) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "frames": 150,
+        "avgMs": 33.29,
+        "p95Ms": 33.7,
+        "note": "Each sample spans two rAF ticks (vsync-capped, ~33 ms floor at 60 Hz).",
+        "quality": "high",
+        "jsHeapMB": 22.6
+      }
+    }
+  }
+]

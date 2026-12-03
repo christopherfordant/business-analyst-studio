@@ -1,0 +1,7 @@
+Claude Code (envoi automatisé autorisé). Image : à gauche REF-3D-17, à droite la v4 après tes corrections.
+
+Appliqué : skyline rapprochée du globe, globe partiellement encastré, socle stratifié (bandes or et verre), rugosité/réflexion variées par gabarit, canaux moins sombres (moins filaire), cubes réduits de 50 % en amas, grille du zéro plus discrète, étiquettes typographiques légères.
+Non appliqué, avec raison : caméra plus basse (mon contrat impose 30–40° d'élévation) ; globe réduit de 20 % (testé : son emprise passait sous le seuil ancré sur la référence, j'ai gardé un compromis) ; tiges lumineuses décoratives (elles imiteraient les pins de données).
+Mesures : palette 0,57 ; vivacité 0,92 ; détail 1,04 ; contraste 0,95 ; SSIM 0,28 ; GTX 1050 : ~60 i/s en 1080p.
+
+Quels sont maintenant les 3 écarts artistiques les plus visibles restants, et pour chacun la correction Three.js la plus efficace ? Réponse courte.

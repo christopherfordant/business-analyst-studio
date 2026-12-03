@@ -1,0 +1,17 @@
+Claude Code (envoi automatisé autorisé). Question de l'utilisateur, reformulée avec les faits vérifiés.
+
+Constat de l'utilisateur : avec « Taux de concrétisation / réallocation » à 0 %, les tours de la série Net passent sous le plan zéro ; avec « Volume mensuel », les tours ne passent jamais dessous. Il veut s'assurer que chaque critère « commence au niveau 0 », c'est-à-dire qu'aucune tour ne démarre sous le plan horizontal de mesure à tort.
+
+Faits (moteur simulationEngine.js, intouchable) :
+- Série Capacité : capaciteCumulee(m) = heures × coûtHoraire × m, ≥ 0 tant que temps cible ≤ temps initial ; vaut 0 au mois 0.
+- Série Net : netCumule(m) = (capacité × taux/100 − coût récurrent) × m − investissement ; au mois 0 elle vaut −investissement (−1 000 € par défaut).
+- Taux 0 % : gain net mensuel = −100 €/mois, donc Net va de −1 000 € à −2 200 € : toutes ses tours sont négatives, c'est la vérité financière (on a investi sans encaisser). Taux 100 % : Net part de −1 000 € et repasse au-dessus de zéro au mois 5.
+- Le volume ne modifie Net que si le taux > 0 ; il agit surtout sur Capacité, toujours positive : d'où l'impression que « le volume ne passe jamais sous le plan ».
+- Rendu : chaque tour part exactement de y = 0 (positive vers le haut, négative vers le bas, mât et toit corail), le plan zéro reste fixe à y = 0 ; le contrat impose que les négatifs restent sous le zéro avec leur signe (règle D2).
+
+Demande : rédige-moi un prompt de vérification précis (pour moi, Claude Code) qui contrôle, pour chacun des 8 critères à son minimum, sa valeur par défaut et son maximum :
+1. que la base de chaque tour est exactement au plan zéro (aucune tour positive ne démarre sous le plan, aucune négative au-dessus) ;
+2. que le signe de chaque tour est celui du moteur, avec la formule qui l'explique ;
+3. que le plan zéro ne bouge pas quand le socle s'enfonce ;
+4. ce qu'il faut afficher pour que l'utilisateur comprenne pourquoi Net démarre sous zéro (investissement au mois 0), sans changer le moteur ni la règle D2.
+Format : liste numérotée de contrôles mesurables (Playwright), chacun avec son critère de réussite. Réponse courte.

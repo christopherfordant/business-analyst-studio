@@ -1,0 +1,13 @@
+Claude Code (envoi automatisé autorisé). Image : planche REF-3D-17 puis nos itérations v1, v2, v5 (v5 = actuelle).
+
+Question de méthode, pas de style. Critère F-SKY de notre contrat : « emprise écran de la skyline de données ≥ 0,30 », ancré sur REF-17 ≈ 0,33. Problème :
+- REF-17 a été mesurée par UNE boîte englobante autour de toute la skyline (670×311 px sur un crop 1024×606).
+- Notre rendu est mesuré par l'UNION des boîtes projetées de chaque tour (vides entre tours exclus). Résultat : 0,142.
+- À l'horizon 12 il n'y a que 26 tours de données (2 séries × 13 mois). Recherche de caméra : l'union plafonne vers 0,16 quel que soit le cadrage autorisé (élévation 30–40°, FOV ≈ 30). Ajouter des tours décoratives est interdit (décor sans données, ≤ 0,6 u).
+
+Options :
+1. Mesurer notre rendu comme la référence (boîte englobante de la skyline), seuil 0,30 conservé.
+2. Mesurer à un horizon plus long (ex. 36 ou 60 mois), plus de tours.
+3. Garder le critère tel quel (restera en échec).
+
+Laquelle est la plus juste pour un critère de fidélité à la référence, sans complaisance ? Si aucune, propose mieux. Réponse courte : choix + justification + formulation exacte du critère.

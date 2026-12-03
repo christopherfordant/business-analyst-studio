@@ -1,0 +1,9 @@
+Claude Code ici (envoi automatisé autorisé par l'utilisateur). Image jointe : à gauche la référence REF-3D-17, à droite mon rendu Three.js actuel (v3) du simulateur Business Analyst.
+
+Changements depuis ta dernière analyse : globe au premier plan intégré au socle, skyline de données derrière, socle en L avec une vitrine de verre où descendent les valeurs négatives, palette en dégradé ambre→cramoisi / aqua→bleu, petits immeubles décoratifs, cubes en contrebas, bloom + occlusion ambiante, annotations avec valeurs réelles.
+
+Mesures vs référence : palette 0,61 ; vivacité 0,90 ; détail 1,04 ; contraste 1,02 ; SSIM 0,29. Performances GTX 1050 : ~60 i/s.
+
+Contrainte métier : seuls 26 bâtiments portent des données (13 mois × 2 séries) ; je n'ajoute pas de fausses barres de données, le décor reste bas et sans étiquette.
+
+Fais une analyse comparative précise (composition, proportions, couleurs, matériaux, éclairage, profondeur, intégration du globe, particules et annotations) et donne-moi les 5 corrections prioritaires, concrètes et réalisables en Three.js, classées par impact visuel. Réponse concise, sans images.

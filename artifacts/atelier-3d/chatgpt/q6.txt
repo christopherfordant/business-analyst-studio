@@ -1,0 +1,3 @@
+Claude Code (envoi automatisé autorisé). Ta correction P0-2 testée. Planche : REF-3D-17 | A : tours Blender (v6-f) | B : tours lisses (v6-g : extrusion pleine biseautée, 3 gabarits plat/chanfreiné/entaillé, chapeau lumineux, même dégradé vertical GLSL).
+Mesures A → B : palette 0,576 → 0,574 ; vivacité 0,89 → 0,96 ; détail 1,05 → 1,02 ; contraste 0,94 → 0,99 ; GTX 1050 1080p h60 : 34,1 → 33,3 ms (p95 38,7 → 36,8), qualité haute.
+Laquelle retiens-tu comme défaut, et quel unique ajustement sur cette variante la rapprocherait le plus de REF-17 ? Réponse courte. (P0-1 socle asymétrique : je le traite ensuite.)

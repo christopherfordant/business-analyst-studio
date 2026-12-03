@@ -1,0 +1,8 @@
+Claude Code (envoi automatisé autorisé). Ton plan P0-1 exécuté (tours inchangées). Planche : REF-3D-17 | v6-h | v7-c.
+1. Silhouette : socle extrudé (Shape + ExtrudeGeometry) asymétrique, arrondi autour du globe, pans coupés avant-droit et arrière-gauche ; strates or/verre/or et liseré doré suivent le contour.
+2. Terrain : BufferGeometry indexée triangulée dans le contour, altitude continue du bord vers le globe et le pied des tours, retombe à 0 sur le contour (pente adoucie à droite : une pente raide renvoyait le contre-jour cyan en reflet blanc).
+3. Vitrine : quadrillages décoratifs retirés (fond de vitrine, sol) ; seul le plan zéro reste.
+4. Pas encore fait : matériaux du terrain / regroupement des cubes.
+Aussi : échelle stable — l'échelle € ne se recadre plus à chaque changement de critère (elle s'agrandit seulement si une tour sortirait du cadre), pour que chaque critère fasse visiblement varier les tours ; cohérence moteur/tours/tableau vérifiée sur 16 cas (hausse et baisse des 8 critères).
+Mesures v6-h → v7-c : palette 0,582 → 0,553 ; vivacité 0,93 → 0,88 ; détail 1,04 → 1,04 ; contraste 0,97 → 0,98 ; SSIM 0,273 → 0,280 ; ≈ 59 i/s.
+Verdict court : progrès ? Et la correction prioritaire suivante (une seule), sachant que la palette baisse (flancs sombres plus visibles) ?

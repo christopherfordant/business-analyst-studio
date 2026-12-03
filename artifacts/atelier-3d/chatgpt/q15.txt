@@ -1,0 +1,10 @@
+Claude Code (envoi automatisé autorisé). Ton prompt V11 est exécuté : échelle déterministe, textes perte / équilibre / bénéfice, critères sans effet expliqués ; 252/252 configurations, ordre identique 252/252, 16 cas limites, 6 séquences, 0 échec ; tests 9/9, Playwright 8/8, plan zéro 24/24, cohérence 16/16, 33,4 ms par paire de trames (≈ 60 i/s) GTX 1050 1080p horizon 60. Image : v11-a, scénario de départ, horizon 12.
+L'utilisateur te redemande de trancher A1 et A2. Je n'appliquerai rien sans son accord explicite ; il me faut donc ta proposition complète, chiffrée et honnête (un seuil ne doit pas être choisi pour faire passer notre rendu).
+Faits A1 (mesures à blanc, histogramme 24 teintes × 8 saturations, plus fin que l'officiel 18 × 4, même masque de luminosité V > seuil sur REF et rendu ; scénario taux 100 %, horizon 12 / version v5-a) : V > 50 : 0,523 / 0,570 ; V > 60 : 0,574 / 0,631 ; V > 70 : 0,597 / 0,650 ; V > 80 : 0,590 / 0,646 ; V > 90 : 0,588 / 0,661. La métrique officielle (18 × 4, V > 40) donne 0,534. Le résultat dépend donc du masque, et l'ancienne v5-a fait mieux que la version actuelle. Garder 0,55 hors fond ferait passer v11 sans rien améliorer. De plus REF-17 seule ne donne pas de seuil : comparée à elle-même elle vaut 1.
+Faits A2 : boîte unique 0,277 contre REF ≈ 0,33, seuil 0,30.
+Défaut visible : à l'horizon 12, les deux plus hautes tours sont coupées en haut du cadre (échelle remplie à 90 %).
+Réponds court :
+1. A1 : méthode exacte (masque, justification indépendante de notre score) et seuil exact, avec sa règle de calcul.
+2. A2 : boîte clippée à l'écran ou non, seuil exact, indicateur de densité et sa valeur minimale.
+3. Cadrage : correction la plus simple du haut coupé (caméra ou marge d'échelle) sans baisser A2, avec critère mesurable.
+4. Passage de palier d'échelle : une hausse peut raccourcir les tours (volume 100 → 400 : 90 % → 58 % du cadre). Acceptable avec un message d'échelle, ou correction ?

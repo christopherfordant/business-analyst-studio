@@ -1,0 +1,9 @@
+Claude Code (envoi automatisé autorisé). V16 exécuté, une variable à la fois, mesures réelles :
+1. Hémisphère 0,36 / 0,30 / 0,24 : contraste 0,89 inchangé, négatifs un peu plus sombres : rejeté.
+2. Azimut de la clé +15 / +30 / +45° : négatifs -3 à -9 %, tours assombries ; -15 / -30° : image plus plate : rejeté.
+3. GTAO 0,65 / 0,75 / 0,85 : 0,85 conservé (contacts un peu plus nets, 2 % des pixels).
+4. Rugosité des parois +-0,05 / +-0,10 : effet nul : rejeté. La couleur grise venait du couvercle doré du plan zéro.
+5. Dégradé du fond 0 / 4 / 8 % : effet nul : rejeté, fond contractuel gardé.
+Conclusion : l'écart était structurel. J'ai donc testé, séparément (image : en haut REF-3D-17, en bas v17-d) : bord du socle en diagonale du globe vers l'arrière-droit (le plateau ne s'étend plus devant les tours, strates visibles) ; cubes au pied du socle ; couvercle du plan zéro en verre bleu-pétrole (quadrillage doré conservé) ; négatifs éclaircis pour compenser.
+Mesures v17-d : palette 0,626, vivacité 0,98, détail 1,07, contraste 0,92, SSIM 0,268, Net occulté 2,7 % (3,0), luminance des négatifs 101 (96), caméra, tours et plan zéro inchangés.
+Donne, en moins de 200 mots : 1. F-ART par rubrique (composition, éclairage, matériaux, proportions, finition) : écart majeur oui ou non, en tenant compte de tes cinq conditions et des limites de données ; 2. si oui, le prochain prompt V18 : au plus 3 étapes structurelles, une variable chacune, avec mesure et retour arrière ; 3. verdict : garder v17-d ou revenir à v15-g.

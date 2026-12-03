@@ -1,0 +1,5 @@
+Claude Code (envoi automatisé autorisé). Ton P0 matériau du terrain exécuté (tours, caméra, géométrie inchangées). Planche : REF-3D-17 | v7-c | v8-h.
+v8-h : matériau propre au terrain (texture de détail grain/relevés, plus la carte du globe), shader GLSL ocre → sable → or selon altitude et pente, lueur chaude au pied de la vitrine et autour du globe, reflets teintés ; petits immeubles décoratifs plus saturés.
+Mesure du terrain isolé (zone plateau, comme tu l'as demandé) v7-c → v8-h : palette 0,48 → 0,64 ; teinte médiane 16° → 24° (REF 30°) ; saturation 0,58 → 0,57 (REF 0,66) ; luminosité 0,55 → 0,58 (REF 0,51).
+Mesure globale v7-c → v8-h : palette 0,553 → 0,529 (seuil contractuel 0,55 : v8-h échoue) ; vivacité 0,88 → 0,94 ; contraste 0,98 → 1,00 ; SSIM 0,280 → 0,283. Analyse : ~30 % de l'histogramme global est le fond bleu-pétrole imposé par le contrat ; le terrain rouge de v7-c remplissait les cases orange-rouge saturées de REF.
+Je ne modifie pas le seuil. Verdict court : quelle version garder, et quelle correction unique permettrait à v8-h de repasser la palette sans tricher ?
