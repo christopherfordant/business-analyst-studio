@@ -35,7 +35,7 @@ Verdict reçu : convocation pour un poste de BA junior, consultant AMOA junior o
 | P1 Résultat métier pas immédiat | Acceptée | README « En 30 secondes » (question, réponse, chiffres, preuve) ; titre d'accueil de la démo remplacé par la question du cas, avec la réponse en première phrase |
 | P2 Cas exclusivement fictif | Acceptée en partie | Deux sources publiques vérifiables : France Assureurs, chiffres 2025 de l'assurance habitation (cadrage § 6) ; CNIL sur l'article 22 du RGPD (critère éliminatoire E1). Les données du pilote restent fictives : c'est assumé et signalé |
 | P3 Livrables dispersés | Acceptée | `docs/cas-sinistres/synthese-ba.pdf`, 2 pages, généré depuis une source HTML versionnée |
-| P4 Positionnement trop technique, vidéo de 90 secondes | Acceptée en partie | Accroche du README et de la démo recentrée sur le métier. La vidéo demande la voix de l'utilisateur : non produite, à faire par l'utilisateur |
+| P4 Positionnement trop technique, vidéo de 90 secondes | Acceptée en partie | Accroche du README et de la démo recentrée sur le métier. Vidéo préparée puis écartée par décision de l'utilisateur (DEC-033) |
 | Alerte « jargon agents IA » | Acceptée | Section IA du README ramenée à deux paragraphes sans vocabulaire d'agents |
 | Alerte « sur-promesse » | Acceptée | Verdict du tableau de bord marqué « données fictives » ; synthèse et README le disent |
 | Alerte « 3D gadget » | Déjà traitée | Plus d'itération 3D depuis DEC-024 ; la 3D sert le simulateur, pas l'argumentaire |
@@ -43,7 +43,7 @@ Verdict reçu : convocation pour un poste de BA junior, consultant AMOA junior o
 
 ## Restes connus
 
-- Vidéo de présentation de 90 secondes : à enregistrer par l'utilisateur.
+- Vidéo de présentation : écartée par l'utilisateur (DEC-033).
 - Expérience réelle (parties prenantes, recette, déploiement) : un portfolio ne peut pas la prouver.
 - Actions GitHub : passées aux versions majeures actuelles (checkout et setup-node v7, upload-pages-artifact et deploy-pages v5) ; à confirmer par le déploiement qui suivra la fusion.
 - Accessibilité : contrôles automatisés de base, pas d'audit complet.

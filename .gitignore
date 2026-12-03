@@ -40,6 +40,3 @@ app/dist/
 app/test-results/
 app/playwright-report/
 app/.vite/
-
-# Video pitch work files (voice and avatar stay local until the user publishes them)
-artifacts/portfolio/video/
