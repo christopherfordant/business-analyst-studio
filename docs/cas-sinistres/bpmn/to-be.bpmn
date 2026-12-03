@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs-to-be" targetNamespace="https://github.com/christopherfordant/business-analyst-studio" exporter="tools/bpmn_build.py">
+  <bpmn:collaboration id="collab-to-be"><bpmn:participant id="pool-to-be" name="Gestion d’un sinistre simple, TO-BE (cas fictif)" processRef="proc-to-be"/></bpmn:collaboration>
+  <bpmn:process id="proc-to-be" isExecutable="false">
+    <bpmn:laneSet id="lanes-to-be">
+      <bpmn:lane id="lane0" name="Assuré"><bpmn:flowNodeRef>start</bpmn:flowNodeRef><bpmn:flowNodeRef>pieces</bpmn:flowNodeRef><bpmn:flowNodeRef>fin</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane1" name="Outil de gestion des sinistres"><bpmn:flowNodeRef>preremplir</bpmn:flowNodeRef><bpmn:flowNodeRef>completude</bpmn:flowNodeRef><bpmn:flowNodeRef>complet</bpmn:flowNodeRef><bpmn:flowNodeRef>relance</bpmn:flowNodeRef><bpmn:flowNodeRef>notifier</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane2" name="Gestionnaire sinistres"><bpmn:flowNodeRef>controler</bpmn:flowNodeRef><bpmn:flowNodeRef>alertes</bpmn:flowNodeRef><bpmn:flowNodeRef>instruire</bpmn:flowNodeRef><bpmn:flowNodeRef>seuil</bpmn:flowNodeRef><bpmn:flowNodeRef>fusion</bpmn:flowNodeRef><bpmn:flowNodeRef>decider</bpmn:flowNodeRef><bpmn:flowNodeRef>relire</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane3" name="Responsable de délégation"><bpmn:flowNodeRef>valider</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Déclaration en ligne avec pièces"><bpmn:outgoing>f0</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:serviceTask id="preremplir" name="Pré-remplir le dossier depuis la déclaration"><bpmn:incoming>f0</bpmn:incoming><bpmn:outgoing>f1</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="controler" name="Contrôler la saisie pré-remplie (4 min)"><bpmn:incoming>f1</bpmn:incoming><bpmn:outgoing>f2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="completude" name="Contrôle automatique de complétude"><bpmn:incoming>f2</bpmn:incoming><bpmn:incoming>f6</bpmn:incoming><bpmn:outgoing>f3</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="complet" name="Dossier complet ?"><bpmn:incoming>f3</bpmn:incoming><bpmn:outgoing>f4</bpmn:outgoing><bpmn:outgoing>f7</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="relance" name="Relance automatique avec liste des pièces"><bpmn:incoming>f4</bpmn:incoming><bpmn:outgoing>f5</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:intermediateCatchEvent id="pieces" name="Pièces déposées en ligne"><bpmn:incoming>f5</bpmn:incoming><bpmn:outgoing>f6</bpmn:outgoing><bpmn:messageEventDefinition id="med-pieces"/></bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="alertes" name="Vérifier les alertes de complétude (5 min)"><bpmn:incoming>f7</bpmn:incoming><bpmn:outgoing>f8</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="instruire" name="Instruire : garanties, franchise, montant (10 min)"><bpmn:incoming>f8</bpmn:incoming><bpmn:outgoing>f9</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="seuil" name="Montant &gt; seuil de délégation ?"><bpmn:incoming>f9</bpmn:incoming><bpmn:outgoing>f10</bpmn:outgoing><bpmn:outgoing>f12</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="valider" name="Valider le règlement"><bpmn:incoming>f10</bpmn:incoming><bpmn:outgoing>f11</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="fusion" name=""><bpmn:incoming>f11</bpmn:incoming><bpmn:incoming>f12</bpmn:incoming><bpmn:outgoing>f13</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="decider" name="Décider : accord ou refus (3 min)"><bpmn:incoming>f13</bpmn:incoming><bpmn:outgoing>f14</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="relire" name="Relire la notification générée (2 min)"><bpmn:incoming>f14</bpmn:incoming><bpmn:outgoing>f15</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="notifier" name="Notifier l’assuré (e-mail et espace client)"><bpmn:incoming>f15</bpmn:incoming><bpmn:outgoing>f16</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="fin" name="Assuré informé"><bpmn:incoming>f16</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="f0" name="" sourceRef="start" targetRef="preremplir"/>
+    <bpmn:sequenceFlow id="f1" name="" sourceRef="preremplir" targetRef="controler"/>
+    <bpmn:sequenceFlow id="f2" name="" sourceRef="controler" targetRef="completude"/>
+    <bpmn:sequenceFlow id="f3" name="" sourceRef="completude" targetRef="complet"/>
+    <bpmn:sequenceFlow id="f4" name="Non" sourceRef="complet" targetRef="relance"/>
+    <bpmn:sequenceFlow id="f5" name="" sourceRef="relance" targetRef="pieces"/>
+    <bpmn:sequenceFlow id="f6" name="" sourceRef="pieces" targetRef="completude"/>
+    <bpmn:sequenceFlow id="f7" name="Oui" sourceRef="complet" targetRef="alertes"/>
+    <bpmn:sequenceFlow id="f8" name="" sourceRef="alertes" targetRef="instruire"/>
+    <bpmn:sequenceFlow id="f9" name="" sourceRef="instruire" targetRef="seuil"/>
+    <bpmn:sequenceFlow id="f10" name="Oui" sourceRef="seuil" targetRef="valider"/>
+    <bpmn:sequenceFlow id="f11" name="" sourceRef="valider" targetRef="fusion"/>
+    <bpmn:sequenceFlow id="f12" name="Non" sourceRef="seuil" targetRef="fusion"/>
+    <bpmn:sequenceFlow id="f13" name="" sourceRef="fusion" targetRef="decider"/>
+    <bpmn:sequenceFlow id="f14" name="" sourceRef="decider" targetRef="relire"/>
+    <bpmn:sequenceFlow id="f15" name="" sourceRef="relire" targetRef="notifier"/>
+    <bpmn:sequenceFlow id="f16" name="" sourceRef="notifier" targetRef="fin"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="dia-to-be"><bpmndi:BPMNPlane id="plane-to-be" bpmnElement="collab-to-be">
+    <bpmndi:BPMNShape id="pool-to-be_di" bpmnElement="pool-to-be" isHorizontal="true"><dc:Bounds x="100" y="80" width="2500" height="600"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lane0_di" bpmnElement="lane0" isHorizontal="true"><dc:Bounds x="130" y="80" width="2470" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lane1_di" bpmnElement="lane1" isHorizontal="true"><dc:Bounds x="130" y="230" width="2470" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lane2_di" bpmnElement="lane2" isHorizontal="true"><dc:Bounds x="130" y="380" width="2470" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="lane3_di" bpmnElement="lane3" isHorizontal="true"><dc:Bounds x="130" y="530" width="2470" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="232" y="137" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="preremplir_di" bpmnElement="preremplir"><dc:Bounds x="350" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="controler_di" bpmnElement="controler"><dc:Bounds x="510" y="415" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="completude_di" bpmnElement="completude"><dc:Bounds x="670" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="complet_di" bpmnElement="complet" isMarkerVisible="true"><dc:Bounds x="865" y="280" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="relance_di" bpmnElement="relance"><dc:Bounds x="990" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="pieces_di" bpmnElement="pieces"><dc:Bounds x="1032" y="137" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="alertes_di" bpmnElement="alertes"><dc:Bounds x="1150" y="415" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="instruire_di" bpmnElement="instruire"><dc:Bounds x="1310" y="415" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="seuil_di" bpmnElement="seuil" isMarkerVisible="true"><dc:Bounds x="1505" y="430" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="valider_di" bpmnElement="valider"><dc:Bounds x="1630" y="565" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="fusion_di" bpmnElement="fusion" isMarkerVisible="true"><dc:Bounds x="1825" y="430" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="decider_di" bpmnElement="decider"><dc:Bounds x="1950" y="415" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="relire_di" bpmnElement="relire"><dc:Bounds x="2110" y="415" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="notifier_di" bpmnElement="notifier"><dc:Bounds x="2270" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="fin_di" bpmnElement="fin"><dc:Bounds x="2472" y="137" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="f0_di" bpmnElement="f0"><di:waypoint x="268" y="155"/><di:waypoint x="309" y="155"/><di:waypoint x="309" y="305"/><di:waypoint x="350" y="305"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1"><di:waypoint x="470" y="305"/><di:waypoint x="490" y="305"/><di:waypoint x="490" y="455"/><di:waypoint x="510" y="455"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2"><di:waypoint x="630" y="455"/><di:waypoint x="650" y="455"/><di:waypoint x="650" y="305"/><di:waypoint x="670" y="305"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3"><di:waypoint x="790" y="305"/><di:waypoint x="865" y="305"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4"><di:waypoint x="915" y="305"/><di:waypoint x="990" y="305"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5"><di:waypoint x="1050" y="265"/><di:waypoint x="1050" y="173"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6"><di:waypoint x="1032" y="155"/><di:waypoint x="730" y="155"/><di:waypoint x="730" y="265"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7"><di:waypoint x="890" y="330"/><di:waypoint x="890" y="455"/><di:waypoint x="1150" y="455"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8"><di:waypoint x="1270" y="455"/><di:waypoint x="1310" y="455"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9"><di:waypoint x="1430" y="455"/><di:waypoint x="1505" y="455"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10"><di:waypoint x="1530" y="480"/><di:waypoint x="1530" y="605"/><di:waypoint x="1630" y="605"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11"><di:waypoint x="1750" y="605"/><di:waypoint x="1788" y="605"/><di:waypoint x="1788" y="455"/><di:waypoint x="1825" y="455"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12"><di:waypoint x="1555" y="455"/><di:waypoint x="1825" y="455"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13"><di:waypoint x="1875" y="455"/><di:waypoint x="1950" y="455"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14"><di:waypoint x="2070" y="455"/><di:waypoint x="2110" y="455"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15"><di:waypoint x="2230" y="455"/><di:waypoint x="2250" y="455"/><di:waypoint x="2250" y="305"/><di:waypoint x="2270" y="305"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16"><di:waypoint x="2390" y="305"/><di:waypoint x="2431" y="305"/><di:waypoint x="2431" y="155"/><di:waypoint x="2472" y="155"/></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>
