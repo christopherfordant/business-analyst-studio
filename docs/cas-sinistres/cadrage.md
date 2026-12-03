@@ -24,6 +24,16 @@ Irritants observés (fictifs, issus d'entretiens imaginés pour le cas) :
 
 L'irritant I-5 explique la prudence de la recommandation : un gain de temps n'a de valeur que s'il est **réaffecté**.
 
+### Le problème formulé
+
+| Élément | Pour ce cas |
+|---|---|
+| Situation de départ | 30 min de temps gestionnaire par dossier, délai et suivi subis par l'assuré |
+| Objectif | Réduire le délai et le temps de saisie sans dégrader la qualité des décisions |
+| Leviers | Déclaration en ligne, pré-remplissage, complétude et relances automatiques, notification pré-rédigée |
+| Contraintes | Décision humaine, seuil de délégation, RGPD, système de gestion existant, budget de pilote |
+| Mesure du résultat | Indicateurs de [indicateurs.md](indicateurs.md), dont le taux de concrétisation qui transforme le temps libéré en valeur |
+
 ## 3. Périmètre
 
 | Dans le périmètre | Hors périmètre |

@@ -19,7 +19,9 @@ Projet personnel de portfolio, conçu et piloté par Christopher Fordant.
 | Traduire des règles en critères d'acceptation mesurables | [VISUAL_CONTRACT.md](VISUAL_CONTRACT.md) §13 et [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) |
 | Vérifier la cohérence d'un modèle | 252 combinaisons de paramètres contrôlées contre un calcul indépendant ([app/tests/](app/tests/), [app/tools/interactions.mjs](app/tools/interactions.mjs)) |
 | Rendre une décision lisible pour un non-spécialiste | Légende, plan zéro, textes « sans effet » expliqués, vue tableau accessible |
-| Cadrer un cas métier de bout en bout | [docs/cas-sinistres/](docs/cas-sinistres/) : irritants, RACI, BPMN AS-IS / TO-BE, 10 user stories, 7 indicateurs, recommandation de pilote (cas fictif) |
+| Cadrer un cas métier de bout en bout | [docs/cas-sinistres/](docs/cas-sinistres/) : irritants, RACI, BPMN AS-IS / TO-BE, 10 user stories, 7 indicateurs, options comparées, recommandation de pilote (cas fictif) |
+| Cadrer l'usage de l'IA sans se laisser porter par elle | [docs/cas-sinistres/ia-et-donnees.md](docs/cas-sinistres/ia-et-donnees.md) : règles d'abord, métriques adaptées (précision et rappel plutôt qu'exactitude), seuils fixés avant le développement, décision humaine |
+| Mesurer un résultat sans se tromper de cause | [docs/cas-sinistres/indicateurs.md](docs/cas-sinistres/indicateurs.md) : mesure de référence, groupe témoin, critères figés avant les résultats |
 | Tracer ses choix et ses compromis | [docs/tasks/ATELIER_3D_01.md](docs/tasks/ATELIER_3D_01.md) : chaque itération, sa mesure, ce qui a été retenu ou rejeté et pourquoi |
 
 En cours : parcours de lecture « recruteur en 3 minutes », modèle de données et requêtes SQL.
@@ -47,6 +49,13 @@ Tout fonctionne en local, sans compte, sans clé d'API et sans service payant. L
 ## Rôle de l'intelligence artificielle
 
 J'ai utilisé des assistants IA (Claude Code, Codex, ChatGPT) comme outils de production et de relecture, sous ma direction. Le cadrage, les arbitrages et la validation sont les miens : chaque décision qui m'appartenait est datée dans [docs/context/DECISIONS.md](docs/context/DECISIONS.md), et les règles de travail imposées aux agents sont dans [AGENTS.md](AGENTS.md) et [protocols/](protocols/). Les recommandations de l'IA y sont traitées comme des propositions, jamais comme des validations.
+
+Le projet est piloté comme un système d'agents encadré :
+
+- **Objectif mesurable** : chaque itération est jugée sur des critères chiffrés fixés à l'avance ([VISUAL_CONTRACT.md](VISUAL_CONTRACT.md) §13), vérifiés un par un : un bon score global ne compense jamais un critère manqué, comme des formules de calcul modifiées. Les règles de sécurité (aucune dépense, aucune donnée sensible transmise) passent avant tout gain ([AGENTS.md](AGENTS.md)).
+- **Mémoire et reprise** : état courant, passation et registre des décisions ([docs/context/](docs/context/)) permettent à un agent de reprendre le travail d'un autre sans relire tout le projet.
+- **Contexte ciblé** : un manifeste ([docs/context/MANIFEST.json](docs/context/MANIFEST.json)) indique quels documents charger et quand, ce qui limite le volume transmis aux modèles.
+- **Vérification indépendante** : tests automatisés, parcours navigateur et mesures d'image, plutôt que la parole de l'agent.
 
 ## Limites connues
 

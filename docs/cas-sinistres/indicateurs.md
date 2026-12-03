@@ -18,6 +18,19 @@
 - **KPI-06** est l'indicateur de décision. Une heure est « réaffectée » seulement si elle produit quelque chose de mesurable : dossiers supplémentaires traités sans heures supplémentaires, stock résorbé, intérim ou heures supplémentaires évités. Une heure simplement « disponible » compte pour zéro.
 - **KPI-07** est un garde-fou : un pré-remplissage souvent corrigé coûte du temps au lieu d'en faire gagner, et invalide l'hypothèse de 4 minutes de contrôle.
 
+## Protocole de mesure du pilote
+
+Un indicateur qui s'améliore pendant le pilote ne prouve pas que l'outil en est la cause : une baisse saisonnière des déclarations raccourcit aussi les délais. Le protocole vise à attribuer l'effet à l'outil.
+
+| Règle | Application |
+|---|---|
+| Mesurer avant de changer | 4 semaines de référence sur la cellule pilote, avec les mêmes définitions qu'après |
+| Comparer à un groupe témoin | Une cellule comparable sans outil, sur la même période. L'effet retenu est l'écart d'évolution entre les deux cellules, pas l'évolution de la seule cellule pilote |
+| Figer les critères avant les résultats | Définitions, seuils et règles de décision approuvés avant le démarrage. Les modifier après avoir vu les chiffres reviendrait à ajuster l'examen à la copie |
+| Donner une fourchette, pas un chiffre | Avec 30 dossiers chronométrés, annoncer une plage (par exemple 23 à 26 minutes) ; une différence plus petite que la plage n'est pas un résultat |
+| Ne pas confondre lien et cause | Si les dossiers déclarés en ligne sont plus rapides, c'est peut-être parce qu'ils sont plus simples. On compare des dossiers de même type |
+| Ne compter que ce qui était connu | Un dossier est rattaché à la période où il a été déclaré, pas à celle où il a été clos |
+
 ## Seuils issus du simulateur
 
 Avec les hypothèses de [cadrage.md](cadrage.md), le moteur de calcul donne :

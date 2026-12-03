@@ -6,6 +6,25 @@
 
 **Lancer un pilote de 6 mois sur la cellule de 100 dossiers par mois, à condition qu'un plan de réaffectation du temps libéré soit écrit et approuvé avant le démarrage.** Sans ce plan, le projet coûte 2 200 € sur 12 mois et ne rapporte rien.
 
+## Options comparées
+
+Deux critères sont **éliminatoires** : une option qui ne les respecte pas est écartée, quel que soit son score, car aucun gain de délai ne compense une non-conformité.
+
+- E1 : aucune décision défavorable à l'assuré prise par un traitement automatisé seul (voir [ia-et-donnees.md](ia-et-donnees.md)) ;
+- E2 : données personnelles validées par le DPO.
+
+Les autres critères sont pondérés et notés de 1 à 5 (notes et pondérations fictives, à faire valider par le sponsor) ; le score est ramené sur 100.
+
+| Critère | Poids | A. Statu quo | B. Pilote outillé | C. Généralisation immédiate | D. Décision automatisée des dossiers simples |
+|---|---|---|---|---|---|
+| Réduction du délai pour l'assuré | 30 | 1 | 4 | 4 | 5 |
+| Valeur mesurable à 12 mois | 25 | 1 | 3 | 3 | 4 |
+| Exposition financière et réversibilité | 25 | 5 | 4 | 1 | 2 |
+| Faisabilité et adoption | 20 | 5 | 4 | 2 | 2 |
+| **Score sur 100** | | **56** | **75** | **52** | 68, **écartée par E1** |
+
+**B arrive en tête et reste premier** quand on déplace 10 points de pondération d'un critère vers un autre, dans les 12 combinaisons possibles (avance minimale : 11 points). La recommandation ne dépend donc pas d'un réglage fin des poids.
+
 ## Pourquoi un pilote et pas une généralisation
 
 1. **Le gain de temps est plausible mais non mesuré.** Les 6 minutes par dossier sont une estimation ; un chronométrage réel peut les confirmer ou les réduire.

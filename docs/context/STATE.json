@@ -7,7 +7,7 @@
     "lock": null,
     "last_checkpoint": "PORTFOLIO-01-LOT2",
     "next_task": "TASK-007",
-    "next_action": "Lot 2 en revue (PR lot-2-cas-sinistres, fusion soumise à l'accord utilisateur). Critique ChatGPT q23 à envoyer quand la fenêtre ChatGPT est utilisable, puis intégrer. Ensuite lot 3 : parcours unique, /atelier, contrat de données versionné, matrice de traçabilité.",
+    "next_action": "PR #2 (lot 2 + enrichissement sept cours IA) en attente de l'accord utilisateur pour fusion. Critique ChatGPT q23 à envoyer (fenêtre ChatGPT désormais sur la conversation « Expliquer sept cours IA » : revenir à « Traduction en texte » avant tout envoi). Ensuite lot 3 : parcours unique, /atelier, contrat de données versionné, matrice de traçabilité et comparaison d'options visibles dans l'application.",
     "next_phase_authorized": true,
     "updated": "2026-12-03",
     "completed_checkpoints": [
