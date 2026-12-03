@@ -68,8 +68,10 @@ export function explainScenario(params, results) {
   const capNote = cap < 0 ? ` La capacité valorisée est aussi négative : temps cible (${Tc} min) supérieur au temps initial (${Ti} min).` : net > 0 ? '' : ' La capacité valorisée, elle, ne dépend pas du taux et reste au-dessus ou à zéro.';
   return { text: `${start} ${status}${capNote}`, notes, noEffectOnNet: onNet.flatMap(f => f.keys), noEffectOnCapacity: onCapacity.flatMap(f => f.keys) };
 }
-export function buildVisualModel(params, results) {
-  const scale = sceneScale(results);
+// caseData (optional, atelier-case/1): the volume node takes the case's unit and wording; other nodes are case-independent.
+export function buildVisualModel(params, results, caseData) {
+  const scale = sceneScale(results), volume = caseData?.params?.volume;
+  const defs = volume ? definitions.map(d => d[0] === 'volume' ? [d[0], d[1], volume.unit, d[3], volume.help] : d) : definitions;
   const buildings = results.projection.flatMap(p => [
     {id:`capacity-${p.mois}`, month:p.mois, series:'capacity', label:`M${p.mois} · Capacité valorisée cumulée`, value:p.capaciteCumulee, color:'#ff9c46'},
     {id:`net-${p.mois}`, month:p.mois, series:'net', label:`M${p.mois} · Cumul net`, value:p.netCumule, color:'#45d8ed'},
@@ -77,7 +79,7 @@ export function buildVisualModel(params, results) {
   const values = [params.volume,params.tempsInitial,params.tempsCible,results.heures,params.coutHoraire,
     results.capaciteValorisee,params.tauxRealisation,results.capaciteValorisee * params.tauxRealisation / 100,
     params.coutRecurrent,results.netMensuel,params.investissement,params.horizon,results.cumul,results.roiTheorique,results.delai];
-  const nodes = definitions.map(([id,label,unit,reference,description], i) => {
+  const nodes = defs.map(([id,label,unit,reference,description], i) => {
     const value = values[i];
     const y = 1 - 2 * (i + 0.5) / definitions.length;
     const angle = i * Math.PI * (3 - Math.sqrt(5));

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { paramMeta } from "@/lib/atelierContract";
 import {
   RotateCcw,
   TrendingUp,
@@ -25,6 +26,7 @@ export function SharedSimulator({
   results,
   profile,
   isA,
+  caseData,
 }) {
   const [activeInfoKey, setActiveInfoKey] = useState(null);
 
@@ -91,7 +93,7 @@ export function SharedSimulator({
             <span
               className={`text-xs ${isA ? "text-[#4B6358]" : "text-[#8BA2C1]"}`}
             >
-              Calculs rigoureux partagés entre A et B
+              Mêmes formules que la scène 3D ci-dessus
             </span>
           </div>
           <h3
@@ -138,10 +140,10 @@ export function SharedSimulator({
             encaissée. »
           </p>
           <p className="mt-1 text-xs opacity-90">
-            Une réduction du temps de traitement (30 min → 24 min) ne génère
+            Une réduction du temps de traitement ({caseData.defaults.tempsInitial} min → {caseData.defaults.tempsCible} min) ne génère
             aucun gain monétaire dans les comptes de l'entreprise si le taux de
-            concrétisation est à 0% (absence de réallocation vers des dossiers à
-            forte valeur ou tâches préventives).
+            concrétisation est à 0 % (aucune réaffectation du temps libéré vers une
+            activité mesurable).
           </p>
         </div>
       </div>
@@ -167,36 +169,36 @@ export function SharedSimulator({
             {/* Volume */}
             <SliderField
               name="volume"
-              label="Volume mensuel de sinistres"
+              label={paramMeta(caseData, "volume").label}
               value={params.volume}
-              unit="dossiers/mois"
+              unit={paramMeta(caseData, "volume").unit}
               limits={PARAM_LIMITS.volume}
               onChange={(v) => onParamChange("volume", v)}
               isA={isA}
-              help="Nombre moyen de déclarations traitées chaque mois par le service gestion."
+              help={paramMeta(caseData, "volume").help}
             />
 
             {/* Temps initial & Temps cible */}
             <div className="grid grid-cols-2 gap-3">
               <SliderField
                 name="tempsInitial"
-                label="Temps AS-IS"
+                label={paramMeta(caseData, "tempsInitial").label}
                 value={params.tempsInitial}
-                unit="min"
+                unit={paramMeta(caseData, "tempsInitial").unit}
                 limits={PARAM_LIMITS.tempsInitial}
                 onChange={(v) => onParamChange("tempsInitial", v)}
                 isA={isA}
-                help="Temps de traitement moyen unitaire constaté sur le processus actuel (30 min par défaut)."
+                help={paramMeta(caseData, "tempsInitial").help}
               />
               <SliderField
                 name="tempsCible"
-                label="Temps Cible"
+                label={paramMeta(caseData, "tempsCible").label}
                 value={params.tempsCible}
-                unit="min"
+                unit={paramMeta(caseData, "tempsCible").unit}
                 limits={PARAM_LIMITS.tempsCible}
                 onChange={(v) => onParamChange("tempsCible", v)}
                 isA={isA}
-                help="Objectif visé après déploiement du parcours optimisé (24 min par défaut)."
+                help={paramMeta(caseData, "tempsCible").help}
               />
             </div>
 
@@ -204,36 +206,36 @@ export function SharedSimulator({
             <div className="grid grid-cols-2 gap-3">
               <SliderField
                 name="coutHoraire"
-                label="Coût horaire chargé"
+                label={paramMeta(caseData, "coutHoraire").label}
                 value={params.coutHoraire}
-                unit="€/h"
+                unit={paramMeta(caseData, "coutHoraire").unit}
                 limits={PARAM_LIMITS.coutHoraire}
                 onChange={(v) => onParamChange("coutHoraire", v)}
                 isA={isA}
-                help="Coût employeur horaire moyen des gestionnaires et experts sinistres (30 €/h)."
+                help={paramMeta(caseData, "coutHoraire").help}
               />
               <SliderField
                 name="coutRecurrent"
-                label="Outils récurrents"
+                label={paramMeta(caseData, "coutRecurrent").label}
                 value={params.coutRecurrent}
-                unit="€/mois"
+                unit={paramMeta(caseData, "coutRecurrent").unit}
                 limits={PARAM_LIMITS.coutRecurrent}
                 onChange={(v) => onParamChange("coutRecurrent", v)}
                 isA={isA}
-                help="Abonnement mensuel aux connecteurs d'automatisation, licences et hébergement (100 €/mois)."
+                help={paramMeta(caseData, "coutRecurrent").help}
               />
             </div>
 
             {/* Investissement Initial */}
             <SliderField
               name="investissement"
-              label="Investissement initial (cadrage & build)"
+              label={paramMeta(caseData, "investissement").label}
               value={params.investissement}
-              unit="€"
+              unit={paramMeta(caseData, "investissement").unit}
               limits={PARAM_LIMITS.investissement}
               onChange={(v) => onParamChange("investissement", v)}
               isA={isA}
-              help="Coût ponctuel de conception BA, ateliers et développement initial (1 000 €)."
+              help={paramMeta(caseData, "investissement").help}
             />
 
             {/* Taux de Réalisation */}
@@ -304,13 +306,13 @@ export function SharedSimulator({
             {/* Horizon d'analyse */}
             <SliderField
               name="horizon"
-              label="Horizon d'analyse"
+              label={paramMeta(caseData, "horizon").label}
               value={params.horizon}
-              unit="mois"
+              unit={paramMeta(caseData, "horizon").unit}
               limits={PARAM_LIMITS.horizon}
               onChange={(v) => onParamChange("horizon", v)}
               isA={isA}
-              help="Période totale de projection financière (12 mois par défaut)."
+              help={paramMeta(caseData, "horizon").help}
             />
           </div>
         </div>
@@ -326,7 +328,7 @@ export function SharedSimulator({
                 isA ? "text-[#123B32]" : "text-[#6DDCCF]"
               }`}
             >
-              Δ Temps: {deltaMinutes > 0 ? `-${deltaMinutes} min` : deltaMinutes < 0 ? `+${-deltaMinutes} min` : "0 min"} par dossier
+              Δ Temps: {deltaMinutes > 0 ? `-${deltaMinutes} min` : deltaMinutes < 0 ? `+${-deltaMinutes} min` : "0 min"} par {caseData.item.singular}
             </span>
           </div>
 

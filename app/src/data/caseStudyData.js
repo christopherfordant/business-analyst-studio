@@ -35,86 +35,87 @@ export const CASE_STUDY_METADATA = {
   ],
 };
 
+// Aligned with docs/cas-sinistres/processus.md (AS-IS 30 min, TO-BE 24 min ; règles RG-01 à RG-06).
 export const PROCESS_STEPS = [
   {
     step: 1,
     title: "Réception",
     shortTitle: "1. Réception",
-    role: "Assuré / Gestionnaire Front",
+    role: "Assuré / Gestionnaire sinistres",
     as_is_time: 6,
     to_be_time: 4,
     saved_time: 2,
     as_is:
-      "Saisie manuelle multi-canaux (email, formulaire portail PDF, courrier numérisé). Re-saisie manuelle des coordonnées et référence police dans le progiciel de gestion.",
+      "Déclaration reçue par téléphone ou e-mail, ressaisie intégrale par le gestionnaire dans l'outil de gestion (irritant I-1).",
     to_be:
-      "Canal unifié avec pré-remplissage automatique des données du contrat assuré, contrôle des doublons et accusé horodaté.",
+      "Déclaration en ligne avec pièces ; le dossier est pré-rempli et le gestionnaire contrôle la saisie avant instruction (US-01 à US-03, RG-04).",
     gain_reason:
-      "Élimination des ré-identifications redondantes et affectation automatique à l'équipe dédiée selon le type de sinistre.",
-    systemImpact: "Connecteur CRM assuré & GED sécurisée",
+      "Le gestionnaire contrôle au lieu de saisir. Téléphone et e-mail restent possibles.",
+    systemImpact: "Formulaire en ligne, extraction des champs, historique des corrections",
   },
   {
     step: 2,
     title: "Vérification",
     shortTitle: "2. Vérification",
-    role: "Gestionnaire Règlements",
+    role: "Gestionnaire sinistres",
     as_is_time: 8,
-    to_be_time: 6,
-    saved_time: 2,
+    to_be_time: 5,
+    saved_time: 3,
     as_is:
-      "Contrôle manuel d'éligibilité de la garantie souscrite, recherche des franchises dans les conditions particulières et relances fréquentes pour pièces manquantes.",
+      "Complétude vérifiée à la main ; les pièces manquantes sont découvertes tard et relancées par e-mail (irritant I-2).",
     to_be:
-      "Vérification automatisée des franchises, plafonds et relance guidée via l'espace client.",
+      "Contrôle automatique des pièces attendues par type de sinistre et relance automatique ; le gestionnaire vérifie les seules alertes (US-04, US-05, RG-01, RG-03).",
     gain_reason:
-      "Moteur de règles métier sur les exclusions immédiates et génération dynamique d'une check-list sur mesure pour l'assuré.",
-    systemImpact: "Moteur de règles (Business Rules Engine) & validation de pièces",
+      "Règles simples, sans IA : la liste des pièces est connue et stable.",
+    systemImpact: "Règles de complétude, modèles de relance",
   },
   {
     step: 3,
     title: "Instruction",
     shortTitle: "3. Instruction",
-    role: "Rédacteur Sinistre",
-    as_is_time: 9,
-    to_be_time: 8,
-    saved_time: 1,
+    role: "Gestionnaire sinistres",
+    as_is_time: 10,
+    to_be_time: 10,
+    saved_time: 0,
     as_is:
-      "Revue intégrale du dossier sur deux écrans scindés et recherche manuelle des barèmes d'indemnisation de référence.",
+      "Analyse des garanties, de la franchise et du montant.",
     to_be:
-      "Tableau de synthèse avec suggestions pré-remplies basées sur les barèmes d'évaluation et calcul d'indemnité indicatif.",
+      "Inchangée : le cœur du métier reste humain. Un signal de fraude ou un dommage corporel fait sortir le dossier du circuit simple (US-06, RG-06).",
     gain_reason:
-      "Centralisation des pièces justificatives sur une vue unique et aide à l'estimation sans recalcul manuel fastidieux.",
-    systemImpact: "Barème conventionnel numérisé & API estimation devis",
+      "Aucun gain visé : l'outillage libère du temps pour instruire, il ne remplace pas l'instruction.",
+    systemImpact: "Aiguillage vers le circuit spécialisé existant",
   },
   {
     step: 4,
     title: "Décision",
     shortTitle: "4. Décision",
-    role: "Responsable d'arbitrage / Gestionnaire",
-    as_is_time: 4,
+    role: "Gestionnaire / Responsable de délégation",
+    as_is_time: 3,
     to_be_time: 3,
-    saved_time: 1,
+    saved_time: 0,
     as_is:
-      "Double validation hiérarchique systématique dès que le montant estimé dépasse un seuil bas, provoquant des délais d'attente.",
+      "Accord ou refus ; au-dessus du seuil de délégation, validation par le responsable.",
     to_be:
-      "Délégation d'arbitrage paramétrée sous scoring de conformité automatique et contrôle par échantillonnage interne a posteriori.",
+      "Inchangée : au-dessus de 1 500 € (seuil fictif), le responsable de délégation valide toujours (US-07, RG-02).",
     gain_reason:
-      "Seuils d'autorisation dynamiques et piste d'audit interne réduisant les blocages de circuit sans dégrader la maîtrise du risque.",
-    systemImpact: "Workflow de délégation & contrôle interne a posteriori",
+      "La maîtrise des montants élevés n'est pas négociée contre du délai.",
+    systemImpact: "File de validation du responsable",
   },
   {
     step: 5,
     title: "Information",
     shortTitle: "5. Information",
-    role: "Gestionnaire Relation Client",
+    role: "Gestionnaire / Outil",
     as_is_time: 3,
-    to_be_time: 3,
-    saved_time: 0,
+    to_be_time: 2,
+    saved_time: 1,
     as_is:
-      "Rédaction manuelle d'un courrier type ou email explicatif après validation de la décision de prise en charge.",
+      "Courrier ou e-mail rédigé à la main ; l'assuré n'a aucun suivi visible (irritants I-3, I-4).",
     to_be:
-      "Notification multicanale (SMS + notification espace assuré) et génération automatique du décompte détaillé.",
+      "Notification pré-rédigée, relue par le gestionnaire avant envoi, et suivi du dossier dans l'espace client (US-08, US-09, RG-05).",
     gain_reason:
-      "Volonté délibérée de maintenir 3 minutes de temps d'échange qualitatif avec l'assuré pour les dossiers complexes ou sensibles.",
-    systemImpact: "Hub de notifications multicanal & espace assuré",
+      "Aucun courrier ne part sans relecture ; un refus est toujours motivé.",
+    systemImpact: "Modèles de notification, espace client",
   },
 ];
 
@@ -127,11 +128,11 @@ export const ISOMETRIC_LAYERS = [
     color: "#D1E894",
     bgDark: "#1E3628",
     description:
-      "Seuils d'arbitrage délégués modulables, traçabilité des décisions et conformité interne des acceptations.",
+      "Le seuil de délégation reste en place, toute décision défavorable reste humaine et chaque correction est tracée (RG-02, RG-05).",
     keyPoints: [
-      "Délégation de signature dynamique",
-      "Échantillonnage de contrôle interne",
-      "Piste d'audit documentée",
+      "Seuil de délégation inchangé : 1 500 € (fictif)",
+      "Aucune décision défavorable automatisée",
+      "Corrections et décisions historisées",
     ],
   },
   {

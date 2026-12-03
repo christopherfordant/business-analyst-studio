@@ -11,7 +11,7 @@ Priorités MoSCoW : **M** doit être livré pour le pilote, **S** devrait l'êtr
 | US-03 | Contrôler la saisie pré-remplie | M | I-1 | RG-04 | KPI-01, KPI-07 |
 | US-04 | Détecter les pièces manquantes | M | I-2 | RG-01 | KPI-03 |
 | US-05 | Relancer automatiquement l'assuré | M | I-2 | RG-03 | KPI-02, KPI-03 |
-| US-06 | Aiguiller les dossiers hors circuit simple | M | — | RG-06 | KPI-07 |
+| US-06 | Aiguiller les dossiers hors circuit simple | M | — | RG-06 | — (garde-fou, suivi du nombre de dossiers aiguillés) |
 | US-07 | Soumettre au responsable au-dessus du seuil | M | — | RG-02 | KPI-02 |
 | US-08 | Générer la notification de décision | S | I-4 | RG-05 | KPI-01 |
 | US-09 | Suivre son dossier en ligne | S | I-3 | — | KPI-04 |

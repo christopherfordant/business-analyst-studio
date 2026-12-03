@@ -54,12 +54,11 @@ test('capture signed baseline, positive city and network after real slider inter
   await page.getByTestId('scene-network-tab').click();await expect(page.getByTestId('scene-viewport')).toHaveAttribute('data-render-state','idle',{timeout:15000});
   await page.getByTestId('atelier-3d').screenshot({path:'../artifacts/atelier-3d/network-positive.png'});
 });
-test('canvas loss falls back to usable data, original A and B share parameter state',async({page})=>{
+test('canvas loss falls back to usable data; 3D and formula sliders share one parameter state',async({page})=>{
   await open(page);await page.locator('.scene-viewport canvas').dispatchEvent('webglcontextlost');
   await expect(page.getByTestId('scene-lite-chart')).toBeVisible();await expect(page.getByText('Le contexte graphique a été perdu.',{exact:false})).toBeVisible();
-  await page.getByTestId('visual-input-volume').fill('200');
-  await page.getByTestId('composition-toggle-recit').click();await expect(page.getByTestId('sim-input-volume')).toHaveValue('200');
-  await page.getByTestId('composition-toggle-atelier').click();await expect(page.getByTestId('visual-input-volume')).toHaveValue('200');
+  await page.getByTestId('visual-input-volume').fill('200');await expect(page.getByTestId('sim-input-volume')).toHaveValue('200');
+  await page.getByTestId('sim-input-volume').fill('300');await expect(page.getByTestId('visual-input-volume')).toHaveValue('300');
 });
 test('rapid slider changes settle consistently; annotations match inspector and horizon slots',async({page})=>{
   await open(page);
@@ -81,6 +80,7 @@ test('scale rung change is announced, then the message clears; same rung stays s
   await expect(notice).toHaveText('',{timeout:15000});
 });
 test('legend names series, negatives and zero; axis marks follow scale and horizon; no overlap at 4 widths',async({page})=>{
+  test.setTimeout(120000); // 4 viewport widths rendered by the software GPU: ~40 s alone, over 60 s under full-suite load (lot 3)
   await open(page);const legend=page.getByTestId('scene-legend');
   for(const t of ['Capacité valorisée cumulée','Cumul net','Valeur négative','Plan zéro : 0 €'])await expect(legend).toContainText(t);
   const ready=()=>expect(page.getByTestId('scene-viewport')).toHaveAttribute('data-render-state','idle',{timeout:15000});
