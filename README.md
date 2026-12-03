@@ -6,6 +6,8 @@ Huit paramètres métier (volume, durées, coût horaire, taux de concrétisatio
 Le projet distingue volontairement la **capacité libérée** de l'**économie réellement encaissée** : une heure gagnée n'est pas un euro économisé tant qu'elle n'est pas réaffectée.
 Projet personnel de portfolio, conçu et piloté par Christopher Fordant.
 
+**Démo en ligne :** https://christopherfordant.github.io/business-analyst-studio/ (Chrome ou Edge récents ; la 3D bascule vers un tableau si la carte graphique est indisponible).
+
 ![Ville de données : capacité valorisée (rang arrière) et cumul net (rang avant), pertes sous le plan zéro](artifacts/atelier-3d/fidelity/v18-a/city-default.png)
 
 ## Ce que le projet démontre
@@ -61,3 +63,7 @@ protocols/    règles de vérification (fidélité visuelle, performance, passat
 artifacts/    preuves de vérification et captures de la version retenue
 references/   provenance des sources (fichiers de tiers non publiés)
 ```
+
+## Licence
+
+Code et documents sous licence [MIT](LICENSE). L'éclairage HDR « Studio Small 09 » vient de Poly Haven (CC0) ; la carte du monde du globe vient de Natural Earth (domaine public).

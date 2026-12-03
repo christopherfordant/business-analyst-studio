@@ -21,7 +21,7 @@ export function loadTemplates() {
   if (!(typeof location !== 'undefined' && /[?&]towers=blender(&|$)/.test(location.search))) return Promise.resolve(smoothTemplates());
   if (!templatePromise) {
     const loader = new GLTFLoader();
-    templatePromise = Promise.all(['monolith', 'terraced', 'crystal'].map(name => loader.loadAsync(`/models/${name}.glb`).then(g => bakeTemplate(g.scene))))
+    templatePromise = Promise.all(['monolith', 'terraced', 'crystal'].map(name => loader.loadAsync(`${import.meta.env.BASE_URL}models/${name}.glb`).then(g => bakeTemplate(g.scene))))
       .catch(error => { templatePromise = null; throw error; });
   }
   return templatePromise;
@@ -187,7 +187,7 @@ export function createScene(host, kind, initial, callbacks, reduced, templates) 
   }
   host.dataset.materials = city ? 'loading' : 'ready';
   host.dataset.quality = quality;
-  if (city) new HDRLoader().load('/materials/studio_small_09_1k.hdr', hdr => {
+  if (city) new HDRLoader().load(`${import.meta.env.BASE_URL}materials/studio_small_09_1k.hdr`, hdr => {
     if (disposed) { hdr.dispose(); return; }
     const generator = new THREE.PMREMGenerator(renderer);
     environmentTarget = generator.fromEquirectangular(hdr); scene.environment = environmentTarget.texture; scene.environmentIntensity = .55;
