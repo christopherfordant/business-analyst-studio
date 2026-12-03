@@ -20,16 +20,16 @@ export function IsometricDiagram() {
   return (
     <div
       data-testid="isometric-diagram-container"
-      className="p-5 sm:p-7 rounded-3xl bg-[#FAF8F2] border border-[#DDD8C7] shadow-sm text-[#123B32]"
+      className="p-5 sm:p-7 rounded-3xl bg-[#152438] border border-[#283E5C] shadow-sm text-[#F0F6FC]"
     >
-      <div className="flex items-center justify-between pb-3 border-b border-[#DDD8C7]">
+      <div className="flex items-center justify-between pb-3 border-b border-[#283E5C]">
         <div className="flex items-center gap-2">
-          <Layers className="w-4 h-4 text-[#123B32]" />
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#123B32]">
+          <Layers className="w-4 h-4 text-[#F0F6FC]" />
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#F0F6FC]">
             Cartographie d'Architecture 4 Couches
           </span>
         </div>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EBE6D5] text-[#123B32]">
+        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#1B2B40] text-[#F0F6FC]">
           SVG / CSS Isométrique interactif
         </span>
       </div>
@@ -45,8 +45,8 @@ export function IsometricDiagram() {
           >
             <defs>
               <linearGradient id="grad-decision" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#D1E894" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#BDD876" stopOpacity="0.85" />
+                <stop offset="0%" stopColor="#F1DDB4" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#E8CF9F" stopOpacity="0.85" />
               </linearGradient>
               <linearGradient id="grad-donnees" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#6DDCCF" stopOpacity="0.9" />
@@ -57,8 +57,8 @@ export function IsometricDiagram() {
                 <stop offset="100%" stopColor="#7B93B5" stopOpacity="0.75" />
               </linearGradient>
               <linearGradient id="grad-processus" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#123B32" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#0B2620" stopOpacity="0.95" />
+                <stop offset="0%" stopColor="#3F7C86" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#2B5A63" stopOpacity="0.95" />
               </linearGradient>
             </defs>
 
@@ -71,25 +71,25 @@ export function IsometricDiagram() {
               {/* Face supérieure polygon isométrique */}
               <polygon
                 points="230,240 390,290 230,340 70,290"
-                fill={activeLayerId === "processus" ? "url(#grad-processus)" : "#224A40"}
-                stroke="#123B32"
+                fill={activeLayerId === "processus" ? "url(#grad-processus)" : "#2F5D66"}
+                stroke="#6DDCCF"
                 strokeWidth={activeLayerId === "processus" ? "3" : "1.5"}
               />
               {/* Épaisseur latérale gauche */}
               <polygon
                 points="70,290 230,340 230,355 70,305"
-                fill="#0A1D18"
+                fill="#1F444B"
               />
               {/* Épaisseur latérale droite */}
               <polygon
                 points="230,340 390,290 390,305 230,355"
-                fill="#061411"
+                fill="#163339"
               />
               <text
                 x="230"
                 y="295"
                 textAnchor="middle"
-                fill="#F4F2EA"
+                fill="#F0F6FC"
                 fontSize="12"
                 fontWeight="bold"
                 fontFamily="sans-serif"
@@ -123,7 +123,7 @@ export function IsometricDiagram() {
                 x="230"
                 y="220"
                 textAnchor="middle"
-                fill="#123B32"
+                fill="#101B2A"
                 fontSize="12"
                 fontWeight="bold"
                 fontFamily="sans-serif"
@@ -174,23 +174,23 @@ export function IsometricDiagram() {
             >
               <polygon
                 points="230,20 390,70 230,120 70,70"
-                fill={activeLayerId === "decision" ? "url(#grad-decision)" : "#E2F2AF"}
-                stroke="#123B32"
+                fill={activeLayerId === "decision" ? "url(#grad-decision)" : "#E8CF9F"}
+                stroke="#8A6F3E"
                 strokeWidth={activeLayerId === "decision" ? "3" : "1.5"}
               />
               <polygon
                 points="70,70 230,120 230,132 70,82"
-                fill="#8EAA37"
+                fill="#B89A63"
               />
               <polygon
                 points="230,120 390,70 390,82 230,132"
-                fill="#708728"
+                fill="#93784A"
               />
               <text
                 x="230"
                 y="75"
                 textAnchor="middle"
-                fill="#123B32"
+                fill="#101B2A"
                 fontSize="12"
                 fontWeight="bold"
                 fontFamily="sans-serif"
@@ -208,30 +208,30 @@ export function IsometricDiagram() {
               className="w-3 h-3 rounded-full"
               style={{ backgroundColor: activeLayer.color }}
             />
-            <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-[#4B6358]">
+            <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-[#8BA2C1]">
               Couche {activeLayer.layerNumber} / 4
             </span>
           </div>
 
-          <h4 className="text-xl font-bold font-serif text-[#123B32]">
+          <h4 className="text-xl font-bold font-serif text-[#F0F6FC]">
             {activeLayer.name}
           </h4>
 
-          <p className="text-xs sm:text-sm text-[#4B6358] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#8BA2C1] leading-relaxed">
             {activeLayer.description}
           </p>
 
           <div className="pt-2">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#123B32]">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#F0F6FC]">
               Points d'attention BA :
             </span>
             <ul className="mt-2 space-y-1.5">
               {activeLayer.keyPoints.map((pt, i) => (
                 <li
                   key={i}
-                  className="text-xs text-[#123B32] flex items-center gap-2"
+                  className="text-xs text-[#F0F6FC] flex items-center gap-2"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#123B32]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#6DDCCF]" />
                   <span>{pt}</span>
                 </li>
               ))}
@@ -239,15 +239,15 @@ export function IsometricDiagram() {
           </div>
 
           {/* Quick layer tabs */}
-          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#DDD8C7]">
+          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#283E5C]">
             {ISOMETRIC_LAYERS.map((layer) => (
               <button
                 key={layer.id}
                 onClick={() => setActiveLayerId(layer.id)}
                 className={`text-[11px] font-mono px-2.5 py-1 rounded-lg border transition-all ${
                   activeLayerId === layer.id
-                    ? "bg-[#123B32] text-[#F4F2EA] font-bold border-[#123B32]"
-                    : "bg-[#FAF8F2] text-[#4B6358] hover:bg-[#EBE6D5] border-[#DDD8C7]"
+                    ? "bg-[#6DDCCF] text-[#101B2A] font-bold border-[#6DDCCF]"
+                    : "bg-[#152438] text-[#8BA2C1] hover:bg-[#1B2B40] border-[#283E5C]"
                 }`}
               >
                 C{layer.layerNumber} : {layer.name.split(" ")[0]}

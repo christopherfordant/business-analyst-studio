@@ -90,3 +90,7 @@ PR #4 fusionnée avec l'accord de l'utilisateur ; tableau de bord vérifié en l
 
 ## Vidéo de présentation abandonnée (2026-12-03, Claude) — verrou libéré
 PR #5 fusionnée avec l'accord de l'utilisateur ; déploiement au vert avec les actions v7/v5 (plus d'annotation Node 20), PDF en ligne. La vidéo de 90 s suggérée par la critique q24 (P4) a été préparée (script, vidéo de fond de la démo), puis abandonnée par décision de l'utilisateur (DEC-033) : fichiers de travail supprimés, rien n'a été publié ni envoyé à HeyGen. Une tentative de lire une vidéo HeyGen via une copie du profil Edge a été refusée par le contrôle des permissions ; aucun fichier de session n'a été copié. PORTFOLIO-01 terminé.
+
+## Thème sombre du parcours (2026-12-03, Claude, DEC-034) — verrou libéré
+Demande utilisateur : les étapes 1, 3 et 4 reprennent le thème, la typographie et le contrat visuel de l'atelier. Branche theme-sombre-parcours. Fichiers : App.jsx, NavigationAndModals.jsx, RecitSection.jsx, IsometricDiagram.jsx, PilotageSection.jsx, DetailSection.jsx, journey.css, caseStudyData.js (couleur de deux couches isométriques). Le comparateur AS-IS/TO-BE et le sélecteur de profil utilisent leur variante sombre existante (isA={false}). La fenêtre « À propos » liste maintenant les 4 étapes (le pilotage manquait). Preuves : npm test, Playwright, class-check, captures desktop 1440 et mobile 390 relues (en-tête, 4 sections, pied de page, À propos). PR #7 fusionnée avec l'accord de l'utilisateur.
+
