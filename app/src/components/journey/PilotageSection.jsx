@@ -153,7 +153,7 @@ export function PilotageSection({ onInject }) {
 
         <div className="pilot-verdict" data-testid="pilot-verdict">
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider text-[#D1E894]">Décision calculée · mai à juillet 2026</p>
+            <p className="text-xs font-mono uppercase tracking-wider text-[#D1E894]">Décision calculée · données fictives · mai à juillet 2026</p>
             <p className="pilot-verdict-value" data-testid="pilot-verdict-value">{kpis.verdict}</p>
             <p className="text-sm pilot-verdict-note mt-2 leading-relaxed">
               {kpis.checks.every(c => c.ok)

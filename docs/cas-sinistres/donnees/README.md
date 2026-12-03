@@ -89,4 +89,4 @@ sqlite3 pilote.db < docs/cas-sinistres/donnees/donnees.sql
 sqlite3 -header -column pilote.db < docs/cas-sinistres/donnees/requetes/1_temps_par_dossier_effet_attribuable.sql
 ```
 
-Ou, depuis `app/`, avec Node 22.5 ou plus récent et sans rien installer : `node tools/pilot-sql.mjs` exécute les trois requêtes ; `node tools/pilot-sql.mjs --export` régénère `donnees.sql`. Les tests (`npm test`, fichier `tests/pilotData.test.js`) comparent chaque requête au tableau de bord.
+Ou, depuis `app/`, avec Node 22.13 ou plus récent et sans rien installer : `node tools/pilot-sql.mjs` exécute les trois requêtes ; `node tools/pilot-sql.mjs --export` régénère `donnees.sql`. Les tests (`npm test`, fichier `tests/pilotData.test.js`) comparent chaque requête au tableau de bord.

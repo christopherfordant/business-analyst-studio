@@ -6,6 +6,8 @@
 
 **Réponse courte :** oui, en pilote de 6 mois sur 100 dossiers par mois, **seulement** si le temps libéré est réaffecté à une activité mesurable. Sous 33,3 % de temps réaffecté, chaque mois coûte plus qu'il ne rapporte ; à partir de 61,1 %, l'investissement est remboursé en 12 mois.
 
+**En 2 pages :** [synthese-ba.pdf](synthese-ba.pdf) (source : [synthese-ba.html](synthese-ba.html)).
+
 ## Lire le cas en 10 minutes
 
 | Étape | Document | Ce qu'on y trouve |

@@ -1,4 +1,4 @@
-// Fictional pilot data <-> SQL (lot 4). Uses node:sqlite (built into Node 22.5+), no extra dependency.
+// Fictional pilot data <-> SQL (lot 4). Uses node:sqlite (built into Node 22.13+ without flag), no extra dependency.
 //   node tools/pilot-sql.mjs           run the 3 queries of docs/cas-sinistres/donnees/requetes and print the results
 //   node tools/pilot-sql.mjs --export  rewrite docs/cas-sinistres/donnees/donnees.sql from the generator
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';

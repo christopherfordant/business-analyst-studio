@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Synthèse BA · Gestion des sinistres simples (cas fictif)</title>
+<!-- Source of synthese-ba.pdf. Rebuild: cd app && node tools/synthese-pdf.mjs -->
+<style>
+  @page { size: A4; margin: 14mm 15mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font: 9pt/1.36 "Segoe UI", Inter, Arial, sans-serif; color: #1E2D27; margin: 0; }
+  h1 { font: 700 18pt/1.15 Georgia, serif; color: #123B32; margin: 0 0 1.5mm; }
+  h2 { font: 700 10.5pt/1.2 Georgia, serif; color: #123B32; margin: 3.2mm 0 1.4mm; padding-bottom: .8mm; border-bottom: 1px solid #DDD8C7; }
+  p { margin: 0 0 1.6mm; }
+  .meta { font-size: 8pt; color: #4B6358; margin-bottom: 3mm; }
+  .answer { background: #123B32; color: #F4F2EA; border-radius: 3mm; padding: 3mm 4mm; margin-bottom: 1mm; }
+  .answer b { color: #D1E894; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.1pt; margin: .5mm 0 1.5mm; }
+  th, td { text-align: left; vertical-align: top; padding: .8mm 1.5mm; border-bottom: 1px solid #E3DECF; }
+  th { background: #EBE6D5; font-weight: 600; }
+  .reco { background: #E7EFD0; }
+  ul { margin: 0 0 1.6mm; padding-left: 4.5mm; }
+  li { margin-bottom: .6mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  figure { margin: 1mm 0 1mm; }
+  figure img { width: 100%; border: 1px solid #DDD8C7; border-radius: 2mm; }
+  figcaption { font-size: 7.6pt; color: #4B6358; margin-top: .8mm; }
+  .page-break { break-before: page; }
+  .ko { color: #9A3412; font-weight: 600; }
+  .ok { color: #1F6B45; font-weight: 600; }
+  .foot { font-size: 7.6pt; color: #4B6358; margin-top: 2.5mm; }
+</style>
+</head>
+<body>
+<h1>Outiller la gestion des sinistres : à quelle condition ?</h1>
+<p class="meta">Synthèse de business analyst · cas fictif d'assureur, données simulées · Business Analyst Studio · dossier complet : github.com/christopherfordant/business-analyst-studio</p>
+
+<div class="answer">
+  <p><b>Recommandation.</b> Lancer un pilote de 6 mois sur une cellule de 100 dossiers par mois, à condition qu'un plan de réaffectation du temps libéré soit écrit et approuvé avant le démarrage.</p>
+  <p style="margin:0"><b>Pourquoi cette condition.</b> L'outil fait gagner 6 minutes par dossier, soit 10 heures par mois. Ces heures ne valent de l'argent que si elles servent à autre chose de mesurable. Sous 33,3 % d'heures réaffectées, chaque mois coûte plus qu'il ne rapporte ; à partir de 61,1 %, l'investissement de 1 000 € est remboursé en 12 mois.</p>
+</div>
+
+<h2>1. Le problème</h2>
+<p>Les sinistres habitation simples (dégât des eaux, bris de glace) prennent 30 minutes de temps gestionnaire par dossier et plusieurs semaines de délai pour l'assuré. Cinq irritants, avec leur cause racine :</p>
+<table>
+  <tr><th>Irritant</th><th>Cause racine</th></tr>
+  <tr><td>I-1 Ressaisie des déclarations reçues par téléphone ou e-mail</td><td>Aucun canal de déclaration structuré : l'information arrive en texte libre</td></tr>
+  <tr><td>I-2 Pièces manquantes découvertes tard, relances manuelles</td><td>La liste des pièces attendues n'est communiquée qu'après le premier examen</td></tr>
+  <tr><td>I-3 Aucun suivi visible pour l'assuré, d'où des appels de relance</td><td>L'état du dossier n'existe que dans l'outil interne</td></tr>
+  <tr><td>I-4 Rédaction manuelle des courriers de décision</td><td>Pas de modèles de courrier partagés</td></tr>
+  <tr><td>I-5 Le temps gagné par d'anciens projets n'a jamais été mesuré</td><td>Aucun indicateur de réaffectation défini avant les projets</td></tr>
+</table>
+<p>Ordre de grandeur réel : les assureurs français ont indemnisé près de 4,2 millions de sinistres habitation en 2025, dont 39 % de dégâts des eaux (France Assureurs). La cellule pilote en représente moins de 0,03 % : c'est un test, pas un chiffrage de déploiement.</p>
+
+<h2>2. Le processus cible</h2>
+<div class="two">
+  <div>
+    <table>
+      <tr><th>Étape</th><th>AS-IS</th><th>TO-BE</th></tr>
+      <tr><td>Saisie / contrôle du pré-remplissage</td><td>6 min</td><td>4 min</td></tr>
+      <tr><td>Complétude des pièces</td><td>8 min</td><td>5 min</td></tr>
+      <tr><td>Instruction</td><td>10 min</td><td>10 min</td></tr>
+      <tr><td>Décision</td><td>3 min</td><td>3 min</td></tr>
+      <tr><td>Information de l'assuré</td><td>3 min</td><td>2 min</td></tr>
+      <tr><th>Total</th><th>30 min</th><th>24 min</th></tr>
+    </table>
+    <p>L'instruction et la décision restent humaines : aucune décision défavorable à l'assuré n'est prise par un traitement automatisé seul (critère éliminatoire, article 22 du RGPD).</p>
+  </div>
+  <figure>
+    <img src="bpmn/to-be.png" alt="Processus TO-BE en BPMN">
+    <figcaption>BPMN TO-BE : déclaration en ligne, pré-remplissage et alertes de complétude par l'outil ; contrôle, instruction et décision par le gestionnaire.</figcaption>
+  </figure>
+</div>
+
+<h2>3. Les options comparées</h2>
+<table>
+  <tr><th>Option</th><th>Score pondéré /100</th><th>Lecture</th></tr>
+  <tr><td>A. Statu quo</td><td>56</td><td>Exposition nulle, aucun gain de délai</td></tr>
+  <tr><td>E. Optimisation organisationnelle sans outil</td><td>67</td><td>Vraie alternative (2 points derrière B dans le pire cas) ; ses mesures sont appliquées aux deux cellules avant le pilote</td></tr>
+  <tr class="reco"><td><b>B. Pilote outillé</b></td><td><b>75</b></td><td><b>Recommandée</b> ; reste première dans les 12 déplacements de 10 points de pondération</td></tr>
+  <tr><td>C. Généralisation immédiate</td><td>52</td><td>Exposition financière forte avant toute mesure</td></tr>
+  <tr><td>D. Décision automatisée des dossiers simples</td><td>68</td><td>Écartée : critère éliminatoire E1 (décision humaine)</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<h2>4. Les exigences et leur traçabilité</h2>
+<p>10 user stories priorisées (MoSCoW), chacune avec ses critères d'acceptation en Given / When / Then, et reliées à un besoin, un indicateur et un écran de la démo. Exemples :</p>
+<table>
+  <tr><th>Besoin</th><th>User story</th><th>Indicateur</th></tr>
+  <tr><td>I-1</td><td>US-02 Pré-remplir le dossier (M)</td><td>KPI-01</td></tr>
+  <tr><td>I-1</td><td>US-03 Contrôler la saisie pré-remplie (M)</td><td>KPI-01, KPI-07</td></tr>
+  <tr><td>I-2</td><td>US-04 Détecter les pièces manquantes (M)</td><td>KPI-03</td></tr>
+  <tr><td>I-3</td><td>US-09 Suivre son dossier en ligne (S)</td><td>KPI-04</td></tr>
+  <tr><td>I-5</td><td>US-10 Mesurer le temps de traitement et sa réaffectation (M)</td><td>KPI-01, KPI-06</td></tr>
+</table>
+
+<h2>5. La mesure et la règle de décision</h2>
+<p>Une cellule pilote avec l'outil, une cellule témoin sans outil, un mois de référence, des définitions et des seuils figés avant le démarrage. L'effet retenu est l'évolution de la cellule pilote moins celle de la cellule témoin.</p>
+<table>
+  <tr><th>Décision à 6 mois</th><th>Condition (sur les trois derniers mois)</th></tr>
+  <tr><td><b>Généraliser</b></td><td>Taux de concrétisation (KPI-06) ≥ 61,1 %, temps par dossier ≤ 25 min, corrections du pré-remplissage ≤ 10 %, délai médian non dégradé</td></tr>
+  <tr><td>Prolonger et corriger</td><td>KPI-06 entre 33,3 % et 61,1 %, ou corrections au-dessus de 10 %</td></tr>
+  <tr><td>Arrêter</td><td>KPI-06 sous 33,3 % trois mois de suite</td></tr>
+</table>
+
+<h2>6. Le pilote simulé (données fictives, 1 413 dossiers)</h2>
+<table>
+  <tr><th>Indicateur</th><th>Pilote, avant → fin</th><th>Témoin, avant → fin</th><th>Effet attribuable</th><th>Cible</th><th>Statut</th></tr>
+  <tr><td>KPI-01 Temps par dossier</td><td>30,1 → 23,9 min</td><td>30,1 → 29,8 min</td><td>−5,8 min</td><td>≤ 24 min</td><td class="ok">Atteinte</td></tr>
+  <tr><td>KPI-02 Délai médian</td><td>12 → 7 j ouvrés</td><td>11 → 10 j</td><td>−33 %</td><td>−30 %</td><td class="ok">Atteinte</td></tr>
+  <tr><td>KPI-03 Dossiers complets au 1er dépôt</td><td>52,0 → 73,7 %</td><td>50,5 → 59,3 %</td><td>+12,9 points</td><td>+20 points</td><td class="ko">Non atteinte</td></tr>
+  <tr><td>KPI-06 Taux de concrétisation</td><td>67,6 % (mai à juillet)</td><td>—</td><td>—</td><td>≥ 61,1 %</td><td class="ok">Atteinte</td></tr>
+  <tr><td>KPI-07 Corrections du pré-remplissage</td><td>7,0 %</td><td>—</td><td>—</td><td>≤ 10 %</td><td class="ok">Atteinte</td></tr>
+</table>
+<p><b>Décision calculée : généraliser.</b> KPI-03 montre pourquoi le témoin est indispensable : la hausse brute (+21,6 points) semble dépasser la cible, mais la cellule sans outil a progressé de 8,8 points sur la même période. Cette cible n'est pas une condition de décision ; elle est signalée avant d'étendre (US-04, US-05).</p>
+<p>Les chiffres viennent de trois requêtes SQL commentées (effet attribuable, médiane en jours ouvrés, décision) sur un modèle de 8 tables ; des tests automatisés vérifient que le SQL et le tableau de bord de la démo donnent les mêmes valeurs.</p>
+
+<h2>7. Risques principaux et limites</h2>
+<ul>
+  <li><b>Le temps libéré n'est pas réaffecté</b> (probabilité forte) : plan de réaffectation approuvé avant le pilote, suivi mensuel de KPI-06.</li>
+  <li><b>Perception d'une réduction d'effectif</b> : communiquer sur la réaffectation, pas sur les postes ; associer les représentants du personnel.</li>
+  <li><b>Le pré-remplissage introduit des erreurs</b> : contrôle humain obligatoire, garde-fou KPI-07.</li>
+  <li><b>Limites</b> : cas et données fictifs ; toute extrapolation à un service entier demande un nouveau chiffrage des coûts, pas une multiplication.</li>
+</ul>
+<p class="foot">Sources publiques : France Assureurs, <i>L'assurance habitation en 2025</i> ; CNIL, <i>Profilage et décision entièrement automatisée</i> (article 22 du RGPD). Démo : christopherfordant.github.io/business-analyst-studio</p>
+</body>
+</html>
