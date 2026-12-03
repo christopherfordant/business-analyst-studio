@@ -19,7 +19,7 @@ function goTo(anchor) {
 
 function Heading({ icon: Icon, children, id }) {
   return (
-    <h3 id={id} className="flex items-center gap-2 text-xl sm:text-2xl font-serif font-bold text-[#123B32]">
+    <h3 id={id} className="flex items-center gap-2 text-xl sm:text-2xl font-serif font-bold text-[#F0F6FC]">
       <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
       {children}
     </h3>
@@ -30,12 +30,12 @@ export function DetailSection({ caseData }) {
   const [view, setView] = useState("to-be");
   const best = Math.max(...OPTIONS.filter(o => !o.failed).map(o => optionScore(o)));
   return (
-    <section id="section-detail" aria-labelledby="detail-title" className="bg-[#F4F2EA] text-[#123B32] border-t border-[#DDD8C7]">
+    <section id="section-detail" aria-labelledby="detail-title" className="journey-surface text-[#F0F6FC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 detail-stack">
         <header className="max-w-3xl">
-          <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#4B6358]">4 · Le détail</p>
-          <h2 id="detail-title" className="text-3xl sm:text-4xl font-serif font-bold mt-2">Du besoin à la décision</h2>
-          <p className="text-sm sm:text-base text-[#4B6358] mt-2 leading-relaxed">
+          <p className="journey-eyebrow">4 · Le détail</p>
+          <h2 id="detail-title" className="journey-title text-3xl sm:text-4xl mt-2">Du besoin à la décision</h2>
+          <p className="text-sm sm:text-base text-[#8BA2C1] mt-2 leading-relaxed">
             La recommandation, les options écartées, le processus en BPMN et la traçabilité de chaque besoin jusqu'à l'écran qui le montre.
             Toutes les données sont fictives.
           </p>
@@ -43,7 +43,7 @@ export function DetailSection({ caseData }) {
 
         {/* Recommendation */}
         <div className="reco-card" data-testid="detail-recommendation">
-          <p className="text-xs font-mono uppercase tracking-wider text-[#D1E894]">Recommandation</p>
+          <p className="text-xs font-mono uppercase tracking-wider text-[#6DDCCF]">Recommandation</p>
           <p className="text-lg sm:text-2xl font-serif font-bold mt-2 leading-snug">
             Un pilote de 6 mois sur 100 dossiers par mois, à condition qu'un plan de réaffectation du temps libéré soit approuvé avant le démarrage.
           </p>
@@ -60,7 +60,7 @@ export function DetailSection({ caseData }) {
         {/* Options */}
         <div className="space-y-4">
           <Heading icon={Scale} id="detail-options">Options comparées</Heading>
-          <p className="text-sm text-[#4B6358] max-w-3xl">
+          <p className="text-sm text-[#8BA2C1] max-w-3xl">
             Deux critères sont éliminatoires : {KNOCKOUTS.map(k => `${k.id}, ${k.label.toLowerCase()}`).join(" ; ")}.
             Les autres sont notés de 1 à 5 et pondérés. Le pilote reste premier quand on déplace 10 points de pondération entre deux critères, avec 2 points d'avance dans le pire cas.
           </p>
@@ -88,7 +88,7 @@ export function DetailSection({ caseData }) {
                   {OPTIONS.map(o => (
                     <td key={o.id} className={`font-mono ${o.recommended ? "is-recommended" : ""}`} data-testid={`option-score-${o.id}`}>
                       {o.failed ? <span><s>{optionScore(o)}</s> écartée ({o.failed})</span> : optionScore(o)}
-                      {!o.failed && optionScore(o) === best && <span className="block text-[11px] font-sans font-semibold text-[#123B32]">recommandée</span>}
+                      {!o.failed && optionScore(o) === best && <span className="block text-[11px] font-sans font-semibold text-[#F0F6FC]">recommandée</span>}
                     </td>
                   ))}
                 </tr>
@@ -123,7 +123,7 @@ export function DetailSection({ caseData }) {
         {/* Traceability */}
         <div className="space-y-4">
           <Heading icon={ListChecks} id="detail-traceability">Matrice de traçabilité</Heading>
-          <p className="text-sm text-[#4B6358] max-w-3xl">Chaque besoin mène à une user story, à l'indicateur qui la mesure et à l'endroit de la démo qui la montre.</p>
+          <p className="text-sm text-[#8BA2C1] max-w-3xl">Chaque besoin mène à une user story, à l'indicateur qui la mesure et à l'endroit de la démo qui la montre.</p>
           <div className="journey-table-wrap">
             <table className="journey-table is-wide" data-testid="traceability-table">
               <caption className="sr-only">Traçabilité besoin, user story, indicateur, écran</caption>
@@ -136,7 +136,7 @@ export function DetailSection({ caseData }) {
                     <td><span className="code">{r.need}</span>{IRRITANTS[r.need]}</td>
                     <th scope="row" className="font-medium"><span className="code">{r.story}</span>{r.title}</th>
                     <td className="font-mono">{r.priority}</td>
-                    <td>{r.kpis.length ? r.kpis.map(k => <span key={k} className="block"><span className="code">{k}</span>{KPIS[k]}</span>) : <span className="text-[#758A80]">Garde-fou, sans indicateur de gain</span>}</td>
+                    <td>{r.kpis.length ? r.kpis.map(k => <span key={k} className="block"><span className="code">{k}</span>{KPIS[k]}</span>) : <span className="text-[#8BA2C1]">Garde-fou, sans indicateur de gain</span>}</td>
                     <td>
                       <button type="button" onClick={() => goTo(r.screen.anchor)} className="trace-link focus-ring">
                         {r.screen.label}{r.screen.step ? `, étape ${r.screen.step}` : ""}

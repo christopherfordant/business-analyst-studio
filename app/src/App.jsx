@@ -77,7 +77,7 @@ export default function App() {
 
         <DetailSection caseData={caseData} />
       </main>
-      <footer className="border-t border-[#DDD8C7] bg-[#FAF8F2] py-8 text-xs text-[#758A80]">
+      <footer className="border-t border-[#283E5C] bg-[#152438] py-8 text-xs text-[#8BA2C1]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono">
           <div>Business Analyst Studio · portfolio de Christopher Fordant</div>
           <div>Cas fictif d'assurance · données et formules simulées</div>

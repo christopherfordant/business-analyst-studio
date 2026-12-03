@@ -5,9 +5,9 @@
     "status": "in_progress",
     "owner": null,
     "lock": null,
-    "last_checkpoint": "PORTFOLIO-01-LOT5",
+    "last_checkpoint": "PORTFOLIO-01-THEME-SOMBRE",
     "next_task": "TASK-007",
-    "next_action": "PR du lot 5 (branche lot-5-revue-recruteur) en attente de l'accord utilisateur pour fusion ; après fusion, vérifier le déploiement avec les nouvelles versions d'actions. Restes : vidéo de 90 s par l'utilisateur.",
+    "next_action": "PR du thème sombre (branche theme-sombre-parcours) en attente de l'accord utilisateur pour fusion ; PR #6 (video-pitch, DEC-033) également en attente. Après fusion, vérifier le déploiement.",
     "next_phase_authorized": true,
     "updated": "2026-12-03",
     "completed_checkpoints": [
@@ -40,7 +40,9 @@
         "PORTFOLIO-01-LOT3-MERGED",
         "PORTFOLIO-01-LOT4",
         "PORTFOLIO-01-LOT4-MERGED",
-        "PORTFOLIO-01-LOT5"
+        "PORTFOLIO-01-LOT5",
+        "PORTFOLIO-01-LOT5-MERGED",
+        "PORTFOLIO-01-THEME-SOMBRE"
     ],
     "verification_report": "docs/tasks/ATELIER_3D_01.md",
     "external_task": {
