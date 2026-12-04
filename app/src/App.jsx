@@ -12,6 +12,7 @@ import { PILOT, generatePilotData } from "@/data/cases/sinistresPilote";
 import { computePilotKpis } from "@/lib/pilotKpis";
 import { useCaseSimulation } from "@/lib/useCaseSimulation";
 import { useLivingSurfaces } from "@/lib/useLivingSurfaces";
+import { usePrefetchScene } from "@/lib/usePrefetchScene";
 import { useRoute } from "@/lib/router";
 import "@/components/journey/journey.css";
 
@@ -31,6 +32,7 @@ export default function App() {
   const profile = useMemo(() => PROFILES.find(p => p.id === profileId) || PROFILES[0], [profileId]);
   const verdict = useMemo(() => computePilotKpis(generatePilotData(), PILOT).verdict, []);
   useLivingSurfaces();
+  usePrefetchScene();
 
   // Section headings settle into place once, when they first enter the viewport (motion allowed only).
   useEffect(() => {
