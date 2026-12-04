@@ -109,3 +109,6 @@ PR #9 et #10 fusionnées par la commande `gh pr merge` à la demande explicite d
 
 ## Cartographie 4 couches en matière (2026-12-04, Claude, DEC-039) — verrou libéré
 Branche couches-texture, créée depuis esthetique-gpt (PR #11 non fusionnée) : la PR vise esthetique-gpt, à fusionner après #11 (puis la recibler vers main). Réécrit : app/src/components/journey/IsometricDiagram.jsx ; styles `stk-*` dans app.css. Image de référence de l'utilisateur : locale, non versionnée. Revue : docs/tasks/DESIGN_06_COUCHES.md.
+
+## Carottage (2026-12-04, Claude, DEC-040) — verrou libéré
+Même branche couches-texture (PR #12) : la pile de blocs est remplacée par une carotte en quatre strates de matière, choisie par l'utilisateur. Modifiés : IsometricDiagram.jsx, styles `core-*` dans app.css (les `stk-*` sont retirés). Prochaine action : accord utilisateur pour fusionner #11 puis #12.

@@ -138,37 +138,39 @@ html{scrollbar-color:#2F4760 #0B151F}
 .iso-stage{position:relative;border-radius:20px;border:0;box-shadow:0 24px 64px #00000038;background:radial-gradient(ellipse 70% 60% at 40% 45%,#1b3b4a 0%,#0f2130 55%,#0b151f 100%);overflow:hidden}
 .iso-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 120%,#6ddccf14,transparent 60%)}
 .iso-svg{display:block;width:100%;height:auto}
-/* Glossy block stack (DEC-039): material lives in the SVG gradients; CSS carries edges, states and motion. */
-.stk-block{cursor:pointer;transition:transform .55s var(--ease),filter .35s}
-.stk-block.is-selected{transform:translate(14px,7px)}
-.iso-stage:has(.stk-block.is-selected) .stk-block:not(.is-selected){filter:saturate(.85) brightness(.9)}
-.stk-block:not(.is-selected):hover{filter:saturate(.95) brightness(1.02)}
-.stk-edge{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:1.2;stroke-linejoin:round}
-.stk-edge.is-back{stroke-opacity:.22}
-.stk-bevel{fill:none;stroke:#fff;stroke-opacity:.14;stroke-width:1}
-.stk-corner{stroke:#fff;stroke-opacity:.18;stroke-width:1}
-.stk-cap-edge{stroke:#FFF6DE;stroke-opacity:.7;stroke-width:1}
-.stk-plinth-rim{stroke:#6DDCCF;stroke-opacity:.28;stroke-width:1}
-.stk-tab{cursor:pointer;transition:filter .3s,opacity .3s}
-.iso-stage:has(.stk-tab.is-selected) .stk-tab:not(.is-selected){opacity:.62}
-.stk-tab:hover{filter:brightness(1.1)}
-.stk-tab-edge{stroke:#fff;stroke-opacity:.25;stroke-width:1}
-.stk-arrow{opacity:.85;transition:opacity .3s}
-.stk-tab.is-selected .stk-arrow{opacity:1}
-.stk-num{font:700 40px var(--display);fill:none;stroke:#F4FFFD;stroke-opacity:.7;stroke-width:1;letter-spacing:-.02em}
-.stk-tab.is-selected .stk-num{stroke-opacity:1}
-.stk-name{font:600 15px var(--ui);fill:#F4FFFD}
-.stk-tag{font:500 10px var(--mono);fill:#F4FFFD;fill-opacity:.75}
-.stk-chevron{fill:none;stroke:#0B151F;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
-.stk-tab:hover .stk-chevron,.stk-tab.is-selected .stk-chevron{transform:translateX(3px)}
-@media (max-width:639px){.stk-tag{display:none}.stk-name{font-size:23px;transform:translateY(9px)}.stk-num{font-size:44px}}
+/* Core sample (DEC-040): material lives in the SVG patterns and filters; CSS carries rims, states and motion. */
+.core-stratum{cursor:pointer;transition:transform .6s var(--ease),filter .35s}
+.core-stratum.is-selected{transform:translateX(-22px)}
+.iso-stage:has(.core-stratum.is-selected) .core-stratum:not(.is-selected){filter:saturate(.8) brightness(.82)}
+.core-stratum:not(.is-selected):hover{filter:brightness(1.08)}
+.core-rim{fill:none;stroke:#fff;stroke-opacity:.32;stroke-width:1}
+.core-ground-rim{stroke:#6DDCCF;stroke-opacity:.16;stroke-width:1}
+.core-hole-rim{stroke:#6DDCCF;stroke-opacity:.35;stroke-width:1.2}
+.core-hole-rim.is-back{stroke-opacity:.18}
+.core-pole{stroke:#E8CF9F;stroke-width:2;stroke-linecap:round}
+.core-banner{fill:#E8CF9F}
+.core-banner-text{font:600 13px var(--ui);fill:#2A2214;letter-spacing:.01em}
+.core-label{cursor:pointer;transition:opacity .3s}
+.core-label line{stroke:#A4B5C5;stroke-opacity:.45;stroke-dasharray:2 3}
+.core-label circle{fill:#A4B5C5}
+.iso-stage:has(.core-label.is-selected) .core-label:not(.is-selected){opacity:.55}
+.core-label.is-selected line{stroke:#6DDCCF;stroke-opacity:.9;stroke-dasharray:none}
+.core-label.is-selected circle{fill:#6DDCCF}
+.core-label:hover{opacity:1 !important}
+.core-num{font:700 34px var(--display);fill:none;stroke:#F0F6FC;stroke-opacity:.7;stroke-width:1}
+.core-label.is-selected .core-num{stroke:#6DDCCF;stroke-opacity:1}
+.core-name{font:600 16px var(--ui);fill:#F0F6FC}
+.core-tag{font:500 10px var(--mono);fill:#A4B5C5}
+@media (max-width:639px){.core-tag{display:none}.core-name{font-size:22px;transform:translateY(8px)}.core-num{font-size:40px}}
 @media (prefers-reduced-motion: no-preference){
-  .stk-enter{transition:transform .7s var(--ease),opacity .5s ease-out;transition-delay:calc(var(--i) * 110ms)}
-  .iso-stage[data-open="false"] .stk-enter{transform:translateY(-36px);opacity:0}
-  .stk-sweep rect{animation:stk-sweep 1.1s var(--ease) .25s both}
+  .core-rise{transition:transform 1.3s var(--ease) .1s}
+  .iso-stage[data-open="false"] .core-rise{transform:translateY(300px)}
+  .core-labels{transition:opacity .6s ease-out .9s}
+  .iso-stage[data-open="false"] .core-labels{opacity:0}
+  .core-sweep rect{animation:core-sweep 1.1s var(--ease) .3s both}
 }
-@media (prefers-reduced-motion: reduce){.stk-block,.stk-chevron{transition:none}.stk-block.is-selected{transform:none}}
-@keyframes stk-sweep{to{transform:translateX(380px)}}
+@media (prefers-reduced-motion: reduce){.core-stratum{transition:none}.core-stratum.is-selected{transform:none}}
+@keyframes core-sweep{to{transform:translateX(360px)}}
 .iso-inspector{display:grid;gap:20px}
 .iso-list{display:grid;gap:6px}
 .iso-option{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:transparent;transition:border-color .2s,background-color .2s}
