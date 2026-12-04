@@ -127,4 +127,6 @@ Branche audit-corrections-2 : palette Tailwind (studio-*, paper-*), cibles des c
 
 Branche audit-corrections-3 : variables CSS pour les nuances récurrentes (`--slate`, `--mist`, `--frost`, `--mint`, `--hover`, `--dim`, `--glint`, `--panel-2`, `--on-teal`), préchargement de la scène 3D quand un lien de l'atelier est survolé ou ciblé (`src/lib/usePrefetchScene.js`). Fusionnée (#19), audit suivant 18/20.
 
-Branche audit-corrections-4 : options de l'atelier à 24 px, variables de rôle et teintes d'état Tailwind. L'utilisateur juge le contrat visuel suffisant (2026-12-04). Prochaine action : accord utilisateur pour fusionner, puis contenu pour les recruteurs.
+Branche audit-corrections-4 : options de l'atelier à 24 px, variables de rôle et teintes d'état Tailwind. L'utilisateur juge le contrat visuel suffisant (2026-12-04). Fusionnée (#20), audit suivant 19/20.
+
+Branche audit-corrections-5 : palette `--v-*` de la couche DOM de l'atelier (`atelier3d.css`), valeurs inchangées. Prochaine action : accord utilisateur pour fusionner, puis contenu pour les recruteurs.
