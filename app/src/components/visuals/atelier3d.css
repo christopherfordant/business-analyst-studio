@@ -58,3 +58,5 @@
 @media (pointer:coarse){.live-criteria input[type=range]{min-height:44px}}
 .scene-label::before{content:"";position:absolute;inset:-6px -4px}
 .object-browser button{min-height:24px}
+/* Audit 4: the two scene options reach the 24 px target height (WCAG 2.5.8). */
+.lite-toggle,.motion-toggle{min-height:24px}

@@ -56,3 +56,12 @@ Vérifications : détecteur rendu sur les 5 pages, seules restent les alertes de
 | P3 module 3D de 883 ko (250 ko compressés) | Préchargement à l'intention : survol, focus ou toucher d'un lien vers l'atelier lance le téléchargement de la scène (`usePrefetchScene`). Vérifié : aucune requête au chargement de l'accueil, les deux modules partent au survol. three.js n'est pas allégé : le cœur du moteur de rendu fait l'essentiel du poids, et toucher au rendu exposerait les critères §13 |
 
 Vérifications : npm test sans échec ; Playwright 19/19 (1,6 min) ; build ; détecteur source sans alerte.
+
+## Quatrième audit (18/20) et ses corrections
+
+| Constat | Correction |
+|---|---|
+| P3 cibles : options « Vue légère » et « Réduire les mouvements » de l'atelier, étiquettes de 14 px | `min-height: 24px` (`atelier3d.css`) ; mesurées à 24 px après correction |
+| P3 couleurs ponctuelles | Huit variables de rôle (`--raise-2`, `--track`, `--verdict`, `--teal-3`, `--teal-4`, `--focus`, `--line-teal`, `--text-soft`) ; teintes d'état du simulateur dans `tailwind.config.js` (`studio-gain/loss/risk/note`, `paper-*` pour la variante claire), plus aucune couleur arbitraire dans le JSX. Restent 39 valeurs d'usage unique dans le CSS, dont les couleurs des illustrations (sculpture de l'accueil, bandeau de la carotte), gardées locales à dessein |
+
+Preuve au pixel : cas, pilotage, détail et simulateur de formules identiques (0 pixel), captures avant et après sur un serveur relancé pour la configuration Tailwind. Vérifications : npm test 24/24 ; Playwright 19/19 (1,4 min) ; build ; détecteur source sans alerte.

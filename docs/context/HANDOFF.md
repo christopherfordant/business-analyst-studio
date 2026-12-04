@@ -101,7 +101,9 @@ Branche design-vivant. Nouveaux fichiers : app/src/lib/useSlidingPill.js, app/sr
 ## Accueil + application (2026-12-04, Claude, DEC-036) — verrou libéré
 Choix utilisateur « Accueil + appli ». Branche accueil-appli. Nouveaux : app/src/lib/router.js (routes `#/`, `#/cas`, `#/atelier`, `#/pilotage`, `#/detail`, anciennes ancres redirigées), app/src/components/app/ (AppShell, Landing, Particles, pages/CasPage, app.css), app/public/previews/atelier-city.jpg (capture de la démo). Réécrits : App.jsx, IsometricDiagram.jsx ; restructurés : PilotageSection.jsx, DetailSection.jsx ; supprimés : RecitSection.jsx, scrollToSection.js. Tests Playwright adaptés aux routes, outils de capture de la scène pointés vers `#/atelier` (la requête `?towers=…` se place avant le hash). Revue : docs/tasks/DESIGN_03_ACCUEIL_APPLI.md. Note : dans une page en grille, un tableau large élargit la colonne ; règle `.page > *, .page-section > * { min-width: 0 }`. Fusionnée (#18), audit suivant 18/20.
 
-Branche audit-corrections-3 : variables CSS pour les nuances récurrentes (`--slate`, `--mist`, `--frost`, `--mint`, `--hover`, `--dim`, `--glint`, `--panel-2`, `--on-teal`), préchargement de la scène 3D quand un lien de l'atelier est survolé ou ciblé (`src/lib/usePrefetchScene.js`). Prochaine action : accord utilisateur pour fusionner.
+Branche audit-corrections-3 : variables CSS pour les nuances récurrentes (`--slate`, `--mist`, `--frost`, `--mint`, `--hover`, `--dim`, `--glint`, `--panel-2`, `--on-teal`), préchargement de la scène 3D quand un lien de l'atelier est survolé ou ciblé (`src/lib/usePrefetchScene.js`). Fusionnée (#19), audit suivant 18/20.
+
+Branche audit-corrections-4 : options de l'atelier à 24 px, variables de rôle et teintes d'état Tailwind. L'utilisateur juge le contrat visuel suffisant (2026-12-04). Prochaine action : accord utilisateur pour fusionner, puis contenu pour les recruteurs.
 
 ## En-têtes vivants (2026-12-04, Claude, DEC-037) — verrou libéré
 Branche header-vivant, créée depuis accueil-appli (PR #9 pas encore fusionnée) : la PR vise accueil-appli. Nouveau : app/src/components/app/Header.jsx (invite terminal, ligne d'état, capsule d'accueil, bord éclairé). Modifiés : AppShell.jsx, Landing.jsx, app.css, tests/journey.spec.js. Prochaine action : accord utilisateur pour fusionner #9 puis cette PR.
@@ -109,7 +111,9 @@ Branche header-vivant, créée depuis accueil-appli (PR #9 pas encore fusionnée
 ## Esthétique d'après ChatGPT q27 (2026-12-04, Claude, DEC-038) — verrou libéré
 PR #9 et #10 fusionnées par la commande `gh pr merge` à la demande explicite de l'utilisateur ; déploiement vérifié en ligne. Branche esthetique-gpt : revue artistique ChatGPT (planche de la démo publique) puis application. Nouveau : app/src/components/app/HeroSculpture.jsx (sculpture isométrique de l'accueil). Modifiés : Landing.jsx (hero éditorial, 4 chapitres), app.css, journey.css (surfaces, bordures, rythme, easing), PilotageSection.jsx (KPI-06 dominant, jauge, tracés animés), App.jsx (révélation des graphiques), router.js (indice de la page détail). Revue et écarts : docs/tasks/DESIGN_05_ESTHETIQUE.md. Note : le grain et le vignettage sont coupés sur la page de l'atelier pour ne pas fausser les mesures §13. Fusionnée (#18), audit suivant 18/20.
 
-Branche audit-corrections-3 : variables CSS pour les nuances récurrentes (`--slate`, `--mist`, `--frost`, `--mint`, `--hover`, `--dim`, `--glint`, `--panel-2`, `--on-teal`), préchargement de la scène 3D quand un lien de l'atelier est survolé ou ciblé (`src/lib/usePrefetchScene.js`). Prochaine action : accord utilisateur pour fusionner.
+Branche audit-corrections-3 : variables CSS pour les nuances récurrentes (`--slate`, `--mist`, `--frost`, `--mint`, `--hover`, `--dim`, `--glint`, `--panel-2`, `--on-teal`), préchargement de la scène 3D quand un lien de l'atelier est survolé ou ciblé (`src/lib/usePrefetchScene.js`). Fusionnée (#19), audit suivant 18/20.
+
+Branche audit-corrections-4 : options de l'atelier à 24 px, variables de rôle et teintes d'état Tailwind. L'utilisateur juge le contrat visuel suffisant (2026-12-04). Prochaine action : accord utilisateur pour fusionner, puis contenu pour les recruteurs.
 
 ## Cartographie 4 couches en matière (2026-12-04, Claude, DEC-039) — verrou libéré
 Branche couches-texture, créée depuis esthetique-gpt (PR #11 non fusionnée) : la PR vise esthetique-gpt, à fusionner après #11 (puis la recibler vers main). Réécrit : app/src/components/journey/IsometricDiagram.jsx ; styles `stk-*` dans app.css. Image de référence de l'utilisateur : locale, non versionnée. Revue : docs/tasks/DESIGN_06_COUCHES.md.
@@ -126,9 +130,13 @@ PR #11 puis #12 (reciblée vers main) fusionnées par `gh pr merge` à la demand
 ## Corrections de l'audit et Tailwind (2026-12-04, Claude, DEC-041) — verrou libéré
 Branche audit-corrections. Tailwind 3.4.17 compilé (app/tailwind.config.js, app/postcss.config.js, app/src/tailwind.css ; utilities seulement), class-check adapté. Corrections dans app.css, journey.css, atelier3d.css, sceneFactory.js (h4 → h3), SharedSimulator.jsx, ProcessFlowComparator.jsx, NavigationAndModals.jsx. Revue : docs/tasks/DESIGN_07_AUDIT.md. Fusionnée (#18), audit suivant 18/20.
 
-Branche audit-corrections-3 : variables CSS pour les nuances récurrentes (`--slate`, `--mist`, `--frost`, `--mint`, `--hover`, `--dim`, `--glint`, `--panel-2`, `--on-teal`), préchargement de la scène 3D quand un lien de l'atelier est survolé ou ciblé (`src/lib/usePrefetchScene.js`). Prochaine action : accord utilisateur pour fusionner.
+Branche audit-corrections-3 : variables CSS pour les nuances récurrentes (`--slate`, `--mist`, `--frost`, `--mint`, `--hover`, `--dim`, `--glint`, `--panel-2`, `--on-teal`), préchargement de la scène 3D quand un lien de l'atelier est survolé ou ciblé (`src/lib/usePrefetchScene.js`). Fusionnée (#19), audit suivant 18/20.
+
+Branche audit-corrections-4 : options de l'atelier à 24 px, variables de rôle et teintes d'état Tailwind. L'utilisateur juge le contrat visuel suffisant (2026-12-04). Prochaine action : accord utilisateur pour fusionner, puis contenu pour les recruteurs.
 
 ## Deuxième audit (2026-12-04, Claude) — verrou libéré
 Branche audit-corrections-2 : palette Tailwind (studio-*, paper-*), cibles des curseurs du simulateur, text-balance/pretty, class-check réparé. Relancer `npm run dev` après tout changement de tailwind.config.js. Fusionnée (#18), audit suivant 18/20.
 
-Branche audit-corrections-3 : variables CSS pour les nuances récurrentes (`--slate`, `--mist`, `--frost`, `--mint`, `--hover`, `--dim`, `--glint`, `--panel-2`, `--on-teal`), préchargement de la scène 3D quand un lien de l'atelier est survolé ou ciblé (`src/lib/usePrefetchScene.js`). Prochaine action : accord utilisateur pour fusionner.
+Branche audit-corrections-3 : variables CSS pour les nuances récurrentes (`--slate`, `--mist`, `--frost`, `--mint`, `--hover`, `--dim`, `--glint`, `--panel-2`, `--on-teal`), préchargement de la scène 3D quand un lien de l'atelier est survolé ou ciblé (`src/lib/usePrefetchScene.js`). Fusionnée (#19), audit suivant 18/20.
+
+Branche audit-corrections-4 : options de l'atelier à 24 px, variables de rôle et teintes d'état Tailwind. L'utilisateur juge le contrat visuel suffisant (2026-12-04). Prochaine action : accord utilisateur pour fusionner, puis contenu pour les recruteurs.
