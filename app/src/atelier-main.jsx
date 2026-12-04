@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "@/index.css";
+import "@/tailwind.css";
 import "@/components/journey/journey.css";
 import { Atelier } from "@/components/atelier/Atelier";
 import { getCase } from "@/data/cases";

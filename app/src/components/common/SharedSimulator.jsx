@@ -127,7 +127,7 @@ export function SharedSimulator({
         className={`my-6 p-4 rounded-2xl border flex items-start gap-3 ${
           isA
             ? "bg-[#FFF9EA] border-[#F2DEB0] text-[#7A5A18]"
-            : "bg-[#252216] border-[#5E481D] text-[#E5C16C]"
+            : "bg-[#252216] border-transparent text-[#E5C16C]"
         }`}
       >
         <AlertTriangle className="w-5 h-5 mt-0.5 shrink-0 text-[#C98A2C]" />
@@ -157,7 +157,7 @@ export function SharedSimulator({
               Variables d'entrée
             </span>
             <span
-              className={`text-[11px] ${
+              className={`text-xs ${
                 isA ? "text-[#758A80]" : "text-[#8BA2C1]"
               }`}
             >
@@ -244,10 +244,10 @@ export function SharedSimulator({
                 params.tauxRealisation === 0
                   ? isA
                     ? "bg-[#FFF4E5] border-[#F2C99D]"
-                    : "bg-[#2A1D15] border-[#5E361D]"
+                    : "bg-[#2A1D15] border-transparent"
                   : isA
                   ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                  : "bg-[#1B2B40] border-[#283E5C]"
+                  : "bg-[#1B2B40] border-transparent"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -259,10 +259,10 @@ export function SharedSimulator({
                     Taux de concrétisation / réallocation
                   </label>
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-bold ${
+                    className={`text-[11px] px-1.5 py-0.5 rounded font-mono font-bold ${
                       params.tauxRealisation === 0
-                        ? "bg-red-500/20 text-red-500"
-                        : "bg-emerald-500/20 text-emerald-500"
+                        ? "bg-red-500/20 text-rose-400"
+                        : "bg-emerald-500/20 text-emerald-400"
                     }`}
                   >
                     {params.tauxRealisation}%
@@ -288,7 +288,7 @@ export function SharedSimulator({
                 }
                 className="w-full accent-[#6DDCCF] cursor-pointer"
               />
-              <p className="text-[11px] mt-1.5 opacity-80 leading-snug">
+              <p className="text-xs mt-1.5 opacity-80 leading-snug">
                 {params.tauxRealisation === 0 ? (
                   <strong className="text-amber-500">
                     À 0% : Aucune heure n'est monétisée. Le net mensuel est égal
@@ -339,7 +339,7 @@ export function SharedSimulator({
               className={`p-4 rounded-2xl border min-w-0 transition-all ${
                 isA
                   ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                  : "bg-[#1B2B40] border-[#283E5C]"
+                  : "bg-[#1B2B40] border-transparent"
               }`}
             >
               <div
@@ -356,12 +356,12 @@ export function SharedSimulator({
                     ? isA
                       ? "text-[#123B32]"
                       : "text-[#6DDCCF]"
-                    : "text-red-500"
+                    : "text-rose-400"
                 }`}
               >
                 {formatNumber(heures, "h/mois", true)}
               </div>
-              <div className="text-[11px] opacity-75 mt-0.5">
+              <div className="text-xs opacity-75 mt-0.5">
                 Temps humain mensuel
               </div>
             </div>
@@ -371,7 +371,7 @@ export function SharedSimulator({
               className={`p-4 rounded-2xl border min-w-0 transition-all ${
                 isA
                   ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                  : "bg-[#1B2B40] border-[#283E5C]"
+                  : "bg-[#1B2B40] border-transparent"
               }`}
             >
               <div
@@ -388,12 +388,12 @@ export function SharedSimulator({
                     ? isA
                       ? "text-[#123B32]"
                       : "text-[#F0F6FC]"
-                    : "text-red-500"
+                    : "text-rose-400"
                 }`}
               >
                 {formatEUR(capaciteValorisee, true)}/mois
               </div>
-              <div className="text-[11px] opacity-75 mt-0.5">
+              <div className="text-xs opacity-75 mt-0.5">
                 Valeur théorique brute
               </div>
             </div>
@@ -404,10 +404,10 @@ export function SharedSimulator({
                 netMensuel >= 0
                   ? isA
                     ? "bg-[#F0F8E8] border-[#BDD876]"
-                    : "bg-[#15342E] border-[#256B5C]"
+                    : "bg-[#15342E] border-transparent"
                   : isA
                   ? "bg-[#FDF2F2] border-[#F5C2C2]"
-                  : "bg-[#2D1B1F] border-[#682B35]"
+                  : "bg-[#2D1B1F] border-transparent"
               }`}
             >
               <div
@@ -425,7 +425,7 @@ export function SharedSimulator({
               >
                 {formatEUR(netMensuel, true)}/mois
               </div>
-              <div className="text-[11px] opacity-75 mt-0.5">
+              <div className="text-xs opacity-75 mt-0.5">
                 Après coût récurrent
               </div>
             </div>
@@ -436,10 +436,10 @@ export function SharedSimulator({
                 cumul >= 0
                   ? isA
                     ? "bg-[#F0F8E8] border-[#BDD876]"
-                    : "bg-[#15342E] border-[#256B5C]"
+                    : "bg-[#15342E] border-transparent"
                   : isA
                   ? "bg-[#FDF2F2] border-[#F5C2C2]"
-                  : "bg-[#2D1B1F] border-[#682B35]"
+                  : "bg-[#2D1B1F] border-transparent"
               }`}
             >
               <div
@@ -457,7 +457,7 @@ export function SharedSimulator({
               >
                 {formatEUR(cumul, true)}
               </div>
-              <div className="text-[11px] opacity-75 mt-0.5">
+              <div className="text-xs opacity-75 mt-0.5">
                 Après invest. {formatEUR(params.investissement)}
               </div>
             </div>
@@ -468,7 +468,7 @@ export function SharedSimulator({
             className={`p-4 rounded-2xl border grid grid-cols-1 sm:grid-cols-2 gap-4 ${
               isA
                 ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                : "bg-[#1B2B40] border-[#283E5C]"
+                : "bg-[#1B2B40] border-transparent"
             }`}
           >
             <div>
@@ -480,14 +480,14 @@ export function SharedSimulator({
                 className={`text-2xl font-mono font-extrabold mt-1 ${
                   roiTheorique !== null && roiTheorique >= 0
                     ? "text-emerald-600"
-                    : "text-rose-500"
+                    : "text-rose-400"
                 }`}
               >
                 {roiTheorique !== null
                   ? formatPercent(roiTheorique, true)
                   : "Non défini (investissement = 0 €)"}
               </div>
-              <p className="text-[11px] opacity-75 mt-0.5">
+              <p className="text-xs opacity-75 mt-0.5">
                 Formule : 100 × (Cumul / Investissement)
               </p>
             </div>
@@ -510,7 +510,7 @@ export function SharedSimulator({
                   ? `${Math.round(delai * 10) / 10} mois`
                   : "Non défini (gain net mensuel ≤ 0 €)"}
               </div>
-              <p className="text-[11px] opacity-75 mt-0.5">
+              <p className="text-xs opacity-75 mt-0.5">
                 Formule : Investissement / NetMensuel (si &gt; 0)
               </p>
             </div>
@@ -521,7 +521,7 @@ export function SharedSimulator({
             className={`p-4 rounded-2xl border transition-colors ${
               isA
                 ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                : "bg-[#1B2B40] border-[#283E5C]"
+                : "bg-[#1B2B40] border-transparent"
             }`}
           >
             <div className="flex items-center justify-between mb-3">
@@ -531,7 +531,7 @@ export function SharedSimulator({
                   Trajectoire financière cumulée (€)
                 </span>
               </div>
-              <span className="text-[10px] font-mono opacity-80">
+              <span className="text-[11px] font-mono opacity-80">
                 0 à {params.horizon} mois
               </span>
             </div>
@@ -667,10 +667,10 @@ export function SharedSimulator({
 
             {/* Lecture textuelle accessible synchronisée */}
             <div
-              className={`mt-2 p-2.5 rounded-xl border text-[11px] leading-relaxed font-mono ${
+              className={`mt-2 p-2.5 rounded-xl border text-xs leading-relaxed font-mono ${
                 isA
                   ? "bg-[#FAF8F2] border-[#DDD8C7] text-[#4B6358]"
-                  : "bg-[#152438] border-[#283E5C] text-[#8BA2C1]"
+                  : "bg-transparent border-transparent px-0 text-[#8BA2C1]"
               }`}
             >
               <strong>Synthèse de la projection :</strong> Investissement initial
@@ -694,7 +694,7 @@ export function SharedSimulator({
             className={`p-4 rounded-2xl border ${
               isA
                 ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                : "bg-[#152438] border-[#283E5C]"
+                : "bg-[#152438] border-transparent"
             }`}
           >
             <div className="flex items-center justify-between mb-2">
@@ -703,7 +703,7 @@ export function SharedSimulator({
                 <span>Règles de calcul & formules explicites</span>
               </span>
               <span
-                className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
+                className={`text-[11px] px-2 py-0.5 rounded-full font-mono ${
                   profile.id === "expert"
                     ? "bg-[#6DDCCF]/20 text-[#6DDCCF] font-bold"
                     : "opacity-70"
@@ -716,7 +716,7 @@ export function SharedSimulator({
             <div className="space-y-2 text-xs font-mono opacity-90 leading-relaxed">
               <div className="p-2 rounded bg-black/5 dark:bg-black/20">
                 <code>heures = volume × (tempsInitial - tempsCible) / 60</code>
-                <div className="text-[11px] mt-0.5 opacity-70">
+                <div className="text-xs mt-0.5 opacity-70">
                   = {params.volume} × ({params.tempsInitial} - {params.tempsCible}) / 60 ={" "}
                   <strong>{heures.toFixed(2)} h/mois</strong>
                 </div>
@@ -727,7 +727,7 @@ export function SharedSimulator({
                   netMensuel = (heures × coûtHoraire) × (taux / 100) -
                   coûtRécurrent
                 </code>
-                <div className="text-[11px] mt-0.5 opacity-70">
+                <div className="text-xs mt-0.5 opacity-70">
                   = ({heures.toFixed(1)} × {params.coutHoraire} €) × (
                   {params.tauxRealisation}/100) - {params.coutRecurrent} € ={" "}
                   <strong>{netMensuel.toFixed(2)} €/mois</strong>
@@ -736,7 +736,7 @@ export function SharedSimulator({
 
               <div className="p-2 rounded bg-black/5 dark:bg-black/20">
                 <code>cumul = netMensuel × horizon - investissement</code>
-                <div className="text-[11px] mt-0.5 opacity-70">
+                <div className="text-xs mt-0.5 opacity-70">
                   = {netMensuel.toFixed(2)} € × {params.horizon} -{" "}
                   {params.investissement} € ={" "}
                   <strong>{cumul.toFixed(2)} €</strong>
@@ -765,7 +765,7 @@ function SliderField({
       className={`p-3 rounded-2xl border transition-colors ${
         isA
           ? "bg-[#FAF8F2] border-[#DDD8C7]"
-          : "bg-[#1B2B40] border-[#283E5C]"
+          : "bg-[#1B2B40] border-transparent"
       }`}
     >
       <div className="flex items-center justify-between mb-1">
@@ -794,7 +794,7 @@ function SliderField({
         className="w-full accent-[#6DDCCF] cursor-pointer"
       />
       {help && (
-        <p className="text-[10px] mt-1 opacity-65 leading-tight">{help}</p>
+        <p className="text-xs mt-1 opacity-80 leading-snug">{help}</p>
       )}
     </div>
   );
