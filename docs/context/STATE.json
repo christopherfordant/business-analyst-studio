@@ -5,9 +5,9 @@
     "status": "in_progress",
     "owner": null,
     "lock": null,
-    "last_checkpoint": "QA-GATE",
+    "last_checkpoint": "PORTFOLIO-02-SYNTHESE",
     "next_task": "TASK-007",
-    "next_action": "Fusionner la PR de la passerelle de vérification (qa-gate) après accord utilisateur. Vérifier désormais avec node tools/gate.mjs quick|full (docs/tasks/QA_GATE.md).",
+    "next_action": "Fusionner la PR de la synthèse (synthese-livraison) après accord utilisateur ; vérifier le déploiement avec node tools/gate.mjs deploy.",
     "next_phase_authorized": true,
     "updated": "2026-12-04",
     "completed_checkpoints": [
@@ -55,7 +55,8 @@
         "DESIGN-07-AUDIT",
         "PORTFOLIO-02-RECETTE",
         "PORTFOLIO-02-DEPLOIEMENT",
-        "QA-GATE"
+        "QA-GATE",
+        "PORTFOLIO-02-SYNTHESE"
     ],
     "verification_report": "docs/tasks/ATELIER_3D_01.md",
     "external_task": {

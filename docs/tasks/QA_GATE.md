@@ -6,7 +6,7 @@ Date : 2026-12-04. Demande utilisateur : « fais tes tests proprement et profess
 
 | Commande | Effet |
 |---|---|
-| `node tools/gate.mjs quick` | unit, build, classes, links, json, detect, hygiene (≈ 40 s) |
+| `node tools/gate.mjs quick` | unit, build, classes, links, json, pdf, detect, hygiene (≈ 40 s) |
 | `node tools/gate.mjs full` | quick + e2e Playwright (≈ 2,5 min) |
 | `node tools/gate.mjs <contrôle>...` | contrôles choisis, dans l'ordre donné |
 | `node tools/gate.mjs shots <tag> [route...]` | captures déterministes (mouvement réduit, animations coupées, canevas 3D masqué), 1440 et 390 px, dans `.qa/shots/<tag>/` |
@@ -26,6 +26,7 @@ Sortie console : une ligne par contrôle (`PASS`, `WARN`, `FAIL`), le chiffre ut
 | classes | aucune classe sans règle CSS hors de la référence | — |
 | links | aucun lien relatif ni ancre cassés dans README.md et docs/ (ancres calculées comme GitHub) | — |
 | json | STATE.json, MANIFEST.json, package.json analysables | — |
+| pdf | synthèse PDF de 2 pages, pas plus ancienne que sa source HTML | — |
 | detect | détecteur impeccable : 0 alerte dans le code | détecteur absent ou sortie illisible |
 | hygiene | ni fichier temporaire (`_*.mjs`, `_*.md`…), ni preuve suivie modifiée | l'un ou l'autre |
 | deploy | dernier déploiement réussi et égal à origin/main | déploiement en cours |
@@ -61,6 +62,7 @@ Les preuves suivies par git que les tests réécrivent (captures de la scène) s
 | STATE.json corrompu | json FAIL | `2/3 valides`, fichier nommé |
 | Fichiers temporaires `.test.js`, `.jsx`, `.md` | hygiene WARN | détectés après correction du motif (le premier essai ne voyait que `.js`) |
 | Contrôle inconnu | code 2 | code 2 |
+| Synthèse HTML modifiée après le PDF ; PDF à 3 pages | pdf FAIL | « périmé » avec la commande à lancer ; 3 pages détectées lors de l'ajout de la section 7 (2026-12-05) |
 | Deux passages simultanés ; verrou périmé | second refusé ; verrou repris | code 3 ; reprise et retrait du verrou |
 | Deux séries de captures du même code | bruit faible | 0 à 34 px avec tolérance 1 % ; 163 131 px sans tolérance (lissage invisible de l'atelier) |
 

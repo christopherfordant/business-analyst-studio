@@ -3,7 +3,7 @@
 // Chaque contrôle écrit son journal complet dans .qa/runs/<horodatage>-<profil>/<contrôle>.log ;
 // la console ne montre qu'une ligne par contrôle. Le détail se lit dans le fichier, au besoin.
 //
-//   node tools/gate.mjs quick           unit, build, classes, links, json, detect, hygiene
+//   node tools/gate.mjs quick           unit, build, classes, links, json, pdf, detect, hygiene
 //   node tools/gate.mjs full            quick + e2e (Playwright)
 //   node tools/gate.mjs <contrôle>...   contrôles choisis, dans l'ordre donné
 //   node tools/gate.mjs shots <tag> [route...]   captures pleine page (mouvement réduit) dans .qa/shots/<tag>/
@@ -125,6 +125,18 @@ const CHECKS = {
     return { status: issues.length ? 'warn' : 'pass', metric: `${st.length} changement(s) en cours, ${issues.length} à vérifier`, detail: issues.join('\n'), log: st.join('\n') || 'arbre propre', ms: Date.now() - t };
   },
 };
+// La synthèse PDF est le premier livrable lu par un recruteur : 2 pages, et pas plus ancienne que sa source HTML.
+CHECKS.pdf = () => {
+  const t = Date.now();
+  const html = path.join(ROOT, 'docs', 'cas-sinistres', 'synthese-ba.html'), pdf = html.replace(/\.html$/, '.pdf');
+  if (!fs.existsSync(pdf)) return { status: 'fail', metric: 'synthese-ba.pdf absent', log: pdf, ms: 0 };
+  const pages = (fs.readFileSync(pdf, 'latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+  // Date de dernière modification selon git si le fichier est propre, sinon selon le disque.
+  const when = f => { const dirty = git('status', '--porcelain', '--', f); const c = dirty ? '' : git('log', '-1', '--format=%ct', '--', f); return c ? Number(c) * 1000 : fs.statSync(f).mtimeMs; };
+  const stale = when(pdf) + 1000 < when(html);
+  const issues = [pages !== 2 && `${pages} page(s) au lieu de 2`, stale && 'PDF plus ancien que synthese-ba.html : relancer node tools/synthese-pdf.mjs dans app/'].filter(Boolean);
+  return { status: issues.length ? 'fail' : 'pass', metric: `${pages} page(s)${stale ? ', périmé' : ', à jour'}`, detail: issues.join('\n'), log: issues.join('\n') || 'ok', ms: Date.now() - t };
+};
 CHECKS.deploy = () => {
   const t = Date.now();
   const r = run('gh', ['run', 'list', '--limit', '1', '--json', 'conclusion,status,displayTitle,headSha']);
@@ -139,7 +151,7 @@ function walkMd(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walkMd(path.join(dir, e.name)) : e.name.endsWith('.md') ? [path.join(dir, e.name)] : []);
 }
 
-const PROFILES = { quick: ['unit', 'build', 'classes', 'links', 'json', 'detect', 'hygiene'] };
+const PROFILES = { quick: ['unit', 'build', 'classes', 'links', 'json', 'pdf', 'detect', 'hygiene'] };
 PROFILES.full = [...PROFILES.quick.slice(0, -1), 'e2e', 'hygiene'];
 
 // ---------- exécution ----------
