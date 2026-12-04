@@ -65,3 +65,11 @@ Vérifications : npm test sans échec ; Playwright 19/19 (1,6 min) ; build ; dé
 | P3 couleurs ponctuelles | Huit variables de rôle (`--raise-2`, `--track`, `--verdict`, `--teal-3`, `--teal-4`, `--focus`, `--line-teal`, `--text-soft`) ; teintes d'état du simulateur dans `tailwind.config.js` (`studio-gain/loss/risk/note`, `paper-*` pour la variante claire), plus aucune couleur arbitraire dans le JSX. Restent 39 valeurs d'usage unique dans le CSS, dont les couleurs des illustrations (sculpture de l'accueil, bandeau de la carotte), gardées locales à dessein |
 
 Preuve au pixel : cas, pilotage, détail et simulateur de formules identiques (0 pixel), captures avant et après sur un serveur relancé pour la configuration Tailwind. Vérifications : npm test 24/24 ; Playwright 19/19 (1,4 min) ; build ; détecteur source sans alerte.
+
+## Cinquième audit (19/20) et sa correction
+
+| Constat | Correction |
+|---|---|
+| P3 couleurs en dur de la couche DOM de l'atelier (`atelier3d.css`, 70 valeurs, 59 nuances) | Palette déclarée une seule fois en tête du fichier (`--v-bg-*`, `--v-rule-*`, `--v-grey-*`, `--v-teal-*`, `--v-warm-*`, plus `--v-line`, `--v-muted`, `--v-text`), valeurs inchangées ; plus aucune couleur en dur dans les règles. Déclarée sur `:root` car l'atelier tourne aussi seul (`/atelier/`) |
+
+Valeurs gardées exactes : regrouper les 23 gris voisins changerait des pixels, et les teintes des séries doivent rester celles de la scène 3D. Preuve au pixel : atelier à 1440 et 390 px, canevas masqué, écart égal au bruit (5 et 8 pixels contre 1 et 8 entre deux captures identiques). Vérifications : npm test 24/24 ; Playwright 19/19 (1,4 min) ; build ; détecteur source sans alerte.
