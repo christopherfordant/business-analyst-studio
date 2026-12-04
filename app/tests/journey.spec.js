@@ -42,7 +42,7 @@ test('detail: recommendation, option scores, BPMN switch and traceability links'
   await expect(img).toHaveAttribute('src', /as-is/);
   await expect(page.getByTestId('bpmn-as-is')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('traceability-table').locator('tbody tr')).toHaveCount(10);
-  await expect(page.getByTestId('case-documents').locator('a')).toHaveCount(6);
+  await expect(page.getByTestId('case-documents').locator('a')).toHaveCount(9);
   await page.getByTestId('trace-US-10').getByRole('button').click();
   await expect(page).toHaveURL(/#\/atelier$/);
   // Software GPU: the 3D scene waking up takes one ~10 s frame (DEC-035).

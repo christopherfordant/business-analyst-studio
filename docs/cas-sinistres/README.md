@@ -18,7 +18,8 @@
 | 4. Mesurer | [indicateurs.md](indicateurs.md) | 7 indicateurs avec formule, source et cible ; seuils de rentabilité |
 | 5. Cadrer l'IA | [ia-et-donnees.md](ia-et-donnees.md) | Quelle technique à quelle étape (règles d'abord), métriques et seuils d'acceptation, contrôle humain, conformité |
 | 6. Recommander | [recommandation.md](recommandation.md) | Options comparées avec critères éliminatoires, pilote, conditions de décision, conduite du changement |
-| 7. Piloter | [donnees/](donnees/README.md) | Modèle de données, dictionnaire, 3 requêtes SQL commentées et décision de fin de pilote calculée sur des données fictives |
+| 7. Recetter | [recette.md](recette.md) | 31 cas de test tracés aux critères d'acceptation, jeux de données aux valeurs limites, anomalies qualifiées, critères de sortie, procès-verbal |
+| 8. Piloter | [donnees/](donnees/README.md) | Modèle de données, dictionnaire, 3 requêtes SQL commentées et décision de fin de pilote calculée sur des données fictives |
 
 Le simulateur de l'application reprend les hypothèses du cas : modifier le taux de concrétisation dans la démo montre en direct le passage de la perte au gain.
 

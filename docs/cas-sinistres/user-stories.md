@@ -26,6 +26,7 @@ Priorités MoSCoW : **M** doit être livré pour le pilote, **S** devrait l'êtr
 - **Étant donné** un contrat habitation actif, **quand** je choisis « dégât des eaux », **alors** le formulaire affiche la liste des pièces attendues pour ce type (RG-01).
 - **Étant donné** une déclaration sans date de sinistre, **quand** je valide, **alors** l'envoi est refusé et le champ manquant est signalé par un texte, pas seulement par une couleur.
 - **Étant donné** une déclaration envoyée, **quand** l'envoi réussit, **alors** je reçois un numéro de dossier et un accusé de réception par e-mail.
+- *Ajouté après la recette ([AN-02](recette.md#5-anomalies)) :* **étant donné** le formulaire de déclaration, **quand** je valide, **alors** la question « Y a-t-il une personne blessée ? » doit avoir une réponse ; « oui » oriente le dossier vers le circuit existant (RG-06).
 
 ### US-02 Pré-remplir le dossier
 
