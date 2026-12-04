@@ -5,9 +5,9 @@
     "status": "in_progress",
     "owner": null,
     "lock": null,
-    "last_checkpoint": "DESIGN-05-ESTHETIQUE",
+    "last_checkpoint": "DESIGN-06-COUCHES",
     "next_task": "TASK-007",
-    "next_action": "PR esthétique (branche esthetique-gpt, DEC-038) en attente de l'accord utilisateur pour fusion ; après fusion, vérifier le déploiement.",
+    "next_action": "Fusionner la PR #11 (esthétique, DEC-038) puis la PR de la cartographie (couches-texture, DEC-039) après accord utilisateur ; vérifier le déploiement.",
     "next_phase_authorized": true,
     "updated": "2026-12-04",
     "completed_checkpoints": [
@@ -49,7 +49,8 @@
         "DESIGN-03-ACCUEIL-APPLI",
         "DESIGN-04-EN-TETES",
         "DESIGN-03-04-MERGED",
-        "DESIGN-05-ESTHETIQUE"
+        "DESIGN-05-ESTHETIQUE",
+        "DESIGN-06-COUCHES"
     ],
     "verification_report": "docs/tasks/ATELIER_3D_01.md",
     "external_task": {

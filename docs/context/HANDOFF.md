@@ -106,3 +106,6 @@ Branche header-vivant, créée depuis accueil-appli (PR #9 pas encore fusionnée
 
 ## Esthétique d'après ChatGPT q27 (2026-12-04, Claude, DEC-038) — verrou libéré
 PR #9 et #10 fusionnées par la commande `gh pr merge` à la demande explicite de l'utilisateur ; déploiement vérifié en ligne. Branche esthetique-gpt : revue artistique ChatGPT (planche de la démo publique) puis application. Nouveau : app/src/components/app/HeroSculpture.jsx (sculpture isométrique de l'accueil). Modifiés : Landing.jsx (hero éditorial, 4 chapitres), app.css, journey.css (surfaces, bordures, rythme, easing), PilotageSection.jsx (KPI-06 dominant, jauge, tracés animés), App.jsx (révélation des graphiques), router.js (indice de la page détail). Revue et écarts : docs/tasks/DESIGN_05_ESTHETIQUE.md. Note : le grain et le vignettage sont coupés sur la page de l'atelier pour ne pas fausser les mesures §13. Prochaine action : accord utilisateur pour fusionner.
+
+## Cartographie 4 couches en matière (2026-12-04, Claude, DEC-039) — verrou libéré
+Branche couches-texture, créée depuis esthetique-gpt (PR #11 non fusionnée) : la PR vise esthetique-gpt, à fusionner après #11 (puis la recibler vers main). Réécrit : app/src/components/journey/IsometricDiagram.jsx ; styles `stk-*` dans app.css. Image de référence de l'utilisateur : locale, non versionnée. Revue : docs/tasks/DESIGN_06_COUCHES.md.
