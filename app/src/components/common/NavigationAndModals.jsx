@@ -33,26 +33,26 @@ export function AboutDialog({ isOpen, onClose }) {
   const repo = "https://github.com/christopherfordant/business-analyst-studio";
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent data-testid="modal-about-dialog" className="max-w-xl p-6 rounded-2xl shadow-2xl border bg-[#152438] border-[#283E5C] text-[#F0F6FC]">
+      <DialogContent data-testid="modal-about-dialog" className="max-w-xl p-6 rounded-2xl shadow-2xl border bg-studio-panel border-studio-line text-studio-ink">
         <DialogHeader>
-          <DialogTitle className="text-xl font-bold font-serif text-[#F0F6FC]">À propos de ce portfolio</DialogTitle>
-          <DialogDescription className="text-sm mt-2 leading-relaxed text-[#8BA2C1]">
+          <DialogTitle className="text-xl font-bold font-serif text-studio-ink">À propos de ce portfolio</DialogTitle>
+          <DialogDescription className="text-sm mt-2 leading-relaxed text-studio-slate">
             Un cas de business analyst traité de bout en bout, sur un assureur fictif.
           </DialogDescription>
         </DialogHeader>
-        <ol className="space-y-3 my-2 text-sm text-[#8BA2C1] list-decimal pl-5">
-          <li><strong className="text-[#F0F6FC]">Le cas</strong> : le problème, la démarche et la comparaison des processus AS-IS et TO-BE.</li>
-          <li><strong className="text-[#F0F6FC]">L'atelier</strong> : le simulateur 3D. Il applique les mêmes formules à chaque hypothèse que vous modifiez. C'est un composant réutilisable, alimenté par un contrat de données ; il existe aussi seul, à l'adresse /atelier/.</li>
-          <li><strong className="text-[#F0F6FC]">Le pilotage</strong> : six mois de pilote simulé, les indicateurs mesurés et la décision calculée, avec les mêmes définitions que les requêtes SQL.</li>
-          <li><strong className="text-[#F0F6FC]">Le détail</strong> : la recommandation, les options comparées, le BPMN et la matrice de traçabilité.</li>
+        <ol className="space-y-3 my-2 text-sm text-studio-slate list-decimal pl-5">
+          <li><strong className="text-studio-ink">Le cas</strong> : le problème, la démarche et la comparaison des processus AS-IS et TO-BE.</li>
+          <li><strong className="text-studio-ink">L'atelier</strong> : le simulateur 3D. Il applique les mêmes formules à chaque hypothèse que vous modifiez. C'est un composant réutilisable, alimenté par un contrat de données ; il existe aussi seul, à l'adresse /atelier/.</li>
+          <li><strong className="text-studio-ink">Le pilotage</strong> : six mois de pilote simulé, les indicateurs mesurés et la décision calculée, avec les mêmes définitions que les requêtes SQL.</li>
+          <li><strong className="text-studio-ink">Le détail</strong> : la recommandation, les options comparées, le BPMN et la matrice de traçabilité.</li>
         </ol>
-        <p className="p-3 rounded-lg border text-xs flex items-start gap-2 bg-[#1B2B40] border-[#283E5C] text-[#E8CF9F]">
+        <p className="p-3 rounded-lg border text-xs flex items-start gap-2 bg-studio-raise border-studio-line text-studio-gold">
           <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
           <span>Toutes les données sont fictives. La capacité libérée n'est pas une économie encaissée tant qu'elle n'est pas réaffectée.</span>
         </p>
         <div className="flex flex-wrap items-center justify-between gap-3 mt-4">
           <a href={repo} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold underline">Code et documents sur GitHub<span className="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
-          <Button data-testid="modal-about-close" onClick={onClose} className="text-xs px-4 py-2 rounded-lg font-medium bg-[#6DDCCF] text-[#101B2A] hover:bg-[#8EE6DB]">
+          <Button data-testid="modal-about-close" onClick={onClose} className="text-xs px-4 py-2 rounded-lg font-medium bg-studio-teal text-studio-page hover:bg-studio-teal-2">
             Fermer
           </Button>
         </div>
@@ -75,14 +75,14 @@ export function ProfileSelector({ profile, setProfile, isA }) {
       data-testid="profile-selector-group"
       className={`p-2 rounded-2xl border transition-colors ${
         isA
-          ? "bg-[#152438] border-[#283E5C]"
-          : "bg-[#152438] border-[#283E5C]"
+          ? "bg-studio-panel border-studio-line"
+          : "bg-studio-panel border-studio-line"
       }`}
     >
       <div className="flex items-center justify-between px-2 pb-1.5 mb-1 border-b border-inherit">
         <span
           className={`text-[11px] font-mono uppercase tracking-wider font-semibold ${
-            isA ? "text-[#8BA2C1]" : "text-[#8BA2C1]"
+            isA ? "text-studio-slate" : "text-studio-slate"
           }`}
         >
           Perspective de lecture
@@ -90,8 +90,8 @@ export function ProfileSelector({ profile, setProfile, isA }) {
         <span
           className={`text-[11px] px-2 py-0.5 rounded-full ${
             isA
-              ? "bg-[#1B2B40] text-[#F0F6FC]"
-              : "bg-[#1B2B40] text-[#6DDCCF]"
+              ? "bg-studio-raise text-studio-ink"
+              : "bg-studio-raise text-studio-teal"
           }`}
         >
           3 modes actifs
@@ -110,11 +110,11 @@ export function ProfileSelector({ profile, setProfile, isA }) {
               className={`text-left p-2.5 rounded-xl transition-all ${
                 isSelected
                   ? isA
-                    ? "bg-[#6DDCCF] text-[#101B2A] shadow-md ring-1 ring-[#6DDCCF]"
-                    : "bg-[#6DDCCF] text-[#101B2A] shadow-md font-semibold"
+                    ? "bg-studio-teal text-studio-page shadow-md ring-1 ring-studio-teal"
+                    : "bg-studio-teal text-studio-page shadow-md font-semibold"
                   : isA
-                  ? "hover:bg-[#1B2B40]/60 text-[#F0F6FC]"
-                  : "hover:bg-[#1B2B40] text-[#F0F6FC]"
+                  ? "hover:bg-studio-raise/60 text-studio-ink"
+                  : "hover:bg-studio-raise text-studio-ink"
               }`}
             >
               <div className="text-xs font-bold leading-tight">{p.label}</div>
@@ -122,11 +122,11 @@ export function ProfileSelector({ profile, setProfile, isA }) {
                 className={`text-[11px] mt-0.5 truncate ${
                   isSelected
                     ? isA
-                      ? "text-[#6DDCCF]"
-                      : "text-[#101B2A]/80 font-medium"
+                      ? "text-studio-teal"
+                      : "text-studio-page/80 font-medium"
                     : isA
-                    ? "text-[#8BA2C1]"
-                    : "text-[#8BA2C1]"
+                    ? "text-studio-slate"
+                    : "text-studio-slate"
                 }`}
               >
                 {p.subtitle}

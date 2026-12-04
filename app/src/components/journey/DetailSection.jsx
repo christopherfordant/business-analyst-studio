@@ -67,7 +67,7 @@ export function DetailSection({ caseData }) {
         {/* Options */}
         <div className="page-section">
           <Heading icon={Scale} id="detail-options">Options comparées</Heading>
-          <p className="text-sm text-[#8BA2C1] max-w-3xl">
+          <p className="text-sm text-studio-slate max-w-3xl">
             Deux critères sont éliminatoires : {KNOCKOUTS.map(k => `${k.id}, ${k.label.toLowerCase()}`).join(" ; ")}.
             Les autres sont notés de 1 à 5 et pondérés. Le pilote reste premier quand on déplace 10 points de pondération entre deux critères, avec 2 points d'avance dans le pire cas.
           </p>
@@ -95,7 +95,7 @@ export function DetailSection({ caseData }) {
                   {OPTIONS.map(o => (
                     <td key={o.id} className={`font-mono ${o.recommended ? "is-recommended" : ""}`} data-testid={`option-score-${o.id}`}>
                       {o.failed ? <span><s>{optionScore(o)}</s> écartée ({o.failed})</span> : optionScore(o)}
-                      {!o.failed && optionScore(o) === best && <span className="block text-[11px] font-sans font-semibold text-[#F0F6FC]">recommandée</span>}
+                      {!o.failed && optionScore(o) === best && <span className="block text-[11px] font-sans font-semibold text-studio-ink">recommandée</span>}
                     </td>
                   ))}
                 </tr>
@@ -130,7 +130,7 @@ export function DetailSection({ caseData }) {
         {/* Traceability */}
         <div className="page-section">
           <Heading icon={ListChecks} id="detail-traceability">Matrice de traçabilité</Heading>
-          <p className="text-sm text-[#8BA2C1] max-w-3xl">Chaque besoin mène à une user story, à l'indicateur qui la mesure et à l'endroit de la démo qui la montre.</p>
+          <p className="text-sm text-studio-slate max-w-3xl">Chaque besoin mène à une user story, à l'indicateur qui la mesure et à l'endroit de la démo qui la montre.</p>
           <div className="journey-table-wrap">
             <table className="journey-table is-wide" data-testid="traceability-table">
               <caption className="sr-only">Traçabilité besoin, user story, indicateur, écran</caption>
@@ -143,7 +143,7 @@ export function DetailSection({ caseData }) {
                     <td><span className="code">{r.need}</span>{IRRITANTS[r.need]}</td>
                     <th scope="row" className="font-medium"><span className="code">{r.story}</span>{r.title}</th>
                     <td className="font-mono">{r.priority}</td>
-                    <td>{r.kpis.length ? r.kpis.map(k => <span key={k} className="block"><span className="code">{k}</span>{KPIS[k]}</span>) : <span className="text-[#8BA2C1]">Garde-fou, sans indicateur de gain</span>}</td>
+                    <td>{r.kpis.length ? r.kpis.map(k => <span key={k} className="block"><span className="code">{k}</span>{KPIS[k]}</span>) : <span className="text-studio-slate">Garde-fou, sans indicateur de gain</span>}</td>
                     <td>
                       <button type="button" onClick={() => goTo(r.screen.anchor)} className="trace-link focus-ring">
                         {r.screen.label}{r.screen.step ? `, étape ${r.screen.step}` : ""}

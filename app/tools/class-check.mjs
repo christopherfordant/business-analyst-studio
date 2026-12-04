@@ -4,8 +4,12 @@
 // Usage: node tools/class-check.mjs src/App.jsx src/components/journey/*.jsx
 import fs from 'node:fs';
 import path from 'node:path';
-const css = ['src/index.css', ...fs.readdirSync('src', { recursive: true }).filter(f => f.endsWith('.css')).map(f => path.join('src', f))]
-  .map(f => fs.readFileSync(f, 'utf8')).join('\n');
+import postcss from 'postcss';
+import tailwindcss from 'tailwindcss';
+import config from '../tailwind.config.js';
+const compiled = (await postcss([tailwindcss(config)]).process('@tailwind utilities;', { from: undefined })).css;
+const css = [...['src/index.css', ...fs.readdirSync('src', { recursive: true }).filter(f => f.endsWith('.css')).map(f => path.join('src', f))]
+  .map(f => fs.readFileSync(f, 'utf8')), compiled].join('\n');
 const escape = t => t.replace(/([:\[\]#\/.%()!,])/g, '\\$1');
 let missing = 0;
 for (const file of process.argv.slice(2)) {

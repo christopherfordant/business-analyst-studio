@@ -73,8 +73,8 @@ export function SharedSimulator({
       data-testid="shared-simulation-container"
       className={`rounded-3xl border transition-colors ${
         isA
-          ? "bg-[#FAF8F2] border-[#DDD8C7] text-[#123B32]"
-          : "bg-[#152438] border-[#283E5C] text-[#F0F6FC]"
+          ? "bg-paper-bg border-paper-line text-studio-deep"
+          : "bg-studio-panel border-studio-line text-studio-ink"
       } p-5 sm:p-8`}
     >
       {/* Simulation Header & Imperative Warning */}
@@ -84,21 +84,21 @@ export function SharedSimulator({
             <span
               className={`text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full font-bold ${
                 isA
-                  ? "bg-[#123B32] text-[#D1E894]"
-                  : "bg-[#6DDCCF] text-[#101B2A]"
+                  ? "bg-studio-deep text-paper-lime"
+                  : "bg-studio-teal text-studio-page"
               }`}
             >
               Moteur Paramétrique
             </span>
             <span
-              className={`text-xs ${isA ? "text-[#4B6358]" : "text-[#8BA2C1]"}`}
+              className={`text-xs ${isA ? "text-paper-ink" : "text-studio-slate"}`}
             >
               Mêmes formules que la scène 3D ci-dessus
             </span>
           </div>
           <h3
-            className={`text-xl sm:text-2xl font-bold mt-1 ${
-              isA ? "font-serif text-[#123B32]" : "font-sans text-[#F0F6FC]"
+            className={`text-xl sm:text-2xl font-bold mt-1 text-balance ${
+              isA ? "font-serif text-studio-deep" : "font-sans text-studio-ink"
             }`}
           >
             Modèle d'impact & retour sur investissement
@@ -111,8 +111,8 @@ export function SharedSimulator({
           onClick={onReset}
           className={`self-start md:self-auto flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
             isA
-              ? "bg-[#F4F2EA] border-[#DDD8C7] text-[#123B32] hover:bg-[#EBE6D5]"
-              : "bg-[#1B2B40] border-[#283E5C] text-[#6DDCCF] hover:bg-[#233752]"
+              ? "bg-paper-alt border-paper-line text-studio-deep hover:bg-paper-line-2"
+              : "bg-studio-raise border-studio-line text-studio-teal hover:bg-[#233752]"
           }`}
           title="Rétablir exactement les 8 paramètres initiaux"
         >
@@ -158,7 +158,7 @@ export function SharedSimulator({
             </span>
             <span
               className={`text-xs ${
-                isA ? "text-[#758A80]" : "text-[#8BA2C1]"
+                isA ? "text-paper-muted" : "text-studio-slate"
               }`}
             >
               8 paramètres éditables
@@ -246,8 +246,8 @@ export function SharedSimulator({
                     ? "bg-[#FFF4E5] border-[#F2C99D]"
                     : "bg-[#2A1D15] border-transparent"
                   : isA
-                  ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                  : "bg-[#1B2B40] border-transparent"
+                  ? "bg-paper-bg border-paper-line"
+                  : "bg-studio-raise border-transparent"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -286,9 +286,9 @@ export function SharedSimulator({
                 onChange={(e) =>
                   onParamChange("tauxRealisation", Number(e.target.value))
                 }
-                className="w-full accent-[#6DDCCF] cursor-pointer"
+                className="sim-range w-full min-h-6 accent-studio-teal cursor-pointer"
               />
-              <p className="text-xs mt-1.5 opacity-80 leading-snug">
+              <p className="text-xs mt-1.5 opacity-80 leading-snug text-pretty">
                 {params.tauxRealisation === 0 ? (
                   <strong className="text-amber-500">
                     À 0% : Aucune heure n'est monétisée. Le net mensuel est égal
@@ -325,7 +325,7 @@ export function SharedSimulator({
             </span>
             <span
               className={`text-[11px] font-mono ${
-                isA ? "text-[#123B32]" : "text-[#6DDCCF]"
+                isA ? "text-studio-deep" : "text-studio-teal"
               }`}
             >
               Δ Temps: {deltaMinutes > 0 ? `-${deltaMinutes} min` : deltaMinutes < 0 ? `+${-deltaMinutes} min` : "0 min"} par {caseData.item.singular}
@@ -338,13 +338,13 @@ export function SharedSimulator({
             <div
               className={`p-4 rounded-2xl border min-w-0 transition-all ${
                 isA
-                  ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                  : "bg-[#1B2B40] border-transparent"
+                  ? "bg-paper-bg border-paper-line"
+                  : "bg-studio-raise border-transparent"
               }`}
             >
               <div
                 className={`text-[11px] uppercase font-mono font-bold tracking-wider ${
-                  isA ? "text-[#758A80]" : "text-[#8BA2C1]"
+                  isA ? "text-paper-muted" : "text-studio-slate"
                 }`}
               >
                 Capacité libérée
@@ -354,8 +354,8 @@ export function SharedSimulator({
                 className={`text-xl font-bold font-mono mt-1 ${
                   heures >= 0
                     ? isA
-                      ? "text-[#123B32]"
-                      : "text-[#6DDCCF]"
+                      ? "text-studio-deep"
+                      : "text-studio-teal"
                     : "text-rose-400"
                 }`}
               >
@@ -370,13 +370,13 @@ export function SharedSimulator({
             <div
               className={`p-4 rounded-2xl border min-w-0 transition-all ${
                 isA
-                  ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                  : "bg-[#1B2B40] border-transparent"
+                  ? "bg-paper-bg border-paper-line"
+                  : "bg-studio-raise border-transparent"
               }`}
             >
               <div
                 className={`text-[11px] uppercase font-mono font-bold tracking-wider ${
-                  isA ? "text-[#758A80]" : "text-[#8BA2C1]"
+                  isA ? "text-paper-muted" : "text-studio-slate"
                 }`}
               >
                 Capacité valorisée
@@ -386,8 +386,8 @@ export function SharedSimulator({
                 className={`text-xl font-bold font-mono mt-1 ${
                   capaciteValorisee >= 0
                     ? isA
-                      ? "text-[#123B32]"
-                      : "text-[#F0F6FC]"
+                      ? "text-studio-deep"
+                      : "text-studio-ink"
                     : "text-rose-400"
                 }`}
               >
@@ -403,7 +403,7 @@ export function SharedSimulator({
               className={`p-4 rounded-2xl border min-w-0 transition-all ${
                 netMensuel >= 0
                   ? isA
-                    ? "bg-[#F0F8E8] border-[#BDD876]"
+                    ? "bg-[#F0F8E8] border-paper-lime-2"
                     : "bg-[#15342E] border-transparent"
                   : isA
                   ? "bg-[#FDF2F2] border-[#F5C2C2]"
@@ -435,7 +435,7 @@ export function SharedSimulator({
               className={`p-4 rounded-2xl border min-w-0 transition-all ${
                 cumul >= 0
                   ? isA
-                    ? "bg-[#F0F8E8] border-[#BDD876]"
+                    ? "bg-[#F0F8E8] border-paper-lime-2"
                     : "bg-[#15342E] border-transparent"
                   : isA
                   ? "bg-[#FDF2F2] border-[#F5C2C2]"
@@ -467,8 +467,8 @@ export function SharedSimulator({
           <div
             className={`p-4 rounded-2xl border grid grid-cols-1 sm:grid-cols-2 gap-4 ${
               isA
-                ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                : "bg-[#1B2B40] border-transparent"
+                ? "bg-paper-bg border-paper-line"
+                : "bg-studio-raise border-transparent"
             }`}
           >
             <div>
@@ -501,8 +501,8 @@ export function SharedSimulator({
                 className={`text-2xl font-mono font-extrabold mt-1 ${
                   delai !== null
                     ? isA
-                      ? "text-[#123B32]"
-                      : "text-[#6DDCCF]"
+                      ? "text-studio-deep"
+                      : "text-studio-teal"
                     : "text-amber-500"
                 }`}
               >
@@ -520,13 +520,13 @@ export function SharedSimulator({
           <div
             className={`p-4 rounded-2xl border transition-colors ${
               isA
-                ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                : "bg-[#1B2B40] border-transparent"
+                ? "bg-paper-bg border-paper-line"
+                : "bg-studio-raise border-transparent"
             }`}
           >
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-[#6DDCCF]" />
+                <TrendingUp className="w-4 h-4 text-studio-teal" />
                 <span className="text-xs font-mono font-bold uppercase tracking-wider">
                   Trajectoire financière cumulée (€)
                 </span>
@@ -669,8 +669,8 @@ export function SharedSimulator({
             <div
               className={`mt-2 p-2.5 rounded-xl border text-xs leading-relaxed font-mono ${
                 isA
-                  ? "bg-[#FAF8F2] border-[#DDD8C7] text-[#4B6358]"
-                  : "bg-transparent border-transparent px-0 text-[#8BA2C1]"
+                  ? "bg-paper-bg border-paper-line text-paper-ink"
+                  : "bg-transparent border-transparent px-0 text-studio-slate"
               }`}
             >
               <strong>Synthèse de la projection :</strong> Investissement initial
@@ -693,8 +693,8 @@ export function SharedSimulator({
           <div
             className={`p-4 rounded-2xl border ${
               isA
-                ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                : "bg-[#152438] border-transparent"
+                ? "bg-paper-bg border-paper-line"
+                : "bg-studio-panel border-transparent"
             }`}
           >
             <div className="flex items-center justify-between mb-2">
@@ -705,7 +705,7 @@ export function SharedSimulator({
               <span
                 className={`text-[11px] px-2 py-0.5 rounded-full font-mono ${
                   profile.id === "expert"
-                    ? "bg-[#6DDCCF]/20 text-[#6DDCCF] font-bold"
+                    ? "bg-studio-teal/20 text-studio-teal font-bold"
                     : "opacity-70"
                 }`}
               >
@@ -764,8 +764,8 @@ function SliderField({
     <div
       className={`p-3 rounded-2xl border transition-colors ${
         isA
-          ? "bg-[#FAF8F2] border-[#DDD8C7]"
-          : "bg-[#1B2B40] border-transparent"
+          ? "bg-paper-bg border-paper-line"
+          : "bg-studio-raise border-transparent"
       }`}
     >
       <div className="flex items-center justify-between mb-1">
@@ -791,10 +791,10 @@ function SliderField({
         step={limits.step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-[#6DDCCF] cursor-pointer"
+        className="sim-range w-full min-h-6 accent-studio-teal cursor-pointer"
       />
       {help && (
-        <p className="text-xs mt-1 opacity-80 leading-snug">{help}</p>
+        <p className="text-xs mt-1 opacity-80 leading-snug text-pretty">{help}</p>
       )}
     </div>
   );

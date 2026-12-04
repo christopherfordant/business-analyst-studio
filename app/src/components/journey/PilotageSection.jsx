@@ -228,11 +228,11 @@ export function PilotageSection({ onInject }) {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-[#8BA2C1] mt-3 leading-relaxed">
+          <p className="text-xs text-studio-slate mt-3 leading-relaxed">
             Fin de pilote = mai à juillet 2026. Un dossier compte dans le mois de sa déclaration ; un dossier encore ouvert n'a ni temps complet ni délai et n'entre pas dans KPI-01 et KPI-02.
           </p>
           <details className="pilot-details mt-4">
-            <summary>Voir les valeurs mois par mois</summary>
+            <summary className="py-0.5 cursor-pointer">Voir les valeurs mois par mois</summary>
             <div className="journey-table-wrap mt-3">
               <table className="journey-table" data-testid="pilot-monthly-table">
                 <thead><tr><th scope="col">Mois</th><th scope="col">Dossiers pilote</th><th scope="col">KPI-01 pilote</th><th scope="col">KPI-01 témoin</th><th scope="col">Heures libérées</th><th scope="col">Heures réaffectées</th><th scope="col">KPI-06</th></tr></thead>
