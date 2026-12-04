@@ -5,9 +5,9 @@
     "status": "in_progress",
     "owner": null,
     "lock": null,
-    "last_checkpoint": "DESIGN-03-ACCUEIL-APPLI",
+    "last_checkpoint": "DESIGN-04-EN-TETES",
     "next_task": "TASK-007",
-    "next_action": "PR accueil + application (branche accueil-appli, DEC-036) en attente de l'accord utilisateur pour fusion ; après fusion, vérifier le déploiement.",
+    "next_action": "Fusionner la PR #9 (accueil + application, DEC-036) puis la PR des en-têtes (header-vivant, DEC-037) : accord utilisateur donné le 2026-12-04, fusion à faire par l'utilisateur ou avec une permission explicite ; ensuite vérifier le déploiement.",
     "next_phase_authorized": true,
     "updated": "2026-12-04",
     "completed_checkpoints": [
@@ -46,7 +46,8 @@
         "PORTFOLIO-01-DONE",
         "DESIGN-02-VIVANT",
         "DESIGN-02-VIVANT-MERGED",
-        "DESIGN-03-ACCUEIL-APPLI"
+        "DESIGN-03-ACCUEIL-APPLI",
+        "DESIGN-04-EN-TETES"
     ],
     "verification_report": "docs/tasks/ATELIER_3D_01.md",
     "external_task": {

@@ -144,8 +144,13 @@ test('living design: the sidebar pill follows the active page, footer complete, 
   await expect(page.getByTestId('nav-section-pilotage')).toHaveAttribute('aria-current', 'true');
   await expect.poll(async () => { const q = await pill(); return q.y === q.ay && q.h === q.ah && q.y > first.y; }).toBe(true);
 
+  // Header: the prompt names the page, the status line shows the computed decision.
+  await expect(page.locator('.term-page')).toHaveText('pilotage');
+  await expect(page.getByTestId('persistent-header').locator('.status-seg.is-verdict')).toContainText(kpis.verdict);
+
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('.pilot-verdict'), '::before').display)).toBe('none');
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.term-caret')).animationName)).toBe('none');
 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');

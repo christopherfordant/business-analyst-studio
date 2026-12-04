@@ -7,6 +7,7 @@ import { CASE_STUDY_METADATA } from "@/data/caseStudyData";
 import { AboutDialog } from "@/components/common/NavigationAndModals";
 import { JourneyFooter } from "@/components/journey/JourneyFooter";
 import { Particles } from "./Particles";
+import { LandingHeader } from "./Header";
 import "./app.css";
 
 const REPO = "https://github.com/christopherfordant/business-analyst-studio";
@@ -132,16 +133,7 @@ export function Landing({ isAboutOpen, setIsAboutOpen }) {
   return (
     <div className="landing" data-testid="journey">
       <a href="#main" className="skip-link" onClick={e => { e.preventDefault(); document.getElementById("main")?.focus(); }}>Aller au contenu</a>
-      <header className="landing-nav">
-        <a href={hrefOf("home")} className="brand focus-ring" aria-label="Business Analyst Studio, accueil">
-          <span className="brand-mark" aria-hidden="true">BA</span>
-          <span className="brand-word">studio.ba<span className="caret" aria-hidden="true" /></span>
-        </a>
-        <nav aria-label="Parties du cas" className="landing-links">
-          {PAGES.map(p => <a key={p.route} href={hrefOf(p.route)} className="focus-ring">{p.name}</a>)}
-        </nav>
-        <a href={hrefOf("cas")} className="btn btn-primary btn-sm focus-ring">Ouvrir le cas<ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
-      </header>
+      <LandingHeader />
 
       <main id="main" tabIndex={-1}>
         <section ref={heroRef} className="hero" aria-labelledby="hero-title" data-live="true">
