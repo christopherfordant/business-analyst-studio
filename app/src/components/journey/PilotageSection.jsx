@@ -15,7 +15,7 @@ const SQL_FILES = [
   { label: "Requête 3 · décision de fin de pilote", href: `${DATA_DOCS}/requetes/3_decision_fin_de_pilote.sql`, icon: FileCode },
 ];
 // Validated with the dataviz palette checker in dark mode on #152438: all checks pass; both lines also carry direct labels.
-const COLOR = { pilote: "#22AE9C", temoin: "#C98428", grid: "#283E5C", axis: "#5E7891", text: "#9EB8C7", surface: "#152438", window: "#1B2B40" };
+const COLOR = { pilote: "#22AE9C", temoin: "#C98428", grid: "#F0F6FC0F", axis: "#5E7891", text: "#9EB8C7", surface: "#152438", window: "#1B2B40" };
 const MONTH = { "01": "janv.", "02": "févr.", "03": "mars", "04": "avr.", "05": "mai", "06": "juin", "07": "juil." };
 
 const nf = (v, d = 1) => (v === null || v === undefined ? "—" : new Intl.NumberFormat("fr-FR", { maximumFractionDigits: d, minimumFractionDigits: 0 }).format(v));
@@ -58,7 +58,7 @@ function MinutesChart({ monthly }) {
         <line x1={x(i)} x2={x(i)} y1={Tp} y2={H - B} stroke={COLOR.axis} strokeWidth="1" opacity=".5" />
         {["temoin", "pilote"].map(g => (
           <g key={g}>
-            <path d={path(g)} fill="none" stroke={COLOR[g]} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+            <path d={path(g)} pathLength="1" className="pilot-line" fill="none" stroke={COLOR[g]} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
             <circle cx={x(i)} cy={y(data[g][i])} r="4.5" fill={COLOR[g]} stroke={COLOR.surface} strokeWidth="2" />
           </g>
         ))}
@@ -109,7 +109,7 @@ function ReallocationChart({ rows }) {
         ))}
         {rows.map((r, k) => (
           <g key={r.mois}>
-            <path d={col(xc(k), r.kpi06)} fill={COLOR.pilote} opacity={hover === null || hover === k ? 1 : 0.55} />
+            <path d={col(xc(k), r.kpi06)} className="pilot-col" style={{ "--i": k }} fill={COLOR.pilote} opacity={hover === null || hover === k ? 1 : 0.55} />
             <text x={xc(k)} y={H - 8} textAnchor="middle" className="pilot-tick">{MONTH[r.mois.slice(5)]}</text>
             <rect x={xc(k) - band / 2} y={Tp} width={band} height={H - Tp - B} fill="transparent" tabIndex={0}
               aria-label={`${MONTH[r.mois.slice(5)]} : ${nf(r.heuresLiberees)} h libérées, ${nf(r.heuresReaffectees)} h réaffectées, ${nf(r.kpi06)} %`}
@@ -161,12 +161,17 @@ export function PilotageSection({ onInject }) {
         </div>
         <ul className="pilot-checks">
           {kpis.checks.map(c => (
-            <li key={c.id} data-testid={`pilot-check-${c.id}`} className={c.ok ? "is-ok" : "is-ko"}>
+            <li key={c.id} style={{ "--n": kpis.checks.indexOf(c) }} data-testid={`pilot-check-${c.id}`} className={`${c.ok ? "is-ok" : "is-ko"}${c.id === "KPI-06" ? " is-lead" : ""}`}>
               <span className="pilot-check-head">
                 {c.ok ? <Check className="w-4 h-4" aria-hidden="true" /> : <X className="w-4 h-4 pilot-check-ko" aria-hidden="true" />}
                 <b>{c.id}</b>
               </span>
               <span className="pilot-check-value">{nf(c.value)} {c.id === "KPI-01" ? "min" : c.id === "KPI-02" ? "j" : "%"}</span>
+              {c.id === "KPI-06" && (
+                <span className="pilot-gauge" aria-hidden="true" style={{ "--v": Math.min(1, c.value / 100), "--t": THRESHOLDS.payback12 / 100 }}>
+                  <i /><b /><em>{nf(THRESHOLDS.payback12)} %</em>
+                </span>
+              )}
               <span className="pilot-check-label">{c.label}</span>
               <span className="dim">Règle {c.rule}{c.ok ? ", remplie" : ", non remplie"}</span>
             </li>

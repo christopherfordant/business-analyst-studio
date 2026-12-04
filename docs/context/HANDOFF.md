@@ -103,3 +103,6 @@ Choix utilisateur « Accueil + appli ». Branche accueil-appli. Nouveaux : app/s
 
 ## En-têtes vivants (2026-12-04, Claude, DEC-037) — verrou libéré
 Branche header-vivant, créée depuis accueil-appli (PR #9 pas encore fusionnée) : la PR vise accueil-appli. Nouveau : app/src/components/app/Header.jsx (invite terminal, ligne d'état, capsule d'accueil, bord éclairé). Modifiés : AppShell.jsx, Landing.jsx, app.css, tests/journey.spec.js. Prochaine action : accord utilisateur pour fusionner #9 puis cette PR.
+
+## Esthétique d'après ChatGPT q27 (2026-12-04, Claude, DEC-038) — verrou libéré
+PR #9 et #10 fusionnées par la commande `gh pr merge` à la demande explicite de l'utilisateur ; déploiement vérifié en ligne. Branche esthetique-gpt : revue artistique ChatGPT (planche de la démo publique) puis application. Nouveau : app/src/components/app/HeroSculpture.jsx (sculpture isométrique de l'accueil). Modifiés : Landing.jsx (hero éditorial, 4 chapitres), app.css, journey.css (surfaces, bordures, rythme, easing), PilotageSection.jsx (KPI-06 dominant, jauge, tracés animés), App.jsx (révélation des graphiques), router.js (indice de la page détail). Revue et écarts : docs/tasks/DESIGN_05_ESTHETIQUE.md. Note : le grain et le vignettage sont coupés sur la page de l'atelier pour ne pas fausser les mesures §13. Prochaine action : accord utilisateur pour fusionner.
