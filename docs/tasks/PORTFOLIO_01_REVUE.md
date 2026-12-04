@@ -44,6 +44,6 @@ Verdict reçu : convocation pour un poste de BA junior, consultant AMOA junior o
 ## Restes connus
 
 - Vidéo de présentation : écartée par l'utilisateur (DEC-033).
-- Expérience réelle (parties prenantes, recette, déploiement) : un portfolio ne peut pas la prouver.
+- Expérience réelle (parties prenantes, recette, déploiement) : un portfolio ne peut pas la prouver. La méthode de recette est désormais montrée sur le cas (`docs/cas-sinistres/recette.md`, campagne fictive).
 - Actions GitHub : passées aux versions majeures actuelles (checkout et setup-node v7, upload-pages-artifact et deploy-pages v5) ; à confirmer par le déploiement qui suivra la fusion.
 - Accessibilité : contrôles automatisés de base, pas d'audit complet.

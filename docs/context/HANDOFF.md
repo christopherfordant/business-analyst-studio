@@ -129,4 +129,7 @@ Branche audit-corrections-3 : variables CSS pour les nuances récurrentes (`--sl
 
 Branche audit-corrections-4 : options de l'atelier à 24 px, variables de rôle et teintes d'état Tailwind. L'utilisateur juge le contrat visuel suffisant (2026-12-04). Fusionnée (#20), audit suivant 19/20.
 
-Branche audit-corrections-5 : palette `--v-*` de la couche DOM de l'atelier (`atelier3d.css`), valeurs inchangées. Prochaine action : accord utilisateur pour fusionner, puis contenu pour les recruteurs.
+Branche audit-corrections-5 : palette `--v-*` de la couche DOM de l'atelier (`atelier3d.css`), valeurs inchangées. Fusionnée (#21), audit suivant non relancé.
+
+## Checkpoint PORTFOLIO-02-RECETTE (2026-12-04, Claude)
+L'utilisateur arrête les corrections de design et demande de continuer sur le but principal. Manque prioritaire de la revue recruteur (PORTFOLIO_01_REVUE.md) : preuves de recette, de déploiement et de travail avec les parties prenantes. Branche cas-recette : `docs/cas-sinistres/recette.md` (31 cas de test tracés aux 27 critères d'acceptation + 4 transverses, 12 jeux de données aux valeurs limites, 2 campagnes fictives, 4 anomalies qualifiées dont un manque de spécification, critères de sortie, procès-verbal) ; US-01 complétée après AN-02 ; liens dans le README, le sommaire du cas et la page détail (9 documents). Prochaine action : accord utilisateur pour fusionner.

@@ -24,11 +24,14 @@ export const sinistresCase = {
     horizon: { label: 'Horizon d’analyse', unit: 'mois', help: 'Durée de la projection financière (12 mois par défaut).' },
   },
   sources: [
+    { label: 'Synthèse en 2 pages (PDF)', href: `${REPO}/synthese-ba.pdf` },
     { label: 'Cadrage', href: `${REPO}/cadrage.md` },
     { label: 'Processus AS-IS / TO-BE (BPMN)', href: `${REPO}/processus.md` },
     { label: 'User stories', href: `${REPO}/user-stories.md` },
     { label: 'Indicateurs', href: `${REPO}/indicateurs.md` },
     { label: 'Cadrer l’IA', href: `${REPO}/ia-et-donnees.md` },
     { label: 'Recommandation', href: `${REPO}/recommandation.md` },
+    { label: 'Recette', href: `${REPO}/recette.md` },
+    { label: 'Données et SQL', href: `${REPO}/donnees/README.md` },
   ],
 };

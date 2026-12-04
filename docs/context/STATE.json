@@ -5,9 +5,9 @@
     "status": "in_progress",
     "owner": null,
     "lock": null,
-    "last_checkpoint": "DESIGN-07-AUDIT",
+    "last_checkpoint": "PORTFOLIO-02-RECETTE",
     "next_task": "TASK-007",
-    "next_action": "Fusionner la PR du cinquième audit (audit-corrections-5) après accord utilisateur ; vérifier le déploiement. Contrat visuel jugé suffisant par l'utilisateur (2026-12-04) ; prochain chantier : contenu pour les recruteurs.",
+    "next_action": "Fusionner la PR de la recette (cas-recette) après accord utilisateur ; vérifier le déploiement. Design arrêté à la demande de l'utilisateur (2026-12-04) ; suite : preuves BA manquantes (déploiement, atelier avec les parties prenantes).",
     "next_phase_authorized": true,
     "updated": "2026-12-04",
     "completed_checkpoints": [
@@ -52,7 +52,8 @@
         "DESIGN-05-ESTHETIQUE",
         "DESIGN-06-COUCHES",
         "DESIGN-06-CAROTTAGE",
-        "DESIGN-07-AUDIT"
+        "DESIGN-07-AUDIT",
+        "PORTFOLIO-02-RECETTE"
     ],
     "verification_report": "docs/tasks/ATELIER_3D_01.md",
     "external_task": {
