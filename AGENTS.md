@@ -35,6 +35,7 @@ Avant chaque lot de tests, régression ou optimisation : ouvrir visuellement ref
 Analyser pourquoi, droits, relations, cycle de vie, trace, réversibilité, concurrence, confirmation/volume, cohérence aval et accessibilité ; indiquer les cas non applicables avec leur motif.
 Utiliser Playwright pour parcourir, tester et comparer les maquettes à données, viewport et actions équivalents. Contrôler les vraies interactions, états d'erreur, valeurs, reset, clavier et responsive selon la tâche. Captures seules et déclaration d'un générateur ne prouvent pas le fonctionnement.
 Vérifier chaque livrable contre ses critères ; consigner commandes/actions, résultats observés et limites. Corriger les anomalies puis relancer les contrôles concernés. Ne pas élargir ou répéter une suite sans changement, échec ou doute justifié.
+Passer les contrôles par la passerelle `node tools/gate.mjs quick|full|<contrôle>` (et `shots`, `diff`, `deploy`) : elle n'affiche qu'une ligne par contrôle et range les journaux complets dans `.qa/runs/`. N'ouvrir un journal qu'en cas d'échec ou d'avertissement ; ne pas recopier de sortie brute. Écarts acceptés : `tools/gate-baseline.json`, chacun justifié. Détail : docs/tasks/QA_GATE.md.
 Aucune tâche terminée sans preuve. Ne pas confondre prototype visuel, validation technique d'architecture, calcul de conception, test produit et benchmark.
 
 ## 7. Checkpoint et restitution
