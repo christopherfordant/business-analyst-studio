@@ -1,0 +1,18 @@
+{
+  "_doc": "Écarts connus et acceptés par la passerelle (tools/gate.mjs). Un écart absent de cette liste fait échouer le contrôle. Retirer une entrée dès que l'écart est corrigé ; ne jamais en ajouter une pour faire passer un contrôle sans la justifier dans _why.",
+  "classes": [
+    "src/components/app/Header.jsx verdict-chip-label",
+    "src/components/app/HeroSculpture.jsx -link",
+    "src/components/ui/dialog.jsx data-[state=open]:bg-accent",
+    "src/components/ui/dialog.jsx data-[state=open]:text-muted-foreground",
+    "src/components/visuals/AtelierVisualizations.jsx scene-net-note",
+    "src/components/visuals/AtelierVisualizations.jsx scene-interactions",
+    "src/components/app/pages/CasPage.jsx lecture-intro"
+  ],
+  "_why": {
+    "verdict-chip-label, scene-net-note, scene-interactions, lecture-intro": "Classes d'accroche (tests, sélection) sans style propre : rien ne manque à l'écran.",
+    "-link": "Faux positif : fragment d'un nom de classe construit dans un gabarit.",
+    "dialog.jsx data-[state=open]:*": "Composant de boîte de dialogue repris d'une bibliothèque ; la couleur 'accent' n'existe pas dans la palette, ces deux classes n'ont donc aucun effet. Inoffensif ; à retirer si le composant est retouché."
+  },
+  "links": []
+}
