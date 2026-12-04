@@ -112,7 +112,7 @@ export function SharedSimulator({
           className={`self-start md:self-auto flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
             isA
               ? "bg-paper-alt border-paper-line text-studio-deep hover:bg-paper-line-2"
-              : "bg-studio-raise border-studio-line text-studio-teal hover:bg-[#233752]"
+              : "bg-studio-raise border-studio-line text-studio-teal hover:bg-studio-hover"
           }`}
           title="Rétablir exactement les 8 paramètres initiaux"
         >
@@ -126,11 +126,11 @@ export function SharedSimulator({
         data-testid="sim-imperative-warning"
         className={`my-6 p-4 rounded-2xl border flex items-start gap-3 ${
           isA
-            ? "bg-[#FFF9EA] border-[#F2DEB0] text-[#7A5A18]"
-            : "bg-[#252216] border-transparent text-[#E5C16C]"
+            ? "bg-paper-note border-paper-note-line text-paper-note-ink"
+            : "bg-studio-note border-transparent text-studio-note-ink"
         }`}
       >
-        <AlertTriangle className="w-5 h-5 mt-0.5 shrink-0 text-[#C98A2C]" />
+        <AlertTriangle className="w-5 h-5 mt-0.5 shrink-0 text-studio-amber" />
         <div className="text-xs sm:text-sm leading-relaxed">
           <p className="font-bold text-sm">
             Règle de gouvernance & honnêteté économique :
@@ -243,8 +243,8 @@ export function SharedSimulator({
               className={`p-3.5 rounded-2xl border transition-colors ${
                 params.tauxRealisation === 0
                   ? isA
-                    ? "bg-[#FFF4E5] border-[#F2C99D]"
-                    : "bg-[#2A1D15] border-transparent"
+                    ? "bg-paper-risk border-paper-risk-line"
+                    : "bg-studio-risk border-transparent"
                   : isA
                   ? "bg-paper-bg border-paper-line"
                   : "bg-studio-raise border-transparent"
@@ -403,11 +403,11 @@ export function SharedSimulator({
               className={`p-4 rounded-2xl border min-w-0 transition-all ${
                 netMensuel >= 0
                   ? isA
-                    ? "bg-[#F0F8E8] border-paper-lime-2"
-                    : "bg-[#15342E] border-transparent"
+                    ? "bg-paper-gain border-paper-lime-2"
+                    : "bg-studio-gain border-transparent"
                   : isA
-                  ? "bg-[#FDF2F2] border-[#F5C2C2]"
-                  : "bg-[#2D1B1F] border-transparent"
+                  ? "bg-paper-loss border-paper-loss-line"
+                  : "bg-studio-loss border-transparent"
               }`}
             >
               <div
@@ -435,11 +435,11 @@ export function SharedSimulator({
               className={`p-4 rounded-2xl border min-w-0 transition-all ${
                 cumul >= 0
                   ? isA
-                    ? "bg-[#F0F8E8] border-paper-lime-2"
-                    : "bg-[#15342E] border-transparent"
+                    ? "bg-paper-gain border-paper-lime-2"
+                    : "bg-studio-gain border-transparent"
                   : isA
-                  ? "bg-[#FDF2F2] border-[#F5C2C2]"
-                  : "bg-[#2D1B1F] border-transparent"
+                  ? "bg-paper-loss border-paper-loss-line"
+                  : "bg-studio-loss border-transparent"
               }`}
             >
               <div

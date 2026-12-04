@@ -7,7 +7,7 @@
     "lock": null,
     "last_checkpoint": "DESIGN-07-AUDIT",
     "next_task": "TASK-007",
-    "next_action": "Fusionner la PR du troisième audit (audit-corrections-3) après accord utilisateur ; vérifier le déploiement ; relancer /impeccable audit.",
+    "next_action": "Fusionner la PR du quatrième audit (audit-corrections-4) après accord utilisateur ; vérifier le déploiement. Contrat visuel jugé suffisant par l'utilisateur (2026-12-04) ; prochain chantier : contenu pour les recruteurs.",
     "next_phase_authorized": true,
     "updated": "2026-12-04",
     "completed_checkpoints": [
