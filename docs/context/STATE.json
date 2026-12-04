@@ -7,7 +7,7 @@
     "lock": null,
     "last_checkpoint": "DESIGN-06-CAROTTAGE",
     "next_task": "TASK-007",
-    "next_action": "Fusionner la PR #11 (esthétique, DEC-038) puis la PR de la cartographie (couches-texture, DEC-039 puis DEC-040) après accord utilisateur ; vérifier le déploiement.",
+    "next_action": "PR #11 et #12 fusionnées (DEC-038 à DEC-040), déploiement vérifié en ligne. Attendre la prochaine demande utilisateur.",
     "next_phase_authorized": true,
     "updated": "2026-12-04",
     "completed_checkpoints": [
