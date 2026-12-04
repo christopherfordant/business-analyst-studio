@@ -35,7 +35,7 @@ Laissé en place, motivé : palette turquoise sur fond sombre et halos (contrat 
 | Détecteur source | Aucune alerte | `impeccable detect --json --changed` |
 | Scène 3D, moteur, critères §13 | Inchangés | Seuls des calques DOM de l'atelier changent ; canevas, `simulationEngine.js` et critères intacts |
 
-## Second audit (17/20) et ses corrections
+## Deuxième audit (17/20) et ses corrections
 
 | Constat | Correction |
 |---|---|

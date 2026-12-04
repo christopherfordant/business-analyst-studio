@@ -122,5 +122,5 @@ PR #11 puis #12 (reciblée vers main) fusionnées par `gh pr merge` à la demand
 ## Corrections de l'audit et Tailwind (2026-12-04, Claude, DEC-041) — verrou libéré
 Branche audit-corrections. Tailwind 3.4.17 compilé (app/tailwind.config.js, app/postcss.config.js, app/src/tailwind.css ; utilities seulement), class-check adapté. Corrections dans app.css, journey.css, atelier3d.css, sceneFactory.js (h4 → h3), SharedSimulator.jsx, ProcessFlowComparator.jsx, NavigationAndModals.jsx. Revue : docs/tasks/DESIGN_07_AUDIT.md. Prochaine action : accord utilisateur pour fusionner.
 
-## Second audit (2026-12-04, Claude) — verrou libéré
+## Deuxième audit (2026-12-04, Claude) — verrou libéré
 Branche audit-corrections-2 : palette Tailwind (studio-*, paper-*), cibles des curseurs du simulateur, text-balance/pretty, class-check réparé. Relancer `npm run dev` après tout changement de tailwind.config.js. Prochaine action : accord utilisateur pour fusionner.
