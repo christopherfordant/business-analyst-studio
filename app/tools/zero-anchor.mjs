@@ -16,7 +16,7 @@ const TOL = 1e-4;
 const out = new URL('../../artifacts/atelier-3d/zero-anchor/', import.meta.url); fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || ''));
+await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || '') + '#/atelier');
 const view = page.getByTestId('scene-viewport');
 await view.scrollIntoViewIfNeeded();
 const settle = () => page.waitForFunction(() => { const e = document.querySelector('[data-testid=scene-viewport]'); return e?.__scene && e.dataset.renderState === 'idle' && e.dataset.materials === 'ready'; }, null, { timeout: 30000 }).then(() => page.waitForTimeout(250));

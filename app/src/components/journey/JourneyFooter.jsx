@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { JOURNEY_STEPS } from "@/components/common/NavigationAndModals";
-import { announceNavigation } from "@/lib/scrollToSection";
+import { PAGES, hrefOf } from "@/lib/router";
 
 const REPO = "https://github.com/christopherfordant/business-analyst-studio";
 const DOCS = `${REPO}/blob/main/docs/cas-sinistres`;
@@ -77,8 +76,8 @@ export function JourneyFooter({ onAbout }) {
         </div>
         <nav aria-label="Parcours (pied de page)" className="footer-col">
           <p className="footer-head">Le parcours</p>
-          {JOURNEY_STEPS.map(s => (
-            <a key={s.id} href={`#${s.id}`} onClick={() => announceNavigation(s.id)} className="footer-link focus-ring"><span className="step-num">{s.num}</span>{s.name}</a>
+          {PAGES.map(s => (
+            <a key={s.route} href={hrefOf(s.route)} className="footer-link focus-ring"><span className="step-num">{s.num}</span>{s.name}</a>
           ))}
         </nav>
         <nav aria-label="Livrables" className="footer-col">

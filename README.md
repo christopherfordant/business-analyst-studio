@@ -15,7 +15,7 @@ Projet personnel de portfolio de Christopher Fordant. L'assureur et toutes les d
 | **À lire** | [Synthèse en 2 pages (PDF)](docs/cas-sinistres/synthese-ba.pdf) · [démo](https://christopherfordant.github.io/business-analyst-studio/) · [dossier du cas](docs/cas-sinistres/) |
 
 **Démo en ligne :** https://christopherfordant.github.io/business-analyst-studio/ (Chrome ou Edge récents ; la 3D bascule vers un tableau si la carte graphique est indisponible).
-La démo suit un parcours unique : **1 · le cas** (problème et processus), **2 · l'atelier** (simulateur 3D), **3 · le pilotage** (tableau de bord des 7 indicateurs sur six mois de pilote fictif), **4 · le détail** (recommandation, options, BPMN, matrice de traçabilité). L'atelier existe aussi seul : https://christopherfordant.github.io/business-analyst-studio/atelier/
+La démo s'ouvre sur une page d'accueil courte, puis une application à barre latérale, une page par partie (DEC-036) : **1 · le cas** (problème et processus), **2 · l'atelier** (simulateur 3D), **3 · le pilotage** (tableau de bord des 7 indicateurs sur six mois de pilote fictif), **4 · le détail** (recommandation, options, BPMN, matrice de traçabilité). L'atelier existe aussi seul : https://christopherfordant.github.io/business-analyst-studio/atelier/
 
 ![Ville de données : capacité valorisée (rang arrière) et cumul net (rang avant), pertes sous le plan zéro](artifacts/atelier-3d/fidelity/v18-a/city-default.png)
 

@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-async function open(page){await page.goto('/');await page.getByTestId('scene-viewport').scrollIntoViewIfNeeded();await expect(page.locator('.scene-viewport canvas')).toBeVisible();}
+async function open(page){await page.goto('/#/atelier');await page.getByTestId('scene-viewport').scrollIntoViewIfNeeded();await expect(page.locator('.scene-viewport canvas')).toBeVisible();}
 test('canvas survives loading and both scenes render without runtime errors',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await open(page);await expect(page.getByTestId('scene-viewport')).toHaveAttribute('data-render-state','idle');

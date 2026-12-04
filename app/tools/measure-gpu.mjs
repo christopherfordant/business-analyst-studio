@@ -8,7 +8,7 @@ const horizon = Number(process.argv[3] || 12);
 const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11', '--force_high_performance_gpu'] });
 const [vw, vh] = (process.env.VIEWPORT || '1440x1000').split('x').map(Number);
 const page = await browser.newPage({ viewport: { width: vw, height: vh } });
-await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || ''));
+await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || '') + '#/atelier');
 const stage = page.getByTestId('atelier-3d');
 await stage.scrollIntoViewIfNeeded();
 if (horizon !== 12) {

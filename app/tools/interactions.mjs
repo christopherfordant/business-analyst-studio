@@ -12,7 +12,7 @@ const keys = Object.keys(D), near = (a, b, t = 1e-6) => Math.abs(a - b) <= t * M
 const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' }); // same final state, shorter settling
 const runtime = []; page.on('pageerror', e => runtime.push(e.message));
-await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || ''));
+await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || '') + '#/atelier');
 const view = page.getByTestId('scene-viewport'); await view.scrollIntoViewIfNeeded();
 // Settled = idle and the scene holds the towers of the requested horizon with heights at target.
 const settle = p => page.waitForFunction(n => { const e = document.querySelector('[data-testid=scene-viewport]'), s = e?.__scene;

@@ -4,7 +4,8 @@ import "./journey.css";
 import { PILOT, generatePilotData } from "@/data/cases/sinistresPilote";
 import { computePilotKpis, buildKpiTable, THRESHOLDS } from "@/lib/pilotKpis";
 import { TRACEABILITY } from "@/data/cases/sinistresJourney";
-import { scrollToSection } from "@/lib/scrollToSection";
+import { goTo as routeTo } from "@/lib/router";
+import { PageHeader, PageSection } from "@/components/app/AppShell";
 
 const DATA_DOCS = "https://github.com/christopherfordant/business-analyst-studio/blob/main/docs/cas-sinistres/donnees";
 const SQL_FILES = [
@@ -23,7 +24,7 @@ const withUnit = (v, u, d) => (v === null || v === undefined ? "—" : `${nf(v, 
 
 const storiesFor = kpi => TRACEABILITY.filter(t => t.kpis.includes(kpi)).map(t => t.story).join(", ");
 
-const goTo = scrollToSection;
+const goTo = routeTo;
 
 /** KPI-01 per month, pilot vs control: one axis in minutes, target hairline, direct end labels, hover/focus readout. */
 function MinutesChart({ monthly }) {
@@ -136,45 +137,51 @@ export function PilotageSection({ onInject }) {
   const pilotMonths = kpis.monthly.filter(m => m.groupe === "pilote");
   const controlMonths = kpis.monthly.filter(m => m.groupe === "temoin");
 
+  const declared = kpis.monthly.reduce((a, m) => a + m.declares, 0);
   return (
-    <section id="section-pilotage" aria-labelledby="pilotage-title" className="pilot-section journey-surface">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 detail-stack">
-        <header className="max-w-3xl">
-          <p className="journey-eyebrow">3 · Le pilotage</p>
-          <h2 id="pilotage-title" className="journey-title text-3xl sm:text-4xl mt-2">Six mois de pilote, mesurés</h2>
-          <p className="text-sm sm:text-base text-[#8BA2C1] mt-2 leading-relaxed">
-            {nf(kpis.monthly.reduce((a, m) => a + m.declares, 0), 0)} dossiers
-            fictifs, une cellule pilote outillée et une cellule témoin sans outil. Les indicateurs sont calculés sur les lignes de dossiers, avec les mêmes définitions que les requêtes SQL ;
-            la décision applique la règle approuvée avant le pilote.
+    <div id="section-pilotage" className="page pilot-section">
+      <PageHeader
+        num="03"
+        step="Le pilotage"
+        titleId="pilotage-title"
+        title="Six mois de pilote, mesurés"
+        lead={`${nf(declared, 0)} dossiers fictifs, une cellule pilote outillée et une cellule témoin sans outil. Mêmes définitions que les requêtes SQL ; la décision applique la règle approuvée avant le pilote.`}
+      />
+
+      <section className="pilot-verdict" data-testid="pilot-verdict" aria-labelledby="pilot-verdict-label">
+        <div className="pilot-verdict-main">
+          <p id="pilot-verdict-label" className="pilot-verdict-label">Décision calculée sur mai à juillet 2026 · données fictives</p>
+          <p className="pilot-verdict-value" data-testid="pilot-verdict-value">{kpis.verdict}</p>
+          <p className="text-sm pilot-verdict-note leading-relaxed">
+            {kpis.checks.every(c => c.ok)
+              ? "Les quatre conditions de recommandation.md sont remplies."
+              : `Condition non remplie : ${kpis.checks.filter(c => !c.ok).map(c => c.id).join(", ")}.`}
+            {missed.length > 0 && <> Cible manquée hors règle de décision, à traiter avant d'étendre : {missed.map(r => `${r.id} (${storiesFor(r.id)})`).join(", ")}.</>}
           </p>
-        </header>
-
-        <div className="pilot-verdict" data-testid="pilot-verdict">
-          <div>
-            <p className="text-xs font-mono uppercase tracking-wider text-[#6DDCCF]">Décision calculée · données fictives · mai à juillet 2026</p>
-            <p className="pilot-verdict-value" data-testid="pilot-verdict-value">{kpis.verdict}</p>
-            <p className="text-sm pilot-verdict-note mt-2 leading-relaxed">
-              {kpis.checks.every(c => c.ok)
-                ? "Les quatre conditions de recommandation.md sont remplies."
-                : `Condition non remplie : ${kpis.checks.filter(c => !c.ok).map(c => c.id).join(", ")}.`}
-              {missed.length > 0 && <> Cible manquée hors règle de décision, à traiter avant d'étendre : {missed.map(r => `${r.id} (${storiesFor(r.id)})`).join(", ")}.</>}
-            </p>
-          </div>
-          <ul className="pilot-checks">
-            {kpis.checks.map(c => (
-              <li key={c.id} data-testid={`pilot-check-${c.id}`}>
-                {c.ok ? <Check className="w-4 h-4 text-[#6DDCCF]" aria-hidden="true" /> : <X className="w-4 h-4 pilot-check-ko" aria-hidden="true" />}
-                <span><b>{c.id}</b> {c.label} : {nf(c.value)} {c.id === "KPI-01" ? "min" : c.id === "KPI-02" ? "j" : "%"} <span className="dim">(règle {c.rule}{c.ok ? ", remplie" : ", non remplie"})</span></span>
-              </li>
-            ))}
-          </ul>
         </div>
+        <ul className="pilot-checks">
+          {kpis.checks.map(c => (
+            <li key={c.id} data-testid={`pilot-check-${c.id}`} className={c.ok ? "is-ok" : "is-ko"}>
+              <span className="pilot-check-head">
+                {c.ok ? <Check className="w-4 h-4" aria-hidden="true" /> : <X className="w-4 h-4 pilot-check-ko" aria-hidden="true" />}
+                <b>{c.id}</b>
+              </span>
+              <span className="pilot-check-value">{nf(c.value)} {c.id === "KPI-01" ? "min" : c.id === "KPI-02" ? "j" : "%"}</span>
+              <span className="pilot-check-label">{c.label}</span>
+              <span className="dim">Règle {c.rule}{c.ok ? ", remplie" : ", non remplie"}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
+      <PageSection id="pilot-courbes" title="Les courbes mois par mois" intro="Le temps par dossier baisse dans la cellule pilote seulement ; le taux de réaffectation passe le seuil de remboursement en mai.">
         <div className="pilot-charts">
           <MinutesChart monthly={kpis.monthly} />
           <ReallocationChart rows={kpis.kpi06Monthly} />
         </div>
+      </PageSection>
 
+      <PageSection id="pilot-effet" title="L'effet attribuable à l'outil" intro="La cellule témoin a aussi progressé sans outil : seule la différence entre les deux cellules revient à l'outil.">
         <div className="pilot-inject" data-testid="pilot-inject">
           <p>
             <b>Effet attribuable à l'outil : {signed(kpis.effect.kpi01.attribuable)} min par dossier</b>, et non {signed(kpis.effect.kpi01.pilote)} min :
@@ -186,7 +193,9 @@ export function PilotageSection({ onInject }) {
             Reporter les mesures dans l'atelier <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
+      </PageSection>
 
+      <PageSection id="pilot-indicateurs" title="Les sept indicateurs" intro="Une cible relative est jugée sur l'effet attribuable ; une cible absolue, sur la valeur mesurée.">
         <div>
           <div className="journey-table-wrap">
             <table className="journey-table is-wide" data-testid="pilot-kpi-table">
@@ -215,8 +224,7 @@ export function PilotageSection({ onInject }) {
             </table>
           </div>
           <p className="text-xs text-[#8BA2C1] mt-3 leading-relaxed">
-            Fin de pilote = mai à juillet 2026. Une cible relative (−30 %, +20 points) est jugée sur l'effet attribuable : évolution de la cellule pilote moins celle de la cellule témoin.
-            Un dossier compte dans le mois de sa déclaration ; un dossier encore ouvert n'a ni temps complet ni délai et n'entre pas dans KPI-01 et KPI-02.
+            Fin de pilote = mai à juillet 2026. Un dossier compte dans le mois de sa déclaration ; un dossier encore ouvert n'a ni temps complet ni délai et n'entre pas dans KPI-01 et KPI-02.
           </p>
           <details className="pilot-details mt-4">
             <summary>Voir les valeurs mois par mois</summary>
@@ -239,23 +247,19 @@ export function PilotageSection({ onInject }) {
             </div>
           </details>
         </div>
+      </PageSection>
 
-        <div>
-          <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#F0F6FC]">Les données et les requêtes</h3>
-          <p className="text-sm text-[#8BA2C1] mt-2 max-w-3xl leading-relaxed">
-            8 tables (dossiers, temps par étape, corrections, appels, réaffectations, calendrier des jours ouvrés…), un dictionnaire de données et trois requêtes SQL commentées,
-            chacune avec la question métier, le piège évité et la lecture du résultat. Les tests vérifient que les requêtes et ce tableau de bord donnent les mêmes chiffres.
-          </p>
-          <div className="detail-docs mt-4" data-testid="pilot-sql-links">
-            {SQL_FILES.map(({ label, href, icon: Icon }) => (
-              <a key={href} href={href} target="_blank" rel="noreferrer" className="doc-link focus-ring">
-                <span className="flex items-center gap-2"><Icon className="w-4 h-4 shrink-0" aria-hidden="true" />{label}</span>
-                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
+      <PageSection id="pilot-donnees" title="Les données et les requêtes"
+        intro="8 tables, un dictionnaire et trois requêtes SQL commentées : la question métier, le piège évité, la lecture du résultat. Les tests vérifient qu'elles donnent les mêmes chiffres que ce tableau de bord.">
+        <div className="detail-docs pilot-docs" data-testid="pilot-sql-links">
+          {SQL_FILES.map(({ label, href, icon: Icon }) => (
+            <a key={href} href={href} target="_blank" rel="noreferrer" className="doc-link focus-ring">
+              <span className="flex items-center gap-2"><Icon className="w-4 h-4 shrink-0" aria-hidden="true" />{label}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </a>
+          ))}
         </div>
-      </div>
-    </section>
+      </PageSection>
+    </div>
   );
 }

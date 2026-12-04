@@ -8,7 +8,7 @@ fs.mkdirSync(dir, { recursive: true });
 const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.text()); });
-await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || ''));
+await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || '') + '#/atelier');
 const view = page.getByTestId('scene-viewport');
 await view.scrollIntoViewIfNeeded();
 const settle = async () => { await page.waitForFunction(() => { const v = document.querySelector('[data-testid=scene-viewport]'); return v?.dataset.renderState === 'idle' && v?.dataset.materials !== 'loading'; }, null, { timeout: 30000 }); await page.waitForTimeout(600); };

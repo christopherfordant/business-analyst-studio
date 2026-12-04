@@ -2,7 +2,7 @@
 // Two canvas captures (carpet shown / hidden); compared by the caller on the Net colour mask of the carpet-less image.
 import { chromium } from '@playwright/test';
 const b = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
-const page = await b.newPage({ viewport: { width: 1440, height: 1000 } }); await page.goto('http://127.0.0.1:5173/');
+const page = await b.newPage({ viewport: { width: 1440, height: 1000 } }); await page.goto('http://127.0.0.1:5173/#/atelier');
 const view = page.getByTestId('scene-viewport'); await view.scrollIntoViewIfNeeded();
 await page.waitForFunction(() => { const e = document.querySelector('[data-testid=scene-viewport]'); return e?.__scene && e.dataset.renderState === 'idle' && e.dataset.materials === 'ready'; }, null, { timeout: 60000 }); await page.waitForTimeout(1500);
 await page.addStyleTag({ content: '.scene-labels,.scene-legend,.scene-labels *{visibility:hidden!important}' });

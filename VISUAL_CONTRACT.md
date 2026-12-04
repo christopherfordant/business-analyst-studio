@@ -50,7 +50,7 @@ Aucun bord de canvas visible, aucun halo parasite, aucune étiquette chevauchant
 Mesure réelle par `app/tools/measure-gpu.mjs` (Edge, ANGLE D3D11) ; voir `protocols/performance.md`.
 
 ## 12. Éléments à ne pas modifier
-Moteur `simulationEngine.js` et formules ; 8 paramètres et réinitialisation ; distinction capacité libérée ≠ économies encaissées ; échelle commune en € pour les deux séries ; plan zéro visible ; identifiants `data-testid` ; vue légère (la bascule A/B est remplacée par le parcours unique récit → atelier → détail, DEC-025) ; sémantique de légende ; décor sans pin ni étiquette.
+Moteur `simulationEngine.js` et formules ; 8 paramètres et réinitialisation ; distinction capacité libérée ≠ économies encaissées ; échelle commune en € pour les deux séries ; plan zéro visible ; identifiants `data-testid` ; vue légère (la bascule A/B est remplacée par le parcours unique, DEC-025, devenu accueil + application à une page par partie, DEC-036) ; sémantique de légende ; décor sans pin ni étiquette.
 
 ## 13. Critères d'acceptation mesurables
 Tous les seuils sont ancrés sur la **référence originale REF-3D-17** (jamais sur un rendu intermédiaire). Mesures : `app/tools/fidelity.py` (vs crop REF-17) et `app/tools/scene-metrics.mjs`, scénario positif (taux 100 %, horizon 12) sauf mention. Chaque rubrique (composition, éclairage, matériaux, proportions, animations, performances) est vérifiée **séparément** : un score global, notamment SSIM, ne prouve jamais la conformité artistique.

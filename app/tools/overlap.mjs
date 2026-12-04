@@ -3,7 +3,7 @@
 import { chromium } from '@playwright/test';
 const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-gpu','--ignore-gpu-blocklist','--use-angle=d3d11'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || '')); const v = page.getByTestId('scene-viewport'); await v.scrollIntoViewIfNeeded();
+await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || '') + '#/atelier'); const v = page.getByTestId('scene-viewport'); await v.scrollIntoViewIfNeeded();
 const idle = () => page.waitForFunction(() => document.querySelector('[data-testid=scene-viewport]')?.dataset.renderState === 'idle', null, { timeout: 30000 }).then(() => page.waitForTimeout(1200));
 let fail = false;
 for (const h of [12, 24, 36, 48, 60]) {

@@ -21,7 +21,7 @@ export const KPIS = {
   'KPI-07': 'Corrections du pré-remplissage',
 };
 
-const COMPARATOR = { label: 'Récit · comparateur AS-IS / TO-BE', anchor: 'section-casestudy' };
+const COMPARATOR = { label: 'Le cas · comparateur AS-IS / TO-BE', anchor: 'section-casestudy' };
 const ATELIER = { label: 'Atelier · taux de concrétisation et cumul net', anchor: 'section-atelier' };
 const BPMN = { label: 'Détail · BPMN TO-BE', anchor: 'detail-bpmn' };
 
