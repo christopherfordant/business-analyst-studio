@@ -47,3 +47,12 @@ Laissé en place, motivé : palette turquoise sur fond sombre et halos (contrat 
 À noter : un changement de `tailwind.config.js` demande de relancer `npm run dev`.
 
 Vérifications : détecteur rendu sur les 5 pages, seules restent les alertes de palette motivées ; npm test 24/24 ; Playwright 19/19 (1,7 min) ; build ; détecteur source sans alerte.
+
+## Troisième audit (18/20) et ses corrections
+
+| Constat | Correction |
+|---|---|
+| P3 nuances en dur récurrentes dans app.css et journey.css | Neuf variables nommées dans `:root` (`--slate` #8BA2C1, `--mist` #9EB8C7, `--frost` #E7F2F5, `--mint` #80E7D2, `--hover` #132234, `--dim` #8CA8B8, `--glint` #B9F3EA, `--panel-2` #152438, `--on-teal` #0A141E) ; 52 lignes passent aux variables, existantes ou nouvelles. Restent des teintes isolées (dégradés, ombres) et les sélecteurs utilitaires échappés. Preuve au pixel : cas, pilotage, détail identiques (0 à 9 pixels) ; accueil 20 107 pixels contre 19 297 entre deux captures identiques (bruit de l'animation) |
+| P3 module 3D de 883 ko (250 ko compressés) | Préchargement à l'intention : survol, focus ou toucher d'un lien vers l'atelier lance le téléchargement de la scène (`usePrefetchScene`). Vérifié : aucune requête au chargement de l'accueil, les deux modules partent au survol. three.js n'est pas allégé : le cœur du moteur de rendu fait l'essentiel du poids, et toucher au rendu exposerait les critères §13 |
+
+Vérifications : npm test sans échec ; Playwright 19/19 (1,6 min) ; build ; détecteur source sans alerte.
