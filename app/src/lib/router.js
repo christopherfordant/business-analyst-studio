@@ -8,7 +8,7 @@ export const PAGES = [
   { route: "cas", id: "section-overview", num: "01", name: "Le cas", label: "1 · Le cas", hint: "Problème et processus" },
   { route: "atelier", id: "section-atelier", num: "02", name: "L'atelier", label: "2 · L'atelier", hint: "Simulateur 3D" },
   { route: "pilotage", id: "section-pilotage", num: "03", name: "Le pilotage", label: "3 · Le pilotage", hint: "Indicateurs et SQL" },
-  { route: "detail", id: "section-detail", num: "04", name: "Le détail", label: "4 · Le détail", hint: "Options, BPMN, traçabilité" },
+  { route: "detail", id: "section-detail", num: "04", name: "Le détail", label: "4 · Le détail", hint: "BPMN et traçabilité" },
 ];
 
 // Anchors used by links in the content, and the page that holds each of them.

@@ -255,3 +255,6 @@ Demande utilisateur : continuer avec les prompts de ChatGPT, ne revenir que pour
 - **F-ART non conforme** (composition). Décision utilisateur requise : accepter l'écart ou lever une contrainte (caméra, hauteur du décor D1, position du globe).
 - Décision utilisateur (DEC-024) : v18-a acceptée, écart de composition accepté ; F-ART reste formellement non conforme, critère inchangé.
 - Provenance HDR consignée (`references/README.md`) : Poly Haven CC0, MD5 et taille identiques à l'API officielle.
+
+## Échange ChatGPT q27 (2026-12-04)
+Revue artistique du portfolio entier (pas de la scène 3D) : synthèse, application et écarts dans docs/tasks/DESIGN_05_ESTHETIQUE.md. ChatGPT recommande explicitement de ne rien changer à la scène Three.js.

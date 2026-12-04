@@ -1,0 +1,12 @@
+Nouvelle demande, différente de la critique recruteur précédente : je veux améliorer l'ESTHÉTIQUE du portfolio, en directeur artistique exigeant (niveau Awwwards / sites SaaS haut de gamme).
+
+La planche jointe montre l'état actuel en ligne (1440 px) : accueil (haut, phrase de conclusion qui s'éclaire au défilement, les quatre parties), puis l'application à barre latérale (le cas, la carte en 4 couches, l'atelier 3D, le pilotage, le détail) et le pied de page.
+
+Contraintes fixes : identité sombre (bleu nuit #101B2A, turquoise #6DDCCF, or #E8CF9F), polices Playfair Display / Space Grotesk / JetBrains Mono, scène 3D de l'atelier inchangée, aucun achat ni ressource payante, mouvement réduit respecté, pas de texte en dégradé ni d'étiquette au-dessus des titres.
+
+Ce que j'attends :
+1. Ce qui fait « amateur » ou « gabarit » au premier coup d'œil, écran par écran (numéro de la vignette).
+2. Les 8 changements qui amélioreraient le plus l'esthétique, classés par impact. Pour chacun : quoi, pourquoi, et comment avec des valeurs concrètes (tailles, espacements, couleurs hex, rayons, ombres, durées d'animation).
+3. Une idée forte et originale pour l'écran d'accueil au-dessus de la ligne de flottaison.
+
+Réponse en français, structurée, sans code complet.
