@@ -174,7 +174,7 @@ export function Landing({ isAboutOpen, setIsAboutOpen }) {
             <h1 id="hero-title" data-testid="hero-main-title" className="hero-title" aria-label="Outiller la gestion des sinistres : à quelle condition ?"><SplitWords text={"Outiller la gestion des sinistres : à quelle condition ?"} /></h1>
             <p className="hero-answer">
               <strong>Oui, en pilote de 6 mois, si le temps libéré est réaffecté.</strong>{" "}
-              Le travail complet d'un business analyst sur un assureur fictif : de l'atelier avec les gestionnaires jusqu'au déploiement, en passant par les user stories, la recette, les indicateurs, le SQL et une décision vérifiée.
+              Le travail d'un business analyst sur un assureur fictif : de l'atelier avec les gestionnaires jusqu'au déploiement, en passant par les user stories, la recette, les indicateurs, le SQL et une décision vérifiée.
             </p>
             <div className="hero-actions">
               <a href={hrefOf("cas")} data-testid="hero-cta-explore-case" className="btn btn-primary focus-ring">Explorer le cas<ArrowRight className="w-4 h-4" aria-hidden="true" /></a>

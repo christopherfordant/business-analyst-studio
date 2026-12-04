@@ -12,7 +12,6 @@ const FIGURES = [
   ["67,6 %", "temps libéré réaffecté"],
   ["−5,8 min", "effet attribuable à l'outil"],
   ["10", "user stories tracées"],
-  ["31", "cas de test en recette"],
   ["3", "requêtes SQL vérifiées"],
   ["2", "processus BPMN 2.0"],
 ];
