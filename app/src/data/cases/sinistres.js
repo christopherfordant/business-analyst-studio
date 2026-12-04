@@ -26,12 +26,14 @@ export const sinistresCase = {
   sources: [
     { label: 'Synthèse en 2 pages (PDF)', href: `${REPO}/synthese-ba.pdf` },
     { label: 'Cadrage', href: `${REPO}/cadrage.md` },
+    { label: 'Atelier avec les gestionnaires', href: `${REPO}/atelier-gestionnaires.md` },
     { label: 'Processus AS-IS / TO-BE (BPMN)', href: `${REPO}/processus.md` },
     { label: 'User stories', href: `${REPO}/user-stories.md` },
     { label: 'Indicateurs', href: `${REPO}/indicateurs.md` },
     { label: 'Cadrer l’IA', href: `${REPO}/ia-et-donnees.md` },
     { label: 'Recommandation', href: `${REPO}/recommandation.md` },
     { label: 'Recette', href: `${REPO}/recette.md` },
+    { label: 'Déploiement', href: `${REPO}/deploiement.md` },
     { label: 'Données et SQL', href: `${REPO}/donnees/README.md` },
   ],
 };

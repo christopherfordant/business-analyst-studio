@@ -22,6 +22,8 @@ Irritants observés (fictifs, issus d'entretiens imaginés pour le cas) :
 | I-4 | Courrier de décision rédigé à la main | Gestionnaire | Temps perdu, formulations hétérogènes | Pas de modèles de courrier partagés |
 | I-5 | Le temps gagné par d'anciens projets n'a jamais été mesuré | Direction | Doute sur la valeur réelle des projets d'outillage | Aucun indicateur de réaffectation défini avant les projets |
 
+Les causes racines ont été vérifiées avec les gestionnaires : quatre confirmées, une nuancée ([compte rendu d'atelier](atelier-gestionnaires.md)).
+
 L'irritant I-5 explique la prudence de la recommandation : un gain de temps n'a de valeur que s'il est **réaffecté**.
 
 ### Le problème formulé
