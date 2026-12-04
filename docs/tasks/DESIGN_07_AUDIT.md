@@ -34,3 +34,16 @@ Laissé en place, motivé : palette turquoise sur fond sombre et halos (contrat 
 | Tests | Fait | npm test 24/24 ; Playwright atelier 10/10 (dont chevauchement à 4 largeurs) et parcours 9/9 ; build au vert |
 | Détecteur source | Aucune alerte | `impeccable detect --json --changed` |
 | Scène 3D, moteur, critères §13 | Inchangés | Seuls des calques DOM de l'atelier changent ; canevas, `simulationEngine.js` et critères intacts |
+
+## Second audit (17/20) and its corrections
+
+| Finding | Fix |
+|---|---|
+| P2 targets: formula sliders 16 px, "Voir les valeurs mois par mois" 20 px | `min-h-6` (24 px), 44 px on touch screens (`.sim-range`); `py-0.5` on the summary |
+| P2 hard-coded colours in the legacy components | Palette added to `tailwind.config.js` (`studio-*` dark, `paper-*` for the light isA variant); 199 arbitrary classes renamed. Pixel proof: captures of cas, pilotage, detail and atelier identical before and after (0 to 2 pixels) |
+| P3 unbalanced heading, isolated word | `text-balance` on the panel titles, `text-pretty` on the help text |
+| class-check | The Tailwind compilation announced in the first PR was missing (only the comment had changed): fixed, the compiled output is now counted |
+
+Note: a Tailwind configuration change requires restarting `npm run dev`.
+
+Checks: rendered detector on the 5 pages, only the motivated palette alerts remain; npm test 24/24; Playwright 19/19 (1.7 min); build; source detector with no alerts.

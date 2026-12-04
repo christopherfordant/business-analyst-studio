@@ -29,8 +29,8 @@ export function ProcessFlowComparator({ isA }) {
       data-testid="process-comparator-container"
       className={`rounded-3xl border transition-colors p-5 sm:p-8 ${
         isA
-          ? "bg-[#FAF8F2] border-[#DDD8C7] text-[#123B32]"
-          : "bg-[#152438] border-[#283E5C] text-[#F0F6FC]"
+          ? "bg-paper-bg border-paper-line text-studio-deep"
+          : "bg-studio-panel border-studio-line text-studio-ink"
       }`}
     >
       {/* Header & Modes Selector */}
@@ -40,21 +40,21 @@ export function ProcessFlowComparator({ isA }) {
             <span
               className={`text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full font-bold ${
                 isA
-                  ? "bg-[#123B32] text-[#D1E894]"
-                  : "bg-[#6DDCCF] text-[#101B2A]"
+                  ? "bg-studio-deep text-paper-lime"
+                  : "bg-studio-teal text-studio-page"
               }`}
             >
               Modélisation Métier
             </span>
             <span
-              className={`text-xs ${isA ? "text-[#4B6358]" : "text-[#8BA2C1]"}`}
+              className={`text-xs ${isA ? "text-paper-ink" : "text-studio-slate"}`}
             >
               Parcours Sinistre : 5 étapes illustratives
             </span>
           </div>
           <h3
-            className={`text-xl sm:text-2xl font-bold mt-1 ${
-              isA ? "font-serif text-[#123B32]" : "font-sans text-[#F0F6FC]"
+            className={`text-xl sm:text-2xl font-bold mt-1 text-balance ${
+              isA ? "font-serif text-studio-deep" : "font-sans text-studio-ink"
             }`}
           >
             Séquence AS-IS (30 min) vs Cible TO-BE (24 min)
@@ -68,8 +68,8 @@ export function ProcessFlowComparator({ isA }) {
           aria-label="Vue du processus"
           className={`pill-track flex items-center p-1 rounded-xl border self-start sm:self-auto ${
             isA
-              ? "bg-[#F4F2EA] border-[#DDD8C7]"
-              : "bg-[#1B2B40] border-[#283E5C]"
+              ? "bg-paper-alt border-paper-line"
+              : "bg-studio-raise border-studio-line"
           }`}
         >
           <button
@@ -79,11 +79,11 @@ export function ProcessFlowComparator({ isA }) {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               viewMode === "as_is"
                 ? isA
-                  ? "bg-[#123B32] text-[#F4F2EA] shadow-sm font-semibold"
-                  : "bg-[#6DDCCF] text-[#101B2A] shadow-sm font-semibold"
+                  ? "bg-studio-deep text-paper-alt shadow-sm font-semibold"
+                  : "bg-studio-teal text-studio-page shadow-sm font-semibold"
                 : isA
-                ? "text-[#4B6358] hover:text-[#123B32]"
-                : "text-[#8BA2C1] hover:text-[#F0F6FC]"
+                ? "text-paper-ink hover:text-studio-deep"
+                : "text-studio-slate hover:text-studio-ink"
             }`}
           >
             Vue AS-IS (30 min)
@@ -95,11 +95,11 @@ export function ProcessFlowComparator({ isA }) {
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               viewMode === "to_be"
                 ? isA
-                  ? "bg-[#123B32] text-[#D1E894] shadow-sm font-semibold"
-                  : "bg-[#6DDCCF] text-[#101B2A] shadow-sm font-semibold"
+                  ? "bg-studio-deep text-paper-lime shadow-sm font-semibold"
+                  : "bg-studio-teal text-studio-page shadow-sm font-semibold"
                 : isA
-                ? "text-[#4B6358] hover:text-[#123B32]"
-                : "text-[#8BA2C1] hover:text-[#F0F6FC]"
+                ? "text-paper-ink hover:text-studio-deep"
+                : "text-studio-slate hover:text-studio-ink"
             }`}
           >
             Vue TO-BE (24 min)
@@ -111,11 +111,11 @@ export function ProcessFlowComparator({ isA }) {
             className={`hidden sm:block px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               viewMode === "compare"
                 ? isA
-                  ? "bg-[#123B32] text-[#FAF8F2] shadow-sm font-semibold"
-                  : "bg-[#6DDCCF] text-[#101B2A] shadow-sm font-semibold"
+                  ? "bg-studio-deep text-paper-bg shadow-sm font-semibold"
+                  : "bg-studio-teal text-studio-page shadow-sm font-semibold"
                 : isA
-                ? "text-[#4B6358] hover:text-[#123B32]"
-                : "text-[#8BA2C1] hover:text-[#F0F6FC]"
+                ? "text-paper-ink hover:text-studio-deep"
+                : "text-studio-slate hover:text-studio-ink"
             }`}
           >
             Comparaison
@@ -135,11 +135,11 @@ export function ProcessFlowComparator({ isA }) {
               className={`text-left p-3 rounded-2xl border transition-all ${
                 isSelected
                   ? isA
-                    ? "bg-[#123B32] text-[#F4F2EA] shadow-md ring-2 ring-[#D1E894]"
-                    : "bg-[#1B2B40] text-[#F0F6FC] shadow-md ring-2 ring-[#6DDCCF]"
+                    ? "bg-studio-deep text-paper-alt shadow-md ring-2 ring-paper-lime"
+                    : "bg-studio-raise text-studio-ink shadow-md ring-2 ring-studio-teal"
                   : isA
-                  ? "bg-[#F4F2EA] border-[#DDD8C7] hover:bg-[#EBE6D5] text-[#123B32]"
-                  : "bg-[#1B2B40]/60 border-[#283E5C] hover:bg-[#1B2B40] text-[#F0F6FC]"
+                  ? "bg-paper-alt border-paper-line hover:bg-paper-line-2 text-studio-deep"
+                  : "bg-studio-raise/60 border-studio-line hover:bg-studio-raise text-studio-ink"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -151,8 +151,8 @@ export function ProcessFlowComparator({ isA }) {
                     className={`text-[11px] font-mono px-1.5 py-0.5 rounded font-bold ${
                       isSelected
                         ? isA
-                          ? "bg-[#D1E894] text-[#123B32]"
-                          : "bg-[#6DDCCF] text-[#101B2A]"
+                          ? "bg-paper-lime text-studio-deep"
+                          : "bg-studio-teal text-studio-page"
                         : "bg-emerald-500/20 text-emerald-400"
                     }`}
                   >
@@ -184,8 +184,8 @@ export function ProcessFlowComparator({ isA }) {
       <div
         className={`p-5 rounded-2xl border transition-colors ${
           isA
-            ? "bg-[#F4F2EA] border-[#DDD8C7]"
-            : "bg-[#1B2B40] border-transparent"
+            ? "bg-paper-alt border-paper-line"
+            : "bg-studio-raise border-transparent"
         }`}
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-inherit">
@@ -193,8 +193,8 @@ export function ProcessFlowComparator({ isA }) {
             <span
               className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs ${
                 isA
-                  ? "bg-[#123B32] text-[#D1E894]"
-                  : "bg-[#6DDCCF] text-[#101B2A]"
+                  ? "bg-studio-deep text-paper-lime"
+                  : "bg-studio-teal text-studio-page"
               }`}
             >
               {currentStepData.step}
@@ -206,8 +206,8 @@ export function ProcessFlowComparator({ isA }) {
           <div
             className={`text-xs font-mono px-2.5 py-1 rounded-full ${
               isA
-                ? "bg-[#EBE6D5] text-[#123B32]"
-                : "bg-[#152438] text-[#8BA2C1]"
+                ? "bg-paper-line-2 text-studio-deep"
+                : "bg-studio-panel text-studio-slate"
             }`}
           >
             Rôle clé : {currentStepData.role}
@@ -219,8 +219,8 @@ export function ProcessFlowComparator({ isA }) {
           <div
             className={`p-4 rounded-xl border ${
               isA
-                ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                : "bg-[#152438] border-transparent"
+                ? "bg-paper-bg border-paper-line"
+                : "bg-studio-panel border-transparent"
             }`}
           >
             <div className="flex items-center justify-between mb-2">
@@ -238,8 +238,8 @@ export function ProcessFlowComparator({ isA }) {
           <div
             className={`p-4 rounded-xl border ${
               isA
-                ? "bg-[#FAF8F2] border-[#BDD876]"
-                : "bg-[#152438] border-transparent"
+                ? "bg-paper-bg border-paper-lime-2"
+                : "bg-studio-panel border-transparent"
             }`}
           >
             <div className="flex items-center justify-between mb-2">

@@ -286,3 +286,5 @@ html{scroll-padding-top:6rem;background:var(--page)}
 .trace-link{display:inline-block;min-height:24px;padding-block:4px}
 .page-section > p, figcaption, .scene-scale, .pilot-inject p{max-width:62ch;text-wrap:pretty}
 #pilot-verdict-label{text-wrap:balance}
+/* Audit 2 (2026-12-04): formula sliders reach 44 px on touch screens (24 px elsewhere via min-h-6). */
+@media (pointer:coarse){.sim-range{min-height:44px}}
