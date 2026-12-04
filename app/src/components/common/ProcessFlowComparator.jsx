@@ -143,23 +143,23 @@ export function ProcessFlowComparator({ isA }) {
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-mono opacity-80 uppercase">
+                <span className="text-[11px] font-mono opacity-80 uppercase">
                   Étape {s.step}/5
                 </span>
                 {s.saved_time > 0 ? (
                   <span
-                    className={`text-[10px] font-mono px-1.5 py-0.2 rounded font-bold ${
+                    className={`text-[11px] font-mono px-1.5 py-0.5 rounded font-bold ${
                       isSelected
                         ? isA
                           ? "bg-[#D1E894] text-[#123B32]"
                           : "bg-[#6DDCCF] text-[#101B2A]"
-                        : "bg-emerald-500/20 text-emerald-500"
+                        : "bg-emerald-500/20 text-emerald-400"
                     }`}
                   >
                     -{s.saved_time} min
                   </span>
                 ) : (
-                  <span className="text-[10px] font-mono opacity-50">0 min</span>
+                  <span className="text-[11px] font-mono opacity-50">0 min</span>
                 )}
               </div>
 
@@ -170,7 +170,7 @@ export function ProcessFlowComparator({ isA }) {
                   {viewMode === "to_be" ? `${s.to_be_time} min` : `${s.as_is_time} min`}
                 </span>
                 {viewMode === "compare" && (
-                  <span className="text-[10px]">
+                  <span className="text-[11px]">
                     {s.as_is_time}m → {s.to_be_time}m
                   </span>
                 )}
@@ -185,7 +185,7 @@ export function ProcessFlowComparator({ isA }) {
         className={`p-5 rounded-2xl border transition-colors ${
           isA
             ? "bg-[#F4F2EA] border-[#DDD8C7]"
-            : "bg-[#1B2B40] border-[#283E5C]"
+            : "bg-[#1B2B40] border-transparent"
         }`}
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-inherit">
@@ -220,14 +220,14 @@ export function ProcessFlowComparator({ isA }) {
             className={`p-4 rounded-xl border ${
               isA
                 ? "bg-[#FAF8F2] border-[#DDD8C7]"
-                : "bg-[#152438] border-[#283E5C]"
+                : "bg-[#152438] border-transparent"
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono font-bold text-rose-500 uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-rose-400 uppercase tracking-wider">
                 État actuel (AS-IS) · {currentStepData.as_is_time} min
               </span>
-              <Clock className="w-3.5 h-3.5 text-rose-500" />
+              <Clock className="w-3.5 h-3.5 text-rose-400" />
             </div>
             <p className="text-xs sm:text-sm leading-relaxed opacity-90">
               {currentStepData.as_is}
@@ -239,14 +239,14 @@ export function ProcessFlowComparator({ isA }) {
             className={`p-4 rounded-xl border ${
               isA
                 ? "bg-[#FAF8F2] border-[#BDD876]"
-                : "bg-[#152438] border-[#6DDCCF]/40"
+                : "bg-[#152438] border-transparent"
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-mono font-bold text-emerald-500 uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
                 Cible optimisée (TO-BE) · {currentStepData.to_be_time} min
               </span>
-              <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
+              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
             </div>
             <p className="text-xs sm:text-sm leading-relaxed opacity-90">
               {currentStepData.to_be}
@@ -266,7 +266,7 @@ export function ProcessFlowComparator({ isA }) {
             <span className="font-bold opacity-80 font-mono">
               Composant SI mobilisé :
             </span>{" "}
-            <span className="font-mono text-[11px] opacity-90">
+            <span className="font-mono text-xs opacity-90">
               {currentStepData.systemImpact}
             </span>
           </div>

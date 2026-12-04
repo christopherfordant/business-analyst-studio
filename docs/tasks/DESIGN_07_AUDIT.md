@@ -1,0 +1,36 @@
+# DESIGN-07 · Corrections de l'audit impeccable et Tailwind compilé
+
+Date : 2026-12-04. Demandes utilisateur : « fais toutes les corrections dans une PR », « hésite pas à utiliser Tailwind CSS en plus », « installe-le ». Audit de départ : 14/20 (rapport local `.impeccable/audit/2026-12-04T13-00-01Z__project.md`).
+
+## Tailwind CSS
+
+Tailwind 3.4.17 (la version de la feuille figée `src/index.css`) est installé en dépendance de développement et branché par PostCSS. Il compile la couche `utilities` seulement (`src/tailwind.css`, `corePlugins.preflight: false`) : base, préflight et variables restent dans `index.css`, l'apparence existante ne change pas. Preuve : captures pleine page avec et sans la couche, écart de pixels égal au bruit entre deux captures identiques (accueil animé ; 0 à 286 pixels sur les autres pages). `tools/class-check.mjs` compte désormais la sortie compilée. Une classe utilitaire nouvelle fonctionne sans retoucher `index.css`.
+
+## Corrections
+
+| Constat de l'audit | Correction |
+|---|---|
+| P1 contraste : `--faint` #6F8AA6 à 4,48:1 sur les panneaux | `--faint` #7C97B3 (5,3:1 sur #142234, 4,8:1 sur #192A3C) |
+| P1 contraste : rôle de l'option choisie de la carte 3,4:1 | Rôle en `--muted` sur l'option choisie (5,8:1) |
+| P1 contraste : écarts verts/rouges (4,2 et 4,3:1), pastille « 0 % » (3,4:1) | emerald-400, rose-400 (5,5 / 5,8 / 4,8:1) |
+| P1 texte utile < 11 px | Atelier : toute l'interface de la scène à 11 px minimum (8 et 9 px auparavant), textes de lecture à 12 px ; composants hérités : `text-[10px]` → 11 px, paragraphes `text-[11px]` → `text-xs` (12 px) ; numéros de la barre latérale, du pied de page et de l'accueil à 11 px minimum ; en-têtes de tableau et notes à 12,5 px |
+| P2 cartes imbriquées (atelier ×15, cas ×2) | Les tuiles intérieures perdent leur bordure et gardent leur teinte (état positif ou négatif lisible) ; la lecture textuelle de la projection n'a plus de cadre |
+| P2 niveau de titre sauté (h2 → h4) | Notes de la scène en h3 (`sceneFactory.js`, style inchangé) |
+| P2 cibles tactiles | Curseurs 24 px (44 px au doigt), zone cliquable élargie des étiquettes de la scène sans changer le dessin, liens du pied de page, du fil d'Ariane et « Voir en taille réelle » à 24 px |
+| P2 couleurs en dur | 106 valeurs d'app.css et journey.css remplacées par les variables existantes (`--ink`, `--teal`, `--gold`, `--panel`…) ; sélecteurs de classes utilitaires échappés laissés tels quels |
+| P3 lignes longues et mots isolés | Mesure 62 ch sur les paragraphes de section, légendes et notes ; `text-wrap: pretty`, verdict équilibré |
+| Classe invalide `py-0.2` | `py-0.5` |
+
+Mobile (≤ 440 px) : la note « Projection · M12 » de la scène est masquée ; agrandie, elle chevauchait l'étiquette M12, et ses trois valeurs sont déjà sur les étiquettes et dans la ligne d'échelle sous la scène.
+
+Laissé en place, motivé : palette turquoise sur fond sombre et halos (contrat visuel §2), logotype éclairé du pied de page (DEC-037), curseur clignotant de l'en-tête (s'arrête en mouvement réduit, testé).
+
+## Vérifications
+
+| Critère | Statut | Preuve |
+|---|---|---|
+| Détecteur rendu, 5 pages | Contraste, texte trop petit, cartes imbriquées, titre sauté : 0 | `impeccable detect` sur chaque route ; restent les alertes de palette motivées ci-dessus et un titre déséquilibré |
+| Rendu 1440 et 390 | Fait | Captures de l'atelier relues ; aucun débordement ; aucune erreur JavaScript |
+| Tests | Fait | npm test 24/24 ; Playwright atelier 10/10 (dont chevauchement à 4 largeurs) et parcours 9/9 ; build au vert |
+| Détecteur source | Aucune alerte | `impeccable detect --json --changed` |
+| Scène 3D, moteur, critères §13 | Inchangés | Seuls des calques DOM de l'atelier changent ; canevas, `simulationEngine.js` et critères intacts |

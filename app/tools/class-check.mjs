@@ -1,5 +1,6 @@
 // Lists className tokens used in the given JSX files that no stylesheet defines.
-// index.css is a frozen utility build: a missing class silently renders nothing (lot 3).
+// index.css is a frozen utility build; since the audit fixes, Tailwind 3.4.17 also compiles the utilities
+// the sources use (src/tailwind.css), so its output counts too. A class with no rule still renders nothing.
 // Usage: node tools/class-check.mjs src/App.jsx src/components/journey/*.jsx
 import fs from 'node:fs';
 import path from 'node:path';

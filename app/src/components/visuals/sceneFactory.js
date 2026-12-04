@@ -229,8 +229,8 @@ export function createScene(host, kind, initial, callbacks, reduced, templates) 
     const last = model.buildings.length / 2 - 1, cap = model.buildings.find(b => b.id === `capacity-${last}`), net = model.buildings.find(b => b.id === `net-${last}`);
     const node = id => model.nodes?.find(n => n.id === id);
     const row = (k, v) => `<span>${k}</span><b>${v}</b>`;
-    notes[0].innerHTML = `<h4>Projection · M${last}</h4>${row('Capacité valorisée', formatMetric(cap?.value, '€'))}${row('Cumul net', formatMetric(net?.value, '€'))}${row('Échelle', `± ${formatMetric(model.scale, '€')}`)}`;
-    notes[1].innerHTML = `<h4>Scénario</h4>${row('Gain net mensuel', formatMetric(node('net')?.value, '€/mois'))}${row('ROI théorique', formatMetric(node('roi')?.value, '%'))}${row('Délai théorique', formatMetric(node('payback')?.value, 'mois'))}`;
+    notes[0].innerHTML = `<h3>Projection · M${last}</h3>${row('Capacité valorisée', formatMetric(cap?.value, '€'))}${row('Cumul net', formatMetric(net?.value, '€'))}${row('Échelle', `± ${formatMetric(model.scale, '€')}`)}`;
+    notes[1].innerHTML = `<h3>Scénario</h3>${row('Gain net mensuel', formatMetric(node('net')?.value, '€/mois'))}${row('ROI théorique', formatMetric(node('roi')?.value, '%'))}${row('Délai théorique', formatMetric(node('payback')?.value, 'mois'))}`;
   }
   function update(next) {
     model = next;

@@ -88,7 +88,7 @@ export function ProfileSelector({ profile, setProfile, isA }) {
           Perspective de lecture
         </span>
         <span
-          className={`text-[10px] px-2 py-0.5 rounded-full ${
+          className={`text-[11px] px-2 py-0.5 rounded-full ${
             isA
               ? "bg-[#1B2B40] text-[#F0F6FC]"
               : "bg-[#1B2B40] text-[#6DDCCF]"
@@ -119,7 +119,7 @@ export function ProfileSelector({ profile, setProfile, isA }) {
             >
               <div className="text-xs font-bold leading-tight">{p.label}</div>
               <div
-                className={`text-[10px] mt-0.5 truncate ${
+                className={`text-[11px] mt-0.5 truncate ${
                   isSelected
                     ? isA
                       ? "text-[#6DDCCF]"

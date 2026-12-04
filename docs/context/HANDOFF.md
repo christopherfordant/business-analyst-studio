@@ -118,3 +118,6 @@ PR #11 puis #12 (reciblée vers main) fusionnées par `gh pr merge` à la demand
 
 ## Hook de design Impeccable (2026-12-04, Claude) — verrou libéré
 `/impeccable hooks on` à la demande de l'utilisateur : hook actif pour Claude Code (`.claude/settings.local.json`, local) et Codex (`.codex/hooks.json`, PR #14 fusionnée ; à approuver une fois via `/hooks` dans Codex). Exclusions de détecteur dans `.impeccable/config.json` (ignoré par git, local) : police Space Grotesk (police imposée, DEC-034), texte en dégradé dans journey.css (logotype du pied de page, DEC-037), texte petit dans docs/cas-sinistres/synthese-ba.html (source imprimable A4 du PDF). Aucune PR ouverte ; prochaine action : demande utilisateur.
+
+## Corrections de l'audit et Tailwind (2026-12-04, Claude, DEC-041) — verrou libéré
+Branche audit-corrections. Tailwind 3.4.17 compilé (app/tailwind.config.js, app/postcss.config.js, app/src/tailwind.css ; utilities seulement), class-check adapté. Corrections dans app.css, journey.css, atelier3d.css, sceneFactory.js (h4 → h3), SharedSimulator.jsx, ProcessFlowComparator.jsx, NavigationAndModals.jsx. Revue : docs/tasks/DESIGN_07_AUDIT.md. Prochaine action : accord utilisateur pour fusionner.
