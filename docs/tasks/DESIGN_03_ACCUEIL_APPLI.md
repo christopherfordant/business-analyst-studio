@@ -45,3 +45,21 @@ Aucun code copié ; tout est réécrit en CSS et React, sans dépendance.
 
 - `animation-timeline` n'existe pas encore dans Firefox et Safari : la page y reste statique, sans perte de contenu.
 - L'image de l'atelier sur l'accueil (`app/public/previews/atelier-city.jpg`) est une capture de la démo : à refaire si la scène change.
+
+## En-têtes (DEC-037, 2026-12-04)
+
+Demande utilisateur : un en-tête aussi beau et original que le pied de page. Fichier : `app/src/components/app/Header.jsx`.
+
+| Élément | Application | Accueil |
+|---|---|---|
+| Identité terminal du pied de page | Invite `ba@studio:~/sinistres/<page> $`, `~` et `sinistres` sont des liens, la page se tape à chaque changement, curseur clignotant | Marque `studio.ba` et numéros 01 à 04 en police à chasse fixe |
+| Données réelles du cas | Ligne d'état à chevrons : décision calculée (lien vers le pilotage), KPI-06 mesuré, cas fictif | Puce du verdict avec KPI-06, lien vers le pilotage |
+| Mouvement | Bord inférieur éclairé sous le pointeur ; barre de progression conservée | Capsule qui se resserre après 24 px de défilement ; pastille qui glisse vers le lien survolé ou focalisé ; bord éclairé |
+
+| Critère | Statut | Preuve |
+|---|---|---|
+| Rendu 1440 et 390 | Fait | Captures de l'en-tête de l'accueil (haut de page et après défilement) et de l'application relues |
+| Pas de flou d'arrière-plan | Fait | Fond opaque à 95 % (leçon DEC-035) |
+| Mouvement réduit, pointeur grossier | Fait | Lumière désactivée hors pointeur fin ; frappe et curseur coupés (test « living design » : animation du curseur à `none`) |
+| `data-testid` conservés | Fait | `persistent-header`, `compliance-badge-header`, `header-sim-reset-btn`, `modal-about-trigger` |
+| Tests | Fait | Test « living design » complété (invite = page active, ligne d'état = décision calculée) |

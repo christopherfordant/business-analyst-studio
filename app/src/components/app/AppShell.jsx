@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, BarChart3, BookOpen, Box, External
 import { PAGES, hrefOf } from "@/lib/router";
 import { useSlidingPill } from "@/lib/useSlidingPill";
 import { AboutDialog, ScrollProgress } from "@/components/common/NavigationAndModals";
+import { StatusLine, TermPath, useEdgeGlow } from "./Header";
 import "./app.css";
 
 const ICONS = { cas: BookOpen, atelier: Box, pilotage: BarChart3, detail: FileSearch };
@@ -22,6 +23,7 @@ function Brand() {
 export function AppShell({ route, verdict, onReset, isAboutOpen, setIsAboutOpen, children }) {
   const side = useRef(null);
   const tabs = useRef(null);
+  const glow = useEdgeGlow();
   useSlidingPill(side, route);
   useSlidingPill(tabs, route);
   const index = PAGES.findIndex(p => p.route === route);
@@ -67,18 +69,12 @@ export function AppShell({ route, verdict, onReset, isAboutOpen, setIsAboutOpen,
       </aside>
 
       <div className="app-main">
-        <header data-testid="persistent-header" className="app-topbar">
+        <header ref={glow} data-testid="persistent-header" className="app-topbar">
           <div className="app-topbar-row">
             <div className="app-topbar-brand"><Brand /></div>
-            <nav aria-label="Fil d'Ariane" className="crumbs">
-              <a href={hrefOf("home")} className="focus-ring">Accueil</a>
-              <span aria-hidden="true">/</span>
-              <span>Cas sinistres</span>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page" className="crumbs-current">{page?.name}</span>
-            </nav>
+            {page && <TermPath page={page} />}
             <div className="app-topbar-actions">
-              <span data-testid="compliance-badge-header" className="live-badge">Cas fictif · Données simulées</span>
+              <StatusLine />
               <button type="button" data-testid="header-sim-reset-btn" onClick={onReset} className="topbar-btn focus-ring" title="Réinitialiser les paramètres du scénario">
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /><span className="topbar-btn-label">Réinitialiser</span>
               </button>
@@ -97,6 +93,7 @@ export function AppShell({ route, verdict, onReset, isAboutOpen, setIsAboutOpen,
             </nav>
           </div>
           <ScrollProgress />
+          <span className="edge-glow" aria-hidden="true" />
         </header>
 
         <main id="main" tabIndex={-1} className="app-content">
