@@ -112,15 +112,23 @@
   <tr><td>KPI-06 Taux de concrétisation</td><td>67,6 % (mai à juillet)</td><td>—</td><td>—</td><td>≥ 61,1 %</td><td class="ok">Atteinte</td></tr>
   <tr><td>KPI-07 Corrections du pré-remplissage</td><td>7,0 %</td><td>—</td><td>—</td><td>≤ 10 %</td><td class="ok">Atteinte</td></tr>
 </table>
-<p><b>Décision calculée : généraliser.</b> KPI-03 montre pourquoi le témoin est indispensable : la hausse brute (+21,6 points) semble dépasser la cible, mais la cellule sans outil a progressé de 8,8 points sur la même période. Cette cible n'est pas une condition de décision ; elle est signalée avant d'étendre (US-04, US-05).</p>
-<p>Les chiffres viennent de trois requêtes SQL commentées (effet attribuable, médiane en jours ouvrés, décision) sur un modèle de 8 tables ; des tests automatisés vérifient que le SQL et le tableau de bord de la démo donnent les mêmes valeurs.</p>
+<p><b>Décision calculée : généraliser.</b> KPI-03 montre pourquoi le témoin est indispensable : la hausse brute (+21,6 points) semble dépasser la cible, mais la cellule sans outil a progressé de 8,8 points. Hors règle de décision, l'écart est signalé avant d'étendre (US-04, US-05).</p>
+<p>Chiffres issus de trois requêtes SQL commentées sur un modèle de 8 tables ; des tests vérifient que le SQL et le tableau de bord de la démo concordent.</p>
 
-<h2>7. Risques principaux et limites</h2>
+<h2>7. Du terrain à la mise en service</h2>
+<table>
+  <tr><th>Étape</th><th>Ce qu'elle a apporté</th></tr>
+  <tr><td>Atelier avec les gestionnaires</td><td>Causes racines vérifiées (4 confirmées, 1 nuancée) ; 3 exigences devenues critères d'acceptation ; décision automatique proposée, écartée par le sponsor (E1)</td></tr>
+  <tr><td>Recette</td><td>31 cas de test tracés aux critères, 2 campagnes, 4 anomalies dont un manque de la spécification corrigé avant le lancement ; go avec une réserve mineure</td></tr>
+  <tr><td>Déploiement</td><td>Bascule en deux étapes, sans reprise du stock pour ne pas fausser la mesure ; retour arrière en une heure, répété avant le go</td></tr>
+</table>
+
+<h2>8. Risques principaux et limites</h2>
 <ul>
   <li><b>Le temps libéré n'est pas réaffecté</b> (probabilité forte) : plan de réaffectation approuvé avant le pilote, suivi mensuel de KPI-06.</li>
-  <li><b>Perception d'une réduction d'effectif</b> : communiquer sur la réaffectation, pas sur les postes ; associer les représentants du personnel.</li>
+  <li><b>Perception d'une réduction d'effectif</b> (exprimée en atelier) : plan de réaffectation présenté aux représentants du personnel avant le pilote.</li>
   <li><b>Le pré-remplissage introduit des erreurs</b> : contrôle humain obligatoire, garde-fou KPI-07.</li>
-  <li><b>Limites</b> : cas et données fictifs ; toute extrapolation à un service entier demande un nouveau chiffrage des coûts, pas une multiplication.</li>
+  <li><b>Limites</b> : cas et données fictifs ; étendre à un service entier demande un nouveau chiffrage, pas une multiplication.</li>
 </ul>
 <p class="foot">Sources publiques : France Assureurs, <i>L'assurance habitation en 2025</i> ; CNIL, <i>Profilage et décision entièrement automatisée</i> (article 22 du RGPD). Démo : christopherfordant.github.io/business-analyst-studio</p>
 </body>
