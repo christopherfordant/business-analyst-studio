@@ -7,7 +7,7 @@
     "lock": null,
     "last_checkpoint": "DESIGN-07-AUDIT",
     "next_task": "TASK-007",
-    "next_action": "Merge the second audit PR (audit-corrections-2) after user approval; check the deployment.",
+    "next_action": "Fusionner la PR du second audit (audit-corrections-2) après accord utilisateur ; vérifier le déploiement.",
     "next_phase_authorized": true,
     "updated": "2026-12-04",
     "completed_checkpoints": [

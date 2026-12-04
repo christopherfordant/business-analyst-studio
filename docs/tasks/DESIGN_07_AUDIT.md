@@ -35,15 +35,15 @@ Laissé en place, motivé : palette turquoise sur fond sombre et halos (contrat 
 | Détecteur source | Aucune alerte | `impeccable detect --json --changed` |
 | Scène 3D, moteur, critères §13 | Inchangés | Seuls des calques DOM de l'atelier changent ; canevas, `simulationEngine.js` et critères intacts |
 
-## Second audit (17/20) and its corrections
+## Second audit (17/20) et ses corrections
 
-| Finding | Fix |
+| Constat | Correction |
 |---|---|
-| P2 targets: formula sliders 16 px, "Voir les valeurs mois par mois" 20 px | `min-h-6` (24 px), 44 px on touch screens (`.sim-range`); `py-0.5` on the summary |
-| P2 hard-coded colours in the legacy components | Palette added to `tailwind.config.js` (`studio-*` dark, `paper-*` for the light isA variant); 199 arbitrary classes renamed. Pixel proof: captures of cas, pilotage, detail and atelier identical before and after (0 to 2 pixels) |
-| P3 unbalanced heading, isolated word | `text-balance` on the panel titles, `text-pretty` on the help text |
-| class-check | The Tailwind compilation announced in the first PR was missing (only the comment had changed): fixed, the compiled output is now counted |
+| P2 cibles : curseurs du simulateur de formules 16 px, « Voir les valeurs mois par mois » 20 px | `min-h-6` (24 px), 44 px sur écran tactile (`.sim-range`) ; `py-0.5` sur le résumé |
+| P2 couleurs en dur dans les composants hérités | Palette dans `tailwind.config.js` (`studio-*` sombre, `paper-*` pour la variante claire isA) ; 199 classes arbitraires renommées. Preuve au pixel : captures du cas, du pilotage, du détail et de l'atelier identiques avant et après (0 à 2 pixels) |
+| P3 titre déséquilibré, mot isolé | `text-balance` sur les titres de panneau, `text-pretty` sur les aides |
+| class-check | La compilation Tailwind annoncée dans la première PR manquait (seul le commentaire avait changé) : corrigé, la sortie compilée est désormais comptée |
 
-Note: a Tailwind configuration change requires restarting `npm run dev`.
+À noter : un changement de `tailwind.config.js` demande de relancer `npm run dev`.
 
-Checks: rendered detector on the 5 pages, only the motivated palette alerts remain; npm test 24/24; Playwright 19/19 (1.7 min); build; source detector with no alerts.
+Vérifications : détecteur rendu sur les 5 pages, seules restent les alertes de palette motivées ; npm test 24/24 ; Playwright 19/19 (1,7 min) ; build ; détecteur source sans alerte.
