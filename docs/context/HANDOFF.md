@@ -112,3 +112,6 @@ Branche couches-texture, créée depuis esthetique-gpt (PR #11 non fusionnée) :
 
 ## Carottage (2026-12-04, Claude, DEC-040) — verrou libéré
 Même branche couches-texture (PR #12) : la pile de blocs est remplacée par une carotte en quatre strates de matière, choisie par l'utilisateur. Modifiés : IsometricDiagram.jsx, styles `core-*` dans app.css (les `stk-*` sont retirés). Prochaine action : accord utilisateur pour fusionner #11 puis #12.
+
+## Fusion #11 et #12 (2026-12-04, Claude) — verrou libéré
+PR #11 puis #12 (reciblée vers main) fusionnées par `gh pr merge` à la demande explicite de l'utilisateur. Déploiement GitHub Pages réussi ; démo en ligne vérifiée : sculpture de l'accueil et carotte à 4 strates présentes, aucune erreur JavaScript.
