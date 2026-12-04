@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { useSlidingPill } from "@/lib/useSlidingPill";
+import { scrollToSection } from "@/lib/scrollToSection";
 import { FileText, GitBranch, ListChecks, Scale, ArrowRight } from "lucide-react";
 import asIsPng from "../../../../docs/cas-sinistres/bpmn/as-is.png";
 import toBePng from "../../../../docs/cas-sinistres/bpmn/to-be.png";
@@ -12,10 +14,7 @@ const BPMN = {
   "to-be": { src: toBePng, alt: "Processus TO-BE en BPMN : déclaration en ligne, pré-remplissage et contrôle de complétude par l'outil, relance automatique, le gestionnaire contrôle, instruit et décide, le responsable valide au-dessus du seuil, l'outil notifie après relecture.", caption: "TO-BE : 24 minutes de temps gestionnaire par dossier ; l'instruction et la décision restent humaines." },
 };
 
-function goTo(anchor) {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.getElementById(anchor)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-}
+const goTo = scrollToSection;
 
 function Heading({ icon: Icon, children, id }) {
   return (
@@ -28,6 +27,8 @@ function Heading({ icon: Icon, children, id }) {
 
 export function DetailSection({ caseData }) {
   const [view, setView] = useState("to-be");
+  const bpmnTrack = useRef(null);
+  useSlidingPill(bpmnTrack, view);
   const best = Math.max(...OPTIONS.filter(o => !o.failed).map(o => optionScore(o)));
   return (
     <section id="section-detail" aria-labelledby="detail-title" className="journey-surface text-[#F0F6FC]">
@@ -100,7 +101,7 @@ export function DetailSection({ caseData }) {
         {/* BPMN */}
         <div className="space-y-4">
           <Heading icon={GitBranch} id="detail-bpmn">Processus en BPMN 2.0</Heading>
-          <div className="bpmn-switch flex gap-2" role="group" aria-label="Choisir le processus">
+          <div ref={bpmnTrack} className="bpmn-switch pill-track flex gap-2" role="group" aria-label="Choisir le processus">
             {Object.keys(BPMN).map(k => (
               <button key={k} type="button" aria-pressed={view === k} onClick={() => setView(k)} data-testid={`bpmn-${k}`}
                 className="focus-ring">

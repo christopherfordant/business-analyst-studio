@@ -4,6 +4,7 @@ import "./journey.css";
 import { PILOT, generatePilotData } from "@/data/cases/sinistresPilote";
 import { computePilotKpis, buildKpiTable, THRESHOLDS } from "@/lib/pilotKpis";
 import { TRACEABILITY } from "@/data/cases/sinistresJourney";
+import { scrollToSection } from "@/lib/scrollToSection";
 
 const DATA_DOCS = "https://github.com/christopherfordant/business-analyst-studio/blob/main/docs/cas-sinistres/donnees";
 const SQL_FILES = [
@@ -22,10 +23,7 @@ const withUnit = (v, u, d) => (v === null || v === undefined ? "—" : `${nf(v, 
 
 const storiesFor = kpi => TRACEABILITY.filter(t => t.kpis.includes(kpi)).map(t => t.story).join(", ");
 
-function goTo(anchor) {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.getElementById(anchor)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-}
+const goTo = scrollToSection;
 
 /** KPI-01 per month, pilot vs control: one axis in minutes, target hairline, direct end labels, hover/focus readout. */
 function MinutesChart({ monthly }) {

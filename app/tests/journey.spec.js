@@ -33,7 +33,8 @@ test('detail: recommendation, option scores, BPMN switch and traceability links'
   await expect(page.getByTestId('bpmn-as-is')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('traceability-table').locator('tbody tr')).toHaveCount(10);
   await page.getByTestId('trace-US-10').getByRole('button').click();
-  await expect(page.locator('#section-atelier')).toBeInViewport();
+  // Software GPU: the 3D scene waking up takes one ~10 s frame; main already needed 19.4 s of the default 20 s (DEC-035).
+  await expect(page.locator('#section-atelier')).toBeInViewport({ timeout: 45000 });
   await expect(page.getByTestId('case-documents').locator('a')).toHaveCount(6);
 });
 
@@ -109,4 +110,35 @@ test('pilot dashboard shows the figures of the SQL queries and sends the measure
   await expect(page.getByTestId('sim-input-tauxRealisation')).toHaveValue(String(kpis.injection.tauxRealisation));
   await expect(page.locator('#section-atelier')).toBeInViewport();
   expect(errors).toEqual([]);
+});
+
+test('living design: the pill follows the active step, footer complete, motion stops when reduced', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const pill = () => page.evaluate(() => {
+    const nav = document.querySelector('nav.journey-steps');
+    const active = nav.querySelector('[aria-current="true"]');
+    return { x: parseFloat(nav.style.getPropertyValue('--pill-x')), w: parseFloat(nav.style.getPropertyValue('--pill-w')), ax: active.offsetLeft, aw: active.offsetWidth };
+  });
+  let p = await pill();
+  expect(p.x).toBe(p.ax); expect(p.w).toBe(p.aw);
+  await page.getByTestId('nav-section-pilotage').click();
+  await expect(page.getByTestId('nav-section-pilotage')).toHaveAttribute('aria-current', 'true');
+  await expect.poll(async () => { const q = await pill(); return q.x === q.ax && q.w === q.aw && q.x > 0; }).toBe(true);
+
+  const footer = page.getByTestId('site-footer');
+  await footer.scrollIntoViewIfNeeded();
+  await expect(footer.getByRole('link', { name: /Synthèse BA/ })).toHaveAttribute('href', /synthese-ba\.pdf$/);
+  await expect(footer.getByRole('link', { name: /Le détail/ })).toHaveAttribute('href', '#section-detail');
+  await footer.getByRole('button', { name: 'À propos' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const anim = await page.evaluate(() => ({
+    ticker: getComputedStyle(document.querySelector('.ticker-track')).animationName,
+    caret: getComputedStyle(document.querySelector('.site-footer .caret')).animationName,
+    beam: getComputedStyle(document.querySelector('.pilot-verdict'), '::before').display,
+  }));
+  expect(anim).toEqual({ ticker: 'none', caret: 'none', beam: 'none' });
 });

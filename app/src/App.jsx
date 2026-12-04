@@ -4,18 +4,17 @@ import { JourneyHeader, JOURNEY_STEPS } from "@/components/common/NavigationAndM
 import { RecitSection } from "@/components/journey/RecitSection";
 import { DetailSection } from "@/components/journey/DetailSection";
 import { PilotageSection } from "@/components/journey/PilotageSection";
+import { JourneyFooter } from "@/components/journey/JourneyFooter";
 import { Atelier } from "@/components/atelier/Atelier";
 import { PROFILES } from "@/data/caseStudyData";
 import { getCase } from "@/data/cases";
 import { useCaseSimulation } from "@/lib/useCaseSimulation";
+import { useLivingSurfaces } from "@/lib/useLivingSurfaces";
 import "@/components/journey/journey.css";
+import { scrollToSection } from "@/lib/scrollToSection";
 
 const caseData = getCase("sinistres");
 
-function scrollToSection(id) {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-}
 
 /**
  * Single journey (DEC-025): 1 · le cas (récit), 2 · l'atelier (3D + formules), 3 · le pilotage (lot 4), 4 · le détail.
@@ -26,16 +25,46 @@ export default function App() {
   const [profileId, setProfileId] = useState("recruteur");
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [activeSection, setActiveSection] = useState(JOURNEY_STEPS[0].id);
+  useLivingSurfaces();
   const profile = useMemo(() => PROFILES.find(p => p.id === profileId) || PROFILES[0], [profileId]);
 
   // Highlights the journey step whose section crosses the upper third of the viewport.
+  // During a navigation (click on a step or a link), the destination is shown at once and the observer
+  // waits for the scroll to end, so the pill moves once instead of through every section crossed.
   useEffect(() => {
+    let locked = false;
+    let fallback = 0;
+    const unlock = () => { locked = false; clearTimeout(fallback); };
     const observer = new IntersectionObserver(
-      entries => entries.forEach(e => e.isIntersecting && setActiveSection(e.target.id)),
+      entries => entries.forEach(e => !locked && e.isIntersecting && setActiveSection(e.target.id)),
       { rootMargin: "-30% 0px -60% 0px" },
     );
+    const onNavigate = e => {
+      setActiveSection(e.detail);
+      locked = true;
+      clearTimeout(fallback);
+      fallback = setTimeout(unlock, 4000);
+    };
     JOURNEY_STEPS.forEach(s => { const el = document.getElementById(s.id); if (el) observer.observe(el); });
-    return () => observer.disconnect();
+    window.addEventListener("journey:navigate", onNavigate);
+    window.addEventListener("scrollend", unlock);
+    return () => {
+      observer.disconnect();
+      clearTimeout(fallback);
+      window.removeEventListener("journey:navigate", onNavigate);
+      window.removeEventListener("scrollend", unlock);
+    };
+  }, []);
+
+  // Section headings rise into place once, when they first enter the viewport (journey.css, motion allowed only).
+  useEffect(() => {
+    const targets = document.querySelectorAll(".journey-title, .atelier-band-head h2, .journey-eyebrow, .atelier-band-head .step");
+    const io = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }),
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    targets.forEach(t => { t.classList.add("reveal"); io.observe(t); });
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -77,12 +106,7 @@ export default function App() {
 
         <DetailSection caseData={caseData} />
       </main>
-      <footer className="border-t border-[#283E5C] bg-[#152438] py-8 text-xs text-[#8BA2C1]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono">
-          <div>Business Analyst Studio · portfolio de Christopher Fordant</div>
-          <div>Cas fictif d'assurance · données et formules simulées</div>
-        </div>
-      </footer>
+      <JourneyFooter onAbout={() => setIsAboutOpen(true)} />
     </div>
   );
 }

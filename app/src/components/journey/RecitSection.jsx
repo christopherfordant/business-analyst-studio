@@ -171,7 +171,7 @@ export function RecitSection({
           {CASE_STUDY_METADATA.approachSteps.map((step) => (
             <div
               key={step.num}
-              className="p-5 rounded-2xl bg-[#152438] border border-[#283E5C] space-y-2"
+              className="approach-card p-5 rounded-2xl bg-[#152438] border border-[#283E5C] space-y-2"
             >
               <div className="font-mono text-xl font-bold text-[#F0F6FC]/40">
                 {step.num}
