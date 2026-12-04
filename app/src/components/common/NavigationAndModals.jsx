@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { useSlidingPill } from "@/lib/useSlidingPill";
-import { announceNavigation } from "@/lib/scrollToSection";
-import { BarChart3, BookOpen, Box, FileSearch, HelpCircle, RotateCcw, ShieldCheck, ExternalLink } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -11,16 +10,8 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
-// Single journey (DEC-025): le cas → l'atelier → le pilotage → le détail. The A/B composition switch is gone.
-export const JOURNEY_STEPS = [
-  { id: "section-overview", num: "01", name: "Le cas", label: "1 · Le cas", icon: BookOpen },
-  { id: "section-atelier", num: "02", name: "L'atelier", label: "2 · L'atelier", icon: Box },
-  { id: "section-pilotage", num: "03", name: "Le pilotage", label: "3 · Le pilotage", icon: BarChart3 },
-  { id: "section-detail", num: "04", name: "Le détail", label: "4 · Le détail", icon: FileSearch },
-];
-
 // Reading progress, written straight to a transform (no React render per scroll event).
-function ScrollProgress() {
+export function ScrollProgress() {
   const bar = useRef(null);
   useEffect(() => {
     let frame = 0;
@@ -36,85 +27,6 @@ function ScrollProgress() {
     return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(frame); };
   }, []);
   return <div ref={bar} className="header-progress" aria-hidden="true"><span /></div>;
-}
-
-export function JourneyHeader({ activeSection, onResetSimulation, isAboutOpen, setIsAboutOpen }) {
-  const atelierHref = `${import.meta.env.BASE_URL}atelier/`;
-  const desktopNav = useRef(null);
-  const mobileNav = useRef(null);
-  useSlidingPill(desktopNav, activeSection);
-  useSlidingPill(mobileNav, activeSection);
-  return (
-    <header
-      data-testid="persistent-header"
-      className="journey-header sticky top-0 z-50 w-full border-b bg-[#101B2A]/90 border-[#283E5C] text-[#F0F6FC]"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
-        <a href="#section-overview" className="brand focus-ring" aria-label="Business Analyst Studio, retour au début">
-          <span className="brand-mark" aria-hidden="true">BA</span>
-          <span>
-            <span className="flex items-center gap-2">
-              <span className="brand-word">studio.ba<span className="caret" aria-hidden="true" /></span>
-              <span data-testid="compliance-badge-header" className="live-badge">
-                <span className="live-dot" aria-hidden="true" />
-                Cas fictif · Données simulées
-              </span>
-            </span>
-            <span className="hidden sm:block text-[11px] truncate text-[#8BA2C1]">Gestion des sinistres simples</span>
-          </span>
-        </a>
-
-        <nav ref={desktopNav} aria-label="Parcours" className="journey-steps pill-track">
-          {JOURNEY_STEPS.map(({ id, num, name, label, icon: Icon }) => (
-            <a key={id} href={`#${id}`} data-testid={`nav-${id}`} aria-label={label} aria-current={activeSection === id ? "true" : undefined} onClick={() => announceNavigation(id)} className="focus-ring">
-              <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="step-num">{num}</span>
-              <span>{name}</span>
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2 sm:gap-3">
-          <a href={atelierHref} data-testid="open-standalone-atelier" className="header-ghost hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#283E5C] text-xs font-medium focus-ring">
-            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Atelier seul</span>
-          </a>
-          <button
-            type="button"
-            data-testid="modal-about-trigger"
-            onClick={() => setIsAboutOpen(true)}
-            aria-label="À propos du projet"
-            className="header-ghost p-2 rounded-lg border flex items-center justify-center border-[#283E5C] text-[#8BA2C1] focus-ring"
-          >
-            <HelpCircle className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-
-      <div className="journey-steps-mobile items-center justify-between">
-        <nav ref={mobileNav} aria-label="Parcours (mobile)" className="flex items-center gap-1 pill-track">
-          {JOURNEY_STEPS.map(({ id, num, name, label }) => (
-            <a key={id} href={`#${id}`} data-testid={`mobile-nav-${id}`} aria-label={label} aria-current={activeSection === id ? "true" : undefined} onClick={() => announceNavigation(id)} className="focus-ring">
-              <span className="step-num">{num}</span> {name}
-            </a>
-          ))}
-        </nav>
-        <button
-          type="button"
-          data-testid="header-sim-reset-btn"
-          onClick={onResetSimulation}
-          className="flex items-center gap-1 text-[11px] px-2 py-0.5 rounded border border-[#283E5C] text-[#8BA2C1] hover:bg-[#152438]"
-          title="Réinitialiser les paramètres à l'état initial"
-        >
-          <RotateCcw className="w-3 h-3" aria-hidden="true" />
-          <span>Reset</span>
-        </button>
-      </div>
-
-      <ScrollProgress />
-      <AboutDialog isOpen={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
-    </header>
-  );
 }
 
 export function AboutDialog({ isOpen, onClose }) {

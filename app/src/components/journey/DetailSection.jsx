@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { useSlidingPill } from "@/lib/useSlidingPill";
-import { scrollToSection } from "@/lib/scrollToSection";
+import { goTo as routeTo } from "@/lib/router";
+import { PageHeader } from "@/components/app/AppShell";
 import { FileText, GitBranch, ListChecks, Scale, ArrowRight } from "lucide-react";
 import asIsPng from "../../../../docs/cas-sinistres/bpmn/as-is.png";
 import toBePng from "../../../../docs/cas-sinistres/bpmn/to-be.png";
@@ -14,14 +15,14 @@ const BPMN = {
   "to-be": { src: toBePng, alt: "Processus TO-BE en BPMN : déclaration en ligne, pré-remplissage et contrôle de complétude par l'outil, relance automatique, le gestionnaire contrôle, instruit et décide, le responsable valide au-dessus du seuil, l'outil notifie après relecture.", caption: "TO-BE : 24 minutes de temps gestionnaire par dossier ; l'instruction et la décision restent humaines." },
 };
 
-const goTo = scrollToSection;
+const goTo = routeTo;
 
 function Heading({ icon: Icon, children, id }) {
   return (
-    <h3 id={id} className="flex items-center gap-2 text-xl sm:text-2xl font-serif font-bold text-[#F0F6FC]">
+    <h2 id={id} className="section-title detail-heading">
       <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
       {children}
-    </h3>
+    </h2>
   );
 }
 
@@ -31,20 +32,25 @@ export function DetailSection({ caseData }) {
   useSlidingPill(bpmnTrack, view);
   const best = Math.max(...OPTIONS.filter(o => !o.failed).map(o => optionScore(o)));
   return (
-    <section id="section-detail" aria-labelledby="detail-title" className="journey-surface text-[#F0F6FC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 detail-stack">
-        <header className="max-w-3xl">
-          <p className="journey-eyebrow">4 · Le détail</p>
-          <h2 id="detail-title" className="journey-title text-3xl sm:text-4xl mt-2">Du besoin à la décision</h2>
-          <p className="text-sm sm:text-base text-[#8BA2C1] mt-2 leading-relaxed">
-            La recommandation, les options écartées, le processus en BPMN et la traçabilité de chaque besoin jusqu'à l'écran qui le montre.
-            Toutes les données sont fictives.
-          </p>
-        </header>
-
+    <div id="section-detail" className="page">
+      <PageHeader
+        num="04"
+        step="Le détail"
+        titleId="detail-title"
+        title="Du besoin à la décision"
+        lead="La recommandation, les options écartées, le processus en BPMN et la traçabilité de chaque besoin jusqu'à l'écran qui le montre. Toutes les données sont fictives."
+      />
+      <div className="detail-layout">
+      <nav className="detail-toc" aria-label="Sur cette page">
+        <p className="detail-toc-title">Sur cette page</p>
+        {[["detail-recommendation-title", "Recommandation"], ["detail-options", "Options comparées"], ["detail-bpmn", "Processus BPMN"], ["detail-traceability", "Traçabilité"], ["detail-documents", "Documents"]].map(([id, label]) => (
+          <a key={id} href={`#${id}`} onClick={e => { e.preventDefault(); goTo(id); }} className="focus-ring">{label}</a>
+        ))}
+      </nav>
+      <div className="detail-main">
         {/* Recommendation */}
         <div className="reco-card" data-testid="detail-recommendation">
-          <p className="text-xs font-mono uppercase tracking-wider text-[#6DDCCF]">Recommandation</p>
+          <h2 id="detail-recommendation-title" className="reco-label">Recommandation</h2>
           <p className="text-lg sm:text-2xl font-serif font-bold mt-2 leading-snug">
             Un pilote de 6 mois sur 100 dossiers par mois, à condition qu'un plan de réaffectation du temps libéré soit approuvé avant le démarrage.
           </p>
@@ -59,7 +65,7 @@ export function DetailSection({ caseData }) {
         </div>
 
         {/* Options */}
-        <div className="space-y-4">
+        <div className="page-section">
           <Heading icon={Scale} id="detail-options">Options comparées</Heading>
           <p className="text-sm text-[#8BA2C1] max-w-3xl">
             Deux critères sont éliminatoires : {KNOCKOUTS.map(k => `${k.id}, ${k.label.toLowerCase()}`).join(" ; ")}.
@@ -99,7 +105,7 @@ export function DetailSection({ caseData }) {
         </div>
 
         {/* BPMN */}
-        <div className="space-y-4">
+        <div className="page-section">
           <Heading icon={GitBranch} id="detail-bpmn">Processus en BPMN 2.0</Heading>
           <div ref={bpmnTrack} className="bpmn-switch pill-track flex gap-2" role="group" aria-label="Choisir le processus">
             {Object.keys(BPMN).map(k => (
@@ -122,7 +128,7 @@ export function DetailSection({ caseData }) {
         </div>
 
         {/* Traceability */}
-        <div className="space-y-4">
+        <div className="page-section">
           <Heading icon={ListChecks} id="detail-traceability">Matrice de traçabilité</Heading>
           <p className="text-sm text-[#8BA2C1] max-w-3xl">Chaque besoin mène à une user story, à l'indicateur qui la mesure et à l'endroit de la démo qui la montre.</p>
           <div className="journey-table-wrap">
@@ -151,7 +157,7 @@ export function DetailSection({ caseData }) {
         </div>
 
         {/* Documents */}
-        <div className="space-y-4">
+        <div className="page-section">
           <Heading icon={FileText} id="detail-documents">Documents du cas</Heading>
           <ul className="detail-docs" data-testid="case-documents">
             {caseData.sources.map(s => (
@@ -164,6 +170,7 @@ export function DetailSection({ caseData }) {
           </ul>
         </div>
       </div>
-    </section>
+      </div>
+    </div>
   );
 }

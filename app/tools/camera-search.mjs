@@ -2,7 +2,7 @@
 import { chromium } from '@playwright/test';
 const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-await page.goto('http://127.0.0.1:5173');
+await page.goto('http://127.0.0.1:5173/#/atelier');
 await page.getByTestId('scene-viewport').scrollIntoViewIfNeeded();
 await page.getByTestId('visual-input-tauxRealisation').fill('100');
 await page.waitForFunction(() => { const e = document.querySelector('[data-testid=scene-viewport]'); return e.__scene && e.dataset.renderState === 'idle'; }, null, { timeout: 30000 });

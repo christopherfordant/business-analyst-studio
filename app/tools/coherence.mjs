@@ -15,7 +15,7 @@ const CASES = [['volume', 400], ['volume', 50], ['tempsInitial', 45], ['tempsIni
   ['coutRecurrent', 500], ['coutRecurrent', 0], ['investissement', 6000], ['investissement', 250], ['tauxRealisation', 60], ['tauxRealisation', 100], ['horizon', 24], ['horizon', 6]];
 const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || ''));
+await page.goto('http://127.0.0.1:5173/' + (process.env.QUERY || '') + '#/atelier');
 await page.getByTestId('scene-viewport').scrollIntoViewIfNeeded();
 const settle = () => page.waitForFunction(() => { const e = document.querySelector('[data-testid=scene-viewport]'); return e?.__scene && e.dataset.renderState === 'idle' && e.dataset.materials === 'ready'; }, null, { timeout: 30000 }).then(() => page.waitForTimeout(300));
 const read = () => page.evaluate(() => {
