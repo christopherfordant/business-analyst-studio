@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { useSlidingPill } from "@/lib/useSlidingPill";
+import { announceNavigation } from "@/lib/scrollToSection";
 import { BarChart3, BookOpen, Box, FileSearch, HelpCircle, RotateCcw, ShieldCheck, ExternalLink } from "lucide-react";
 import {
   Dialog,
@@ -9,48 +11,71 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
-// Single journey (DEC-025): récit → atelier → détail. The A/B composition switch is gone.
+// Single journey (DEC-025): le cas → l'atelier → le pilotage → le détail. The A/B composition switch is gone.
 export const JOURNEY_STEPS = [
-  { id: "section-overview", label: "1 · Le cas", icon: BookOpen },
-  { id: "section-atelier", label: "2 · L'atelier", icon: Box },
-  { id: "section-pilotage", label: "3 · Le pilotage", icon: BarChart3 },
-  { id: "section-detail", label: "4 · Le détail", icon: FileSearch },
+  { id: "section-overview", num: "01", name: "Le cas", label: "1 · Le cas", icon: BookOpen },
+  { id: "section-atelier", num: "02", name: "L'atelier", label: "2 · L'atelier", icon: Box },
+  { id: "section-pilotage", num: "03", name: "Le pilotage", label: "3 · Le pilotage", icon: BarChart3 },
+  { id: "section-detail", num: "04", name: "Le détail", label: "4 · Le détail", icon: FileSearch },
 ];
+
+// Reading progress, written straight to a transform (no React render per scroll event).
+function ScrollProgress() {
+  const bar = useRef(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.current?.style.setProperty("--progress", String(max > 0 ? Math.min(1, scrollY / max) : 0));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(frame); };
+  }, []);
+  return <div ref={bar} className="header-progress" aria-hidden="true"><span /></div>;
+}
 
 export function JourneyHeader({ activeSection, onResetSimulation, isAboutOpen, setIsAboutOpen }) {
   const atelierHref = `${import.meta.env.BASE_URL}atelier/`;
+  const desktopNav = useRef(null);
+  const mobileNav = useRef(null);
+  useSlidingPill(desktopNav, activeSection);
+  useSlidingPill(mobileNav, activeSection);
   return (
     <header
       data-testid="persistent-header"
-      className="sticky top-0 z-50 w-full border-b backdrop-blur-md bg-[#101B2A]/90 border-[#283E5C] text-[#F0F6FC]"
+      className="journey-header sticky top-0 z-50 w-full border-b bg-[#101B2A]/90 border-[#283E5C] text-[#F0F6FC]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center font-bold text-sm tracking-wider shadow-sm bg-[#6DDCCF] text-[#101B2A]" aria-hidden="true">
-            BA
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-xs sm:text-sm tracking-tight font-mono">STUDIO · BA</span>
-              <span data-testid="compliance-badge-header" className="text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-medium border bg-[#152438] text-[#8BA2C1] border-[#283E5C]">
+        <a href="#section-overview" className="brand focus-ring" aria-label="Business Analyst Studio, retour au début">
+          <span className="brand-mark" aria-hidden="true">BA</span>
+          <span>
+            <span className="flex items-center gap-2">
+              <span className="brand-word">studio.ba<span className="caret" aria-hidden="true" /></span>
+              <span data-testid="compliance-badge-header" className="live-badge">
+                <span className="live-dot" aria-hidden="true" />
                 Cas fictif · Données simulées
               </span>
-            </div>
-            <div className="hidden sm:block text-[11px] truncate text-[#8BA2C1]">Gestion des sinistres simples</div>
-          </div>
-        </div>
+            </span>
+            <span className="hidden sm:block text-[11px] truncate text-[#8BA2C1]">Gestion des sinistres simples</span>
+          </span>
+        </a>
 
-        <nav aria-label="Parcours" className="journey-steps">
-          {JOURNEY_STEPS.map(({ id, label, icon: Icon }) => (
-            <a key={id} href={`#${id}`} data-testid={`nav-${id}`} aria-current={activeSection === id ? "true" : undefined} className="focus-ring">
+        <nav ref={desktopNav} aria-label="Parcours" className="journey-steps pill-track">
+          {JOURNEY_STEPS.map(({ id, num, name, label, icon: Icon }) => (
+            <a key={id} href={`#${id}`} data-testid={`nav-${id}`} aria-label={label} aria-current={activeSection === id ? "true" : undefined} onClick={() => announceNavigation(id)} className="focus-ring">
               <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{label}</span>
+              <span className="step-num">{num}</span>
+              <span>{name}</span>
             </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <a href={atelierHref} data-testid="open-standalone-atelier" className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#283E5C] text-xs font-medium hover:bg-[#152438] focus-ring">
+          <a href={atelierHref} data-testid="open-standalone-atelier" className="header-ghost hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#283E5C] text-xs font-medium focus-ring">
             <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Atelier seul</span>
           </a>
@@ -59,7 +84,7 @@ export function JourneyHeader({ activeSection, onResetSimulation, isAboutOpen, s
             data-testid="modal-about-trigger"
             onClick={() => setIsAboutOpen(true)}
             aria-label="À propos du projet"
-            className="p-2 rounded-lg border transition-colors flex items-center justify-center border-[#283E5C] hover:bg-[#152438] text-[#8BA2C1] focus-ring"
+            className="header-ghost p-2 rounded-lg border flex items-center justify-center border-[#283E5C] text-[#8BA2C1] focus-ring"
           >
             <HelpCircle className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -67,9 +92,11 @@ export function JourneyHeader({ activeSection, onResetSimulation, isAboutOpen, s
       </div>
 
       <div className="journey-steps-mobile items-center justify-between">
-        <nav aria-label="Parcours (mobile)" className="flex items-center gap-1">
-          {JOURNEY_STEPS.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} data-testid={`mobile-nav-${id}`} aria-current={activeSection === id ? "true" : undefined} className="focus-ring">{label}</a>
+        <nav ref={mobileNav} aria-label="Parcours (mobile)" className="flex items-center gap-1 pill-track">
+          {JOURNEY_STEPS.map(({ id, num, name, label }) => (
+            <a key={id} href={`#${id}`} data-testid={`mobile-nav-${id}`} aria-label={label} aria-current={activeSection === id ? "true" : undefined} onClick={() => announceNavigation(id)} className="focus-ring">
+              <span className="step-num">{num}</span> {name}
+            </a>
           ))}
         </nav>
         <button
@@ -84,6 +111,7 @@ export function JourneyHeader({ activeSection, onResetSimulation, isAboutOpen, s
         </button>
       </div>
 
+      <ScrollProgress />
       <AboutDialog isOpen={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
     </header>
   );
@@ -122,6 +150,8 @@ export function AboutDialog({ isOpen, onClose }) {
 }
 
 export function ProfileSelector({ profile, setProfile, isA }) {
+  const track = useRef(null);
+  useSlidingPill(track, profile.id);
   const profiles = [
     { id: "recruteur", label: "Recruteur", subtitle: "Synthèse & livrables" },
     { id: "decideur", label: "Décideur", subtitle: "Arbitrages & risques" },
@@ -155,7 +185,7 @@ export function ProfileSelector({ profile, setProfile, isA }) {
           3 modes actifs
         </span>
       </div>
-      <div className="grid grid-cols-3 gap-1.5">
+      <div ref={track} className="grid grid-cols-3 gap-1.5 pill-track">
         {profiles.map((p) => {
           const isSelected = profile.id === p.id;
           return (

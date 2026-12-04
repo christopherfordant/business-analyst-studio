@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { useSlidingPill } from "@/lib/useSlidingPill";
 import {
   Clock,
   ArrowRight,
@@ -13,6 +14,8 @@ import { PROCESS_STEPS } from "@/data/caseStudyData";
 export function ProcessFlowComparator({ isA }) {
   const [viewMode, setViewMode] = useState("compare"); // "as_is", "to_be", "compare"
   const [selectedStep, setSelectedStep] = useState(1);
+  const switchTrack = useRef(null);
+  useSlidingPill(switchTrack, viewMode);
 
   const totalAsIs = PROCESS_STEPS.reduce((acc, s) => acc + s.as_is_time, 0);
   const totalToBe = PROCESS_STEPS.reduce((acc, s) => acc + s.to_be_time, 0);
@@ -60,7 +63,10 @@ export function ProcessFlowComparator({ isA }) {
 
         {/* AS-IS / TO-BE Switch */}
         <div
-          className={`flex items-center p-1 rounded-xl border self-start sm:self-auto ${
+          ref={switchTrack}
+          role="group"
+          aria-label="Vue du processus"
+          className={`pill-track flex items-center p-1 rounded-xl border self-start sm:self-auto ${
             isA
               ? "bg-[#F4F2EA] border-[#DDD8C7]"
               : "bg-[#1B2B40] border-[#283E5C]"
@@ -68,6 +74,7 @@ export function ProcessFlowComparator({ isA }) {
         >
           <button
             data-testid="process-toggle-as-is"
+            aria-pressed={viewMode === "as_is"}
             onClick={() => setViewMode("as_is")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               viewMode === "as_is"
@@ -83,6 +90,7 @@ export function ProcessFlowComparator({ isA }) {
           </button>
           <button
             data-testid="process-toggle-to-be"
+            aria-pressed={viewMode === "to_be"}
             onClick={() => setViewMode("to_be")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               viewMode === "to_be"
@@ -98,6 +106,7 @@ export function ProcessFlowComparator({ isA }) {
           </button>
           <button
             data-testid="process-toggle-compare"
+            aria-pressed={viewMode === "compare"}
             onClick={() => setViewMode("compare")}
             className={`hidden sm:block px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               viewMode === "compare"
