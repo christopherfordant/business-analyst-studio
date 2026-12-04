@@ -19,6 +19,8 @@ Les deux schémas suivent la norme BPMN 2.0. Les fichiers source [as-is.bpmn](bp
 | Informer l'assuré par courrier ou e-mail | Gestionnaire | 3 min | I-4 rédaction manuelle |
 | **Total du temps gestionnaire** | | **30 min** | |
 
+Relu avec les gestionnaires ([compte rendu d'atelier](atelier-gestionnaires.md)) : les 6 minutes de saisie sont réalistes pour un e-mail mais sous-estimées pour un appel ; la moyenne est gardée comme hypothèse et chronométrée séparément pour les deux canaux.
+
 ## TO-BE : cible
 
 ![Processus TO-BE](bpmn/to-be.png)
@@ -45,7 +47,7 @@ Ces 6 minutes, multipliées par 100 dossiers, donnent les **10 heures par mois**
 |---|---|---|
 | RG-01 | Pièces obligatoires par type de sinistre : dégât des eaux → constat amiable ou attestation, photos, facture de réparation ou devis ; bris de glace → photos, facture ou devis. | Fictive, à valider avec le métier |
 | RG-02 | Au-dessus du seuil de délégation du gestionnaire (fixé à 1 500 € dans le cas), le règlement est validé par le responsable de délégation. | Seuil fictif |
-| RG-03 | Une pièce manquante déclenche une relance automatique listant les pièces attendues, puis une seconde relance sans réponse ; au-delà, le dossier est signalé au gestionnaire. Les délais de relance sont à fixer avec le métier. | Délais non inventés |
+| RG-03 | Une pièce manquante déclenche une relance automatique listant les pièces attendues, puis une seconde relance sans réponse ; au-delà, le dossier est signalé au gestionnaire. Les délais de relance se comptent en jours ouvrés ([atelier](atelier-gestionnaires.md), action A-2) ; leurs valeurs sont fixées par le métier. | Délais non inventés |
 | RG-04 | Toute donnée pré-remplie est contrôlée par un gestionnaire avant instruction. | Règle de maîtrise |
 | RG-05 | Aucune notification n'est envoyée sans relecture du gestionnaire ; un refus est toujours motivé. | Règle de maîtrise |
 | RG-06 | Un signal de fraude ou un dommage corporel fait sortir le dossier du circuit simple vers le circuit existant. | Règle d'aiguillage |

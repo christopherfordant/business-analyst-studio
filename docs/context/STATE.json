@@ -5,9 +5,9 @@
     "status": "in_progress",
     "owner": null,
     "lock": null,
-    "last_checkpoint": "PORTFOLIO-02-RECETTE",
+    "last_checkpoint": "PORTFOLIO-02-DEPLOIEMENT",
     "next_task": "TASK-007",
-    "next_action": "Fusionner la PR de la recette (cas-recette) après accord utilisateur ; vérifier le déploiement. Design arrêté à la demande de l'utilisateur (2026-12-04) ; suite : preuves BA manquantes (déploiement, atelier avec les parties prenantes).",
+    "next_action": "Fusionner la PR du déploiement et de l'atelier (cas-deploiement) après accord utilisateur ; vérifier le déploiement. Les trois manques de la revue recruteur (parties prenantes, recette, déploiement) ont chacun un livrable de méthode.",
     "next_phase_authorized": true,
     "updated": "2026-12-04",
     "completed_checkpoints": [
@@ -53,7 +53,8 @@
         "DESIGN-06-COUCHES",
         "DESIGN-06-CAROTTAGE",
         "DESIGN-07-AUDIT",
-        "PORTFOLIO-02-RECETTE"
+        "PORTFOLIO-02-RECETTE",
+        "PORTFOLIO-02-DEPLOIEMENT"
     ],
     "verification_report": "docs/tasks/ATELIER_3D_01.md",
     "external_task": {
