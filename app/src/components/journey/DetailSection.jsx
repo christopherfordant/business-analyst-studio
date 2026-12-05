@@ -55,9 +55,9 @@ export function DetailSection({ caseData }) {
             Un pilote de 6 mois sur 100 dossiers par mois, à condition qu'un plan de réaffectation du temps libéré soit approuvé avant le démarrage.
           </p>
           <dl className="detail-grid-3 mt-6 text-sm">
-            <div><dt>Sous 33,3 % de concrétisation</dt><dd className="mt-1">Chaque mois coûte plus qu'il ne rapporte : arrêter.</dd></div>
+            <div><dt>Sous 33,3 % du temps libéré réaffecté</dt><dd className="mt-1">Chaque mois coûte plus qu'il ne rapporte : arrêter.</dd></div>
             <div><dt>Entre 33,3 % et 61,1 %</dt><dd className="mt-1">Le mois s'équilibre, l'investissement n'est pas remboursé : prolonger et corriger.</dd></div>
-            <div><dt>À partir de 61,1 %</dt><dd className="mt-1">Investissement remboursé en 12 mois : généraliser, si les autres indicateurs suivent.</dd></div>
+            <div><dt>À partir de 61,1 %</dt><dd className="mt-1">Investissement remboursé en 12 mois : étendre l'outil à toutes les équipes, si les autres indicateurs suivent.</dd></div>
           </dl>
           <button type="button" onClick={() => goTo("section-atelier")} className="reco-cta focus-ring">
             Vérifier ces seuils dans l'atelier <ArrowRight className="w-4 h-4" aria-hidden="true" />

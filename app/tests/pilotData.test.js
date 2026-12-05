@@ -49,6 +49,7 @@ test('query 3 (decision) matches the dashboard month by month and gives the same
   close(rows[0].kpi06_trois_derniers_mois, kpis.windows.pilote.fin.kpi06, 0.051);
   close(rows[0].kpi07_trois_derniers_mois, kpis.windows.pilote.fin.kpi07, 0.051);
   assert.equal(kpis.verdict, 'Généraliser');
+  assert.equal(kpis.verdictLabel, "Étendre l'outil à toutes les équipes");
   assert.match(rows[0].decision, /^Généraliser/);
 });
 
@@ -69,6 +70,7 @@ test('decision rule: same data with less reallocation gives "prolonger", without
   const scaled = f => computePilotKpis({ ...data, reaffectations: data.reaffectations.map(r => ({ ...r, heures: r.heures * f })) }, PILOT);
   assert.equal(scaled(0.7).verdict, 'Prolonger et corriger');
   assert.equal(scaled(0).verdict, 'Arrêter');
+  assert.equal(scaled(0).verdictShort, 'Arrêter le pilote');
   const moreCorrections = computePilotKpis({ ...data, corrections: data.dossiers.filter(d => d.pre_rempli).map((d, i) => ({ correction_id: i + 1, dossier_id: d.dossier_id, champ: 'description' })) }, PILOT);
   assert.equal(moreCorrections.verdict, 'Prolonger et corriger');
 });

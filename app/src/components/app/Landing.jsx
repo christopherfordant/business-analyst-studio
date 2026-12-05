@@ -128,7 +128,7 @@ function PilotVisual({ kpis }) {
     <div className="ch-pilot" aria-hidden="true">
       <div className="ch-pilot-head">
         <p className="ch-big">{nf(fin.kpi06)}<small>{"\u00a0%"}</small></p>
-        <p className="ch-verdict">{kpis.verdict}</p>
+        <p className="ch-verdict">{kpis.verdictShort}</p>
       </div>
       <div className="ch-columns">
         {kpis.kpi06Monthly.map((r, i) => (
@@ -184,12 +184,12 @@ export function Landing({ isAboutOpen, setIsAboutOpen }) {
             <p className="hero-meta" data-testid="hero-eyebrow-label">Portfolio de business analyst · cas fictif d'assurance · données simulées</p>
           </div>
           <div className="hero-art">
-            <HeroSculpture kpi06Monthly={kpis.kpi06Monthly} threshold={THRESHOLDS.payback12} verdict={kpis.verdict} kpi06={`${nf(fin.kpi06)}\u00a0%`} />
+            <HeroSculpture kpi06Monthly={kpis.kpi06Monthly} threshold={THRESHOLDS.payback12} verdict={kpis.verdictShort} kpi06={`${nf(fin.kpi06)}\u00a0%`} />
           </div>
         </section>
 
         <section className="statement" aria-label="La conclusion du pilote">
-          <ScrollSentence text={`Six minutes gagnées par dossier ne valent rien tant qu'elles ne sont pas réaffectées. Le pilote en a réaffecté ${nf(fin.kpi06)} %, au-dessus du seuil de 61,1 % : la règle fixée avant le démarrage dit ${kpis.verdict.toLowerCase()}.`} />
+          <ScrollSentence text={`Six minutes gagnées par dossier ne valent rien tant qu'elles ne sont pas réaffectées. Le pilote en a réaffecté ${nf(fin.kpi06)} %, au-dessus du seuil de 61,1 % : la règle fixée avant le démarrage dit : ${kpis.verdictLabel.toLowerCase()}.`} />
         </section>
 
         <section className="parts" aria-labelledby="parts-title">

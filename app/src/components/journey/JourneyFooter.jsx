@@ -49,11 +49,11 @@ export function JourneyFooter({ onAbout }) {
   return (
     <footer ref={root} className="site-footer" data-testid="site-footer">
       <div className="footer-inner">
-        <div className="footer-terminal" aria-label="Verdict du pilote : généraliser, KPI-06 67,6 % au-dessus du seuil de 61,1 %">
+        <div className="footer-terminal" aria-label="Décision du pilote : étendre l'outil à toutes les équipes. 67,6 % du temps libéré a été réaffecté, au-dessus du seuil de 61,1 %. Données fictives.">
           <span className="prompt" aria-hidden="true">$</span>
           <span className="cmd" aria-hidden="true">ba verdict --cas sinistres --pilote 6m</span>
           <span className="out" aria-hidden="true">
-            → <strong>Généraliser</strong> · KPI-06 67,6 % ≥ 61,1 % · données fictives<span className="caret" />
+            → <strong>Étendre l'outil à toutes les équipes</strong> · 67,6 % du temps libéré réaffecté (seuil 61,1 %) · données fictives<span className="caret" />
           </span>
         </div>
       </div>

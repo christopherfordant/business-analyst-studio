@@ -10,7 +10,7 @@ Projet personnel de portfolio de Christopher Fordant. L'assureur et toutes les d
 | **Question** | Un assureur veut outiller le traitement des sinistres habitation simples. Faut-il le faire ? |
 | **Réponse** | Oui, en pilote de 6 mois sur 100 dossiers par mois, à condition qu'un plan de réaffectation du temps libéré soit approuvé avant le démarrage. Une heure gagnée ne vaut de l'argent que si elle est réaffectée. |
 | **Chiffres clés (fictifs)** | 30 → 24 minutes par dossier. Sous 33,3 % de temps réaffecté, chaque mois perd de l'argent ; à partir de 61,1 %, l'investissement est remboursé en 12 mois. |
-| **Preuve** | Six mois de pilote simulés avec une cellule témoin : la règle fixée avant le pilote donne « Généraliser ». Un indicateur qui semble atteint en brut est manqué une fois corrigé par le témoin, et il est signalé. |
+| **Preuve** | Six mois de pilote simulés avec une cellule témoin : la règle fixée avant le pilote donne « Généraliser » : étendre l'outil à toutes les équipes. Un indicateur qui semble atteint en brut est manqué une fois corrigé par le témoin, et il est signalé. |
 | **Livrables** | Cadrage et RACI, compte rendu d'atelier avec les gestionnaires, BPMN AS-IS et TO-BE, 10 user stories, 7 indicateurs, options comparées, plan de recette, plan de déploiement, modèle de données et 3 requêtes SQL, simulateur, tableau de bord |
 | **À lire** | [Synthèse en 2 pages (PDF)](docs/cas-sinistres/synthese-ba.pdf) · [démo](https://christopherfordant.github.io/business-analyst-studio/) · [dossier du cas](docs/cas-sinistres/) |
 
