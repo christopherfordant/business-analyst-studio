@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { CASE_STUDY_METADATA } from "@/data/caseStudyData";
 import { IRRITANTS } from "@/data/cases/sinistresJourney";
 import { IsometricDiagram } from "@/components/journey/IsometricDiagram";
@@ -68,12 +68,13 @@ export function CasPage({ profile, setProfile }) {
       </PageSection>
 
       <PageSection id="cas-methode" title="La démarche" intro={CASE_STUDY_METADATA.contextSummary}>
-        <ol className="steps">
+        <ol className="steps steps-7">
           {CASE_STUDY_METADATA.approachSteps.map(step => (
             <li key={step.num} className="step-card approach-card">
               <span className="step-card-num">{step.num}</span>
               <span className="step-card-title">{step.title}</span>
               <span className="step-card-text">{step.desc}</span>
+              <a href={`https://github.com/christopherfordant/business-analyst-studio/blob/main/docs/cas-sinistres/${step.doc}`} target="_blank" rel="noreferrer" className="method-doc focus-ring" aria-label={`${step.label} (${step.doc}, GitHub)`}>{step.label}<ArrowUpRight className="w-3 h-3" aria-hidden="true" /></a>
             </li>
           ))}
         </ol>

@@ -142,3 +142,12 @@ Passerelle de vérification `tools/gate.mjs` (profils quick/full, shots, diff, d
 
 ## Checkpoint PORTFOLIO-02-SYNTHESE (2026-12-05, Claude)
 Synthèse PDF : section 7 « Du terrain à la mise en service » (atelier, recette, déploiement), toujours 2 pages. Accroche de l'accueil et chiffres du pied de page alignés. Contrôle `pdf` ajouté à la passerelle (2 pages, PDF pas plus ancien que le HTML). Avant la fusion, conseil llm-council (5 conseillers, 5 relectures anonymes, président ; skill installé dans ~/.claude/skills/llm-council, source configurable-council 0.2.2, MIT). Verdict appliqué dans la PR : README « Livrables » à jour, chiffre « 31 cas de test » retiré du pied de page (survente d'un volume fictif), mot « complet » retiré de l'accroche. Recommandation suivante du conseil, non encore validée par l'utilisateur : geler le dépôt et postuler (20 candidatures, règle de réouverture dans STATE.json). Transcription locale : .qa/council/.
+
+## Checkpoint PORTFOLIO-03-RECIT (2026-12-05)
+L'utilisateur lève l'arrêt des retouches et demande d'appliquer celles que le conseil avait écartées. Branche retouches-recit :
+- Synthèse PDF : frise des 7 étapes en tête de la page 1, chacune reliée à son livrable (liens cliquables) ; section 7 marquée « déroulé fictif » et centrée sur l'anomalie AN-02. Toujours 2 pages ; pour tenir, retrait d'une ligne d'exemple du tableau des exigences (US-03) et resserrement de deux phrases.
+- Site : accroche réécrite à partir du problème (30 minutes par dossier, semaines d'attente) plutôt qu'en liste de termes ; « La démarche » passe de 4 étapes génériques à 7 étapes reliées à leurs livrables, sur l'accueil et la page Cas (7 colonnes à partir de 1180 px).
+- README : passerelle de contrôle citée comme recette appliquée au portfolio.
+- Pitchs d'entretien (2 minutes et trois versions de 30 secondes) écrits hors du dépôt, dans le dossier personnel de candidature.
+Passerelle complète au vert ; atelier.spec.js:46 instable une fois (scène 3D non touchée), réussi seul.
+Prochaine action : accord utilisateur pour fusionner.

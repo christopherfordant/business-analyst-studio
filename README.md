@@ -65,6 +65,7 @@ npm ci
 npm run dev          # http://127.0.0.1:5173
 npm test             # contrôles du modèle de calcul
 npx playwright test  # parcours navigateur (Microsoft Edge)
+cd .. && node tools/gate.mjs full   # tous les contrôles, un verdict, journaux dans .qa/
 ```
 
 Tout fonctionne en local, sans compte, sans clé d'API et sans service payant. La 3D vise un ordinateur modeste (carte GTX 1050, environ 60 images par seconde mesurées) et bascule vers un tableau si la carte graphique est indisponible.
@@ -73,7 +74,7 @@ Tout fonctionne en local, sans compte, sans clé d'API et sans service payant. L
 
 J'ai utilisé des assistants IA (Claude Code, Codex, ChatGPT) pour produire et relire. J'ai fixé les objectifs, les contraintes et les critères d'acceptation de chaque étape, tranché les arbitrages ci-dessus et validé chaque livraison avant de l'intégrer. Les assistants ont écrit l'essentiel du code et les premiers jets des documents ; ChatGPT a aussi joué un recruteur critique, et ses remarques ont été traitées comme des propositions, pas comme des validations.
 
-Ce qui permet de vérifier le travail sans croire personne sur parole : les tests automatisés (calculs, requêtes SQL comparées au tableau de bord, parcours dans le navigateur), le registre des décisions et les règles de travail imposées aux assistants ([AGENTS.md](AGENTS.md), [protocols/](protocols/)).
+Ce qui permet de vérifier le travail sans croire personne sur parole : les tests automatisés (calculs, requêtes SQL comparées au tableau de bord, parcours dans le navigateur), le registre des décisions et les règles de travail imposées aux assistants ([AGENTS.md](AGENTS.md), [protocols/](protocols/)). La même logique de recette s'applique au portfolio lui-même : une passerelle de contrôle ([docs/tasks/QA_GATE.md](docs/tasks/QA_GATE.md)) refuse une livraison si un lien est mort, si la synthèse dépasse 2 pages ou si le PDF est plus ancien que sa source. La plupart de ces contrôles ont été éprouvés en y injectant volontairement la panne qu'ils doivent détecter.
 
 ## Limites connues
 

@@ -7,7 +7,7 @@
     "lock": null,
     "last_checkpoint": "PORTFOLIO-02-SYNTHESE",
     "next_task": "TASK-007",
-    "next_action": "PR #25 fusionnée après le conseil llm-council (2026-12-05). Recommandation du conseil, à confirmer par l'utilisateur : geler le dépôt jusqu'à 20 candidatures envoyées ; rouvrir seulement si un vrai recruteur soulève deux fois la même objection, ou si les 20 candidatures restent sans réponse (revoir alors le CV d'abord).",
+    "next_action": "PR retouches-recit ouverte (récit de bout en bout : frise des 7 étapes, accroche centrée sur le problème, histoire AN-02, passerelle citée dans le README). Prochaine action : accord utilisateur pour fusionner, puis vérifier avec node tools/gate.mjs deploy. L'utilisateur a levé le gel des retouches le 2026-12-05.",
     "next_phase_authorized": true,
     "updated": "2026-12-04",
     "completed_checkpoints": [

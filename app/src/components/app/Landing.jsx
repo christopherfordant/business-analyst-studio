@@ -14,7 +14,8 @@ import { PROCESS_STEPS } from "@/data/caseStudyData";
 import "./app.css";
 
 const REPO = "https://github.com/christopherfordant/business-analyst-studio";
-const PDF = `${REPO}/blob/main/docs/cas-sinistres/synthese-ba.pdf`;
+const DOCS = `${REPO}/blob/main/docs/cas-sinistres`;
+const PDF = `${DOCS}/synthese-ba.pdf`;
 const preview = `${import.meta.env.BASE_URL}previews/atelier-city.jpg`;
 const nf = (v, d = 1) => v.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
@@ -174,7 +175,7 @@ export function Landing({ isAboutOpen, setIsAboutOpen }) {
             <h1 id="hero-title" data-testid="hero-main-title" className="hero-title" aria-label="Outiller la gestion des sinistres : à quelle condition ?"><SplitWords text={"Outiller la gestion des sinistres : à quelle condition ?"} /></h1>
             <p className="hero-answer">
               <strong>Oui, en pilote de 6 mois, si le temps libéré est réaffecté.</strong>{" "}
-              Le travail d'un business analyst sur un assureur fictif : de l'atelier avec les gestionnaires jusqu'au déploiement, en passant par les user stories, la recette, les indicateurs, le SQL et une décision vérifiée.
+              Chez un assureur fictif, un sinistre simple coûte 30 minutes de gestionnaire et des semaines d'attente à l'assuré. Ce cas montre où part ce temps, ce qu'un outil peut en reprendre et à quelle condition il rapporte, de l'atelier avec les gestionnaires jusqu'au déploiement.
             </p>
             <div className="hero-actions">
               <a href={hrefOf("cas")} data-testid="hero-cta-explore-case" className="btn btn-primary focus-ring">Explorer le cas<ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
@@ -228,7 +229,7 @@ export function Landing({ isAboutOpen, setIsAboutOpen }) {
           <h2 id="method-title" className="method-title">La démarche</h2>
           <ol className="method-line">
             {CASE_STUDY_METADATA.approachSteps.map(s => (
-              <li key={s.num}><span className="method-step">{s.title}</span><span className="method-text">{s.desc}</span></li>
+              <li key={s.num}><span className="method-num" aria-hidden="true">{s.num}</span><span className="method-step">{s.title}</span><span className="method-text">{s.desc}</span><a href={`${DOCS}/${s.doc}`} target="_blank" rel="noreferrer" className="method-doc focus-ring" aria-label={`${s.label} (${s.doc}, GitHub)`}>{s.label}<ArrowUpRight className="w-3 h-3" aria-hidden="true" /></a></li>
             ))}
           </ol>
         </section>
