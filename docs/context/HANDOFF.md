@@ -150,4 +150,4 @@ L'utilisateur lève l'arrêt des retouches et demande d'appliquer celles que le 
 - README : passerelle de contrôle citée comme recette appliquée au portfolio.
 - Pitchs d'entretien (2 minutes et trois versions de 30 secondes) écrits hors du dépôt, dans le dossier personnel de candidature.
 Passerelle complète au vert ; atelier.spec.js:46 instable une fois (scène 3D non touchée), réussi seul.
-Prochaine action : accord utilisateur pour fusionner.
+Fusionnée (#26), déploiement vérifié (gate deploy). Ensuite, hors du dépôt : CV ciblé BA/AMOA renvoyant vers la démo et la synthèse PDF, tableau de suivi des candidatures. Prochaine action : candidatures ; dépôt rouvert seulement selon la règle du conseil.
