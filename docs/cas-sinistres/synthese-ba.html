@@ -27,12 +27,27 @@
   .page-break { break-before: page; }
   .ko { color: #9A3412; font-weight: 600; }
   .ok { color: #1F6B45; font-weight: 600; }
+  .frise { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.4mm; list-style: none; padding: 0; margin: 0 0 2.6mm; }
+  .frise li { margin: 0; }
+  .frise a { display: block; border-top: 2px solid #123B32; padding-top: .9mm; color: inherit; text-decoration: none; }
+  .frise b { display: block; font-size: 8pt; color: #123B32; }
+  .frise span { display: block; font-size: 7.2pt; color: #4B6358; line-height: 1.25; }
   .foot { font-size: 7.6pt; color: #4B6358; margin-top: 2.5mm; }
 </style>
 </head>
 <body>
 <h1>Outiller la gestion des sinistres : à quelle condition ?</h1>
-<p class="meta">Synthèse de business analyst · cas fictif d'assureur, données simulées · Business Analyst Studio · dossier complet : github.com/christopherfordant/business-analyst-studio</p>
+<p class="meta">Synthèse de business analyst · cas fictif, données simulées · dossier complet : github.com/christopherfordant/business-analyst-studio</p>
+
+<ol class="frise" aria-label="Les sept étapes du cas, chacune reliée à son livrable">
+  <li><a href="https://github.com/christopherfordant/business-analyst-studio/blob/main/docs/cas-sinistres/cadrage.md"><b>1 Cadrer</b><span>Irritants, RACI</span></a></li>
+  <li><a href="https://github.com/christopherfordant/business-analyst-studio/blob/main/docs/cas-sinistres/atelier-gestionnaires.md"><b>2 Confronter</b><span>Atelier</span></a></li>
+  <li><a href="https://github.com/christopherfordant/business-analyst-studio/blob/main/docs/cas-sinistres/processus.md"><b>3 Modéliser</b><span>BPMN</span></a></li>
+  <li><a href="https://github.com/christopherfordant/business-analyst-studio/blob/main/docs/cas-sinistres/user-stories.md"><b>4 Spécifier</b><span>10 user stories</span></a></li>
+  <li><a href="https://github.com/christopherfordant/business-analyst-studio/blob/main/docs/cas-sinistres/recommandation.md"><b>5 Recommander</b><span>5 options</span></a></li>
+  <li><a href="https://github.com/christopherfordant/business-analyst-studio/blob/main/docs/cas-sinistres/recette.md"><b>6 Recetter</b><span>4 anomalies</span></a></li>
+  <li><a href="https://github.com/christopherfordant/business-analyst-studio/blob/main/docs/cas-sinistres/deploiement.md"><b>7 Déployer</b><span>Bascule</span></a></li>
+</ol>
 
 <div class="answer">
   <p><b>Recommandation.</b> Lancer un pilote de 6 mois sur une cellule de 100 dossiers par mois, à condition qu'un plan de réaffectation du temps libéré soit écrit et approuvé avant le démarrage.</p>
@@ -49,7 +64,7 @@
   <tr><td>I-4 Rédaction manuelle des courriers de décision</td><td>Pas de modèles de courrier partagés</td></tr>
   <tr><td>I-5 Le temps gagné par d'anciens projets n'a jamais été mesuré</td><td>Aucun indicateur de réaffectation défini avant les projets</td></tr>
 </table>
-<p>Ordre de grandeur réel : les assureurs français ont indemnisé près de 4,2 millions de sinistres habitation en 2025, dont 39 % de dégâts des eaux (France Assureurs). La cellule pilote en représente moins de 0,03 % : c'est un test, pas un chiffrage de déploiement.</p>
+<p>Ordre de grandeur réel : 4,2 millions de sinistres habitation indemnisés en France en 2025, dont 39 % de dégâts des eaux (France Assureurs). La cellule pilote en représente moins de 0,03 % : un test, pas un chiffrage.</p>
 
 <h2>2. Le processus cible</h2>
 <div class="two">
@@ -78,7 +93,7 @@
   <tr><td>E. Optimisation organisationnelle sans outil</td><td>67</td><td>Vraie alternative (2 points derrière B dans le pire cas) ; ses mesures sont appliquées aux deux cellules avant le pilote</td></tr>
   <tr class="reco"><td><b>B. Pilote outillé</b></td><td><b>75</b></td><td><b>Recommandée</b> ; reste première dans les 12 déplacements de 10 points de pondération</td></tr>
   <tr><td>C. Généralisation immédiate</td><td>52</td><td>Exposition financière forte avant toute mesure</td></tr>
-  <tr><td>D. Décision automatisée des dossiers simples</td><td>68</td><td>Écartée : critère éliminatoire E1 (décision humaine)</td></tr>
+  <tr><td>D. Décision automatisée</td><td>68</td><td>Écartée : critère éliminatoire E1 (décision humaine)</td></tr>
 </table>
 
 <div class="page-break"></div>
@@ -88,7 +103,6 @@
 <table>
   <tr><th>Besoin</th><th>User story</th><th>Indicateur</th></tr>
   <tr><td>I-1</td><td>US-02 Pré-remplir le dossier (M)</td><td>KPI-01</td></tr>
-  <tr><td>I-1</td><td>US-03 Contrôler la saisie pré-remplie (M)</td><td>KPI-01, KPI-07</td></tr>
   <tr><td>I-2</td><td>US-04 Détecter les pièces manquantes (M)</td><td>KPI-03</td></tr>
   <tr><td>I-3</td><td>US-09 Suivre son dossier en ligne (S)</td><td>KPI-04</td></tr>
   <tr><td>I-5</td><td>US-10 Mesurer le temps de traitement et sa réaffectation (M)</td><td>KPI-01, KPI-06</td></tr>
@@ -113,14 +127,14 @@
   <tr><td>KPI-07 Corrections du pré-remplissage</td><td>7,0 %</td><td>—</td><td>—</td><td>≤ 10 %</td><td class="ok">Atteinte</td></tr>
 </table>
 <p><b>Décision calculée : généraliser.</b> KPI-03 montre pourquoi le témoin est indispensable : la hausse brute (+21,6 points) semble dépasser la cible, mais la cellule sans outil a progressé de 8,8 points. Hors règle de décision, l'écart est signalé avant d'étendre (US-04, US-05).</p>
-<p>Chiffres issus de trois requêtes SQL commentées sur un modèle de 8 tables ; des tests vérifient que le SQL et le tableau de bord de la démo concordent.</p>
+<p>Chiffres issus de trois requêtes SQL commentées sur un modèle de 8 tables ; des tests vérifient que SQL et tableau de bord concordent.</p>
 
-<h2>7. Du terrain à la mise en service</h2>
+<h2>7. Du terrain à la mise en service (déroulé fictif)</h2>
 <table>
   <tr><th>Étape</th><th>Ce qu'elle a apporté</th></tr>
-  <tr><td>Atelier avec les gestionnaires</td><td>Causes racines vérifiées (4 confirmées, 1 nuancée) ; 3 exigences devenues critères d'acceptation ; décision automatique proposée, écartée par le sponsor (E1)</td></tr>
-  <tr><td>Recette</td><td>31 cas de test tracés aux critères, 2 campagnes, 4 anomalies dont un manque de la spécification corrigé avant le lancement ; go avec une réserve mineure</td></tr>
-  <tr><td>Déploiement</td><td>Bascule en deux étapes, sans reprise du stock pour ne pas fausser la mesure ; retour arrière en une heure, répété avant le go</td></tr>
+  <tr><td>Atelier avec les gestionnaires</td><td>Causes racines vérifiées (4 confirmées, 1 nuancée) ; 3 exigences devenues critères d'acceptation ; décision automatique écartée par le sponsor (E1)</td></tr>
+  <tr><td>Recette</td><td>31 cas de test, 2 campagnes. L'anomalie la plus utile (AN-02) venait de la spécification, pas du code : « blessure » écrit dans la description ne sortait pas le dossier du circuit simple. Corrigée par une question obligatoire, retestée ; go avec une réserve mineure</td></tr>
+  <tr><td>Déploiement</td><td>Bascule en deux étapes sans reprise du stock, pour ne pas fausser la mesure ; retour arrière en une heure, répété</td></tr>
 </table>
 
 <h2>8. Risques principaux et limites</h2>

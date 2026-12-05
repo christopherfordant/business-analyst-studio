@@ -8,30 +8,17 @@ export const CASE_STUDY_METADATA = {
   title: "Repenser le parcours d'un sinistre",
   subtitle: "Instruction de déclaration dommages aux biens & conventions d'assurance",
   contextSummary:
-    "Modélisation exploratoire et analyse d'impact d'un parcours de gestion de sinistres habitation simplifié. Réduction hypothétique des goulots d'étranglement administratifs tout en préservant l'écoute humaine des assurés lors des moments critiques.",
+    "Sept étapes, de la première question au pilote. Chaque étape a laissé un livrable dans le dépôt : ouvrez-le pour vérifier.",
   warningNotice:
     "La capacité libérée n'est pas automatiquement une économie encaissée.",
   approachSteps: [
-    {
-      num: "01",
-      title: "Comprendre",
-      desc: "Analyse des irritants types, écoute des scénarios d'appels et identification d'hypothèses de doubles saisies répétitives.",
-    },
-    {
-      num: "02",
-      title: "Modéliser",
-      desc: "Cartographie illustrative du parcours AS-IS, estimation du temps unitaire et identification des points de rupture d'information.",
-    },
-    {
-      num: "03",
-      title: "Comparer",
-      desc: "Confrontation de scénarios cibles TO-BE avec arbitrages coût de mise en place, faisabilité système et charge d'équipe.",
-    },
-    {
-      num: "04",
-      title: "Recommander",
-      desc: "Cadrage d'une trajectoire cible hypothétique (30 min → 24 min), modèle financier sous hypothèses de réallocation et repères d'accompagnement.",
-    },
+    { num: "01", title: "Cadrer", desc: "Problème, irritants, parties prenantes et RACI.", doc: "cadrage.md", label: "Note de cadrage" },
+    { num: "02", title: "Confronter", desc: "Atelier avec les gestionnaires : causes racines vérifiées, un désaccord arbitré.", doc: "atelier-gestionnaires.md", label: "Compte rendu" },
+    { num: "03", title: "Modéliser", desc: "Processus AS‑IS et TO‑BE en BPMN, temps par étape, règles de gestion.", doc: "processus.md", label: "BPMN" },
+    { num: "04", title: "Spécifier", desc: "10 user stories, critères d'acceptation et 7 indicateurs.", doc: "user-stories.md", label: "User stories" },
+    { num: "05", title: "Recommander", desc: "Cinq options notées, un pilote et sa règle de décision fixée d'avance.", doc: "recommandation.md", label: "Recommandation" },
+    { num: "06", title: "Recetter", desc: "Deux campagnes ; une anomalie a révélé un trou dans la spécification.", doc: "recette.md", label: "Plan de recette" },
+    { num: "07", title: "Déployer", desc: "Bascule en deux étapes, retour arrière répété, décision calculée en SQL.", doc: "deploiement.md", label: "Plan de déploiement" },
   ],
 };
 
