@@ -90,7 +90,7 @@ function ReallocationChart({ rows }) {
     return `M${cx - w},${base}V${top + r}Q${cx - w},${top} ${cx - w + r},${top}H${cx + w - r}Q${cx + w},${top} ${cx + w},${top + r}V${base}Z`; };
   return (
     <figure className="pilot-chart" data-testid="chart-kpi06">
-      <figcaption><strong>KPI-06 · Taux de concrétisation, mois par mois</strong><span className="pilot-legend">seuils : équilibre du mois, investissement remboursé en 12 mois</span></figcaption>
+      <figcaption><strong>KPI-06 · Temps libéré réaffecté, mois par mois</strong><span className="pilot-legend">seuils : équilibre du mois, investissement remboursé en 12 mois</span></figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Part des heures libérées réellement réaffectées, de février à juillet 2026 : de ${nf(rows[0].kpi06, 0)} % à ${nf(rows.at(-1).kpi06, 0)} %, seuils à ${nf(THRESHOLDS.breakEven)} % et ${nf(THRESHOLDS.payback12)} %. Valeurs dans le tableau mensuel.`}>
         <rect x={L + band * first} y={Tp} width={band * (rows.length - first)} height={H - Tp - B} fill={COLOR.window} />
         <text x={L + band * first + 4} y={Tp + 11} className="pilot-tick">fenêtre de décision</text>
@@ -151,10 +151,10 @@ export function PilotageSection({ onInject }) {
       <section className="pilot-verdict" data-testid="pilot-verdict" aria-labelledby="pilot-verdict-label">
         <div className="pilot-verdict-main">
           <p id="pilot-verdict-label" className="pilot-verdict-label">Décision calculée sur mai à juillet 2026 · données fictives</p>
-          <p className="pilot-verdict-value" data-testid="pilot-verdict-value">{kpis.verdict}</p>
+          <p className="pilot-verdict-value" data-testid="pilot-verdict-value">{kpis.verdictLabel}</p>
           <p className="text-sm pilot-verdict-note leading-relaxed">
             {kpis.checks.every(c => c.ok)
-              ? "Les quatre conditions de recommandation.md sont remplies."
+              ? `Les quatre conditions fixées avant le pilote sont remplies : la règle de recommandation.md donne « ${kpis.verdict} ».`
               : `Condition non remplie : ${kpis.checks.filter(c => !c.ok).map(c => c.id).join(", ")}.`}
             {missed.length > 0 && <> Cible manquée hors règle de décision, à traiter avant d'étendre : {missed.map(r => `${r.id} (${storiesFor(r.id)})`).join(", ")}.</>}
           </p>

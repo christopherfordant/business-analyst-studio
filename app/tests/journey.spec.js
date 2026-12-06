@@ -110,7 +110,7 @@ test('reduced motion: no smooth scrolling and the 3D scene is reduced', async ({
 test('pilot dashboard shows the figures of the SQL queries and sends the measures to the atelier', async ({ page }) => {
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto('/#/pilotage');
-  await expect(page.getByTestId('pilot-verdict-value')).toHaveText(kpis.verdict);
+  await expect(page.getByTestId('pilot-verdict-value')).toHaveText(kpis.verdictLabel);
   await expect(page.getByTestId('pilot-check-KPI-06')).toContainText(`${fr(kpis.windows.pilote.fin.kpi06)} %`);
   await expect(page.getByTestId('pilot-check-KPI-01')).toContainText(`${fr(kpis.windows.pilote.fin.kpi01)} min`);
   await expect(page.getByTestId('pilot-kpi-table').locator('tbody tr')).toHaveCount(7);
@@ -146,7 +146,7 @@ test('living design: the sidebar pill follows the active page, footer complete, 
 
   // Header: the prompt names the page, the status line shows the computed decision.
   await expect(page.locator('.term-page')).toHaveText('pilotage');
-  await expect(page.getByTestId('persistent-header').locator('.status-seg.is-verdict')).toContainText(kpis.verdict);
+  await expect(page.getByTestId('persistent-header').locator('.status-seg.is-verdict')).toContainText(kpis.verdictShort);
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('.pilot-verdict'), '::before').display)).toBe('none');

@@ -30,7 +30,7 @@ export default function App() {
   const [profileId, setProfileId] = useState("recruteur");
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const profile = useMemo(() => PROFILES.find(p => p.id === profileId) || PROFILES[0], [profileId]);
-  const verdict = useMemo(() => computePilotKpis(generatePilotData(), PILOT).verdict, []);
+  const verdict = useMemo(() => computePilotKpis(generatePilotData(), PILOT).verdictLabel, []);
   useLivingSurfaces();
   usePrefetchScene();
 

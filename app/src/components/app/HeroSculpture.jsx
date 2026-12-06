@@ -67,8 +67,9 @@ export function HeroSculpture({ kpi06Monthly, threshold, verdict, kpi06 }) {
         <Plate top="url(#sc-gold)" side="#9C8456" rim="#FFF4DC"
           flat={<>
             <rect x="-66" y="-66" width="132" height="132" rx="6" fill="none" stroke="#5A4A2A" strokeOpacity=".35" />
-            <text x="0" y="-4" textAnchor="middle" className="sc-verdict">{verdict.toUpperCase()}</text>
-            <text x="0" y="16" textAnchor="middle" className="sc-rule">KPI-06 {kpi06} ≥ {String(threshold).replace(".", ",")} %</text>
+            <text x="0" y="-14" textAnchor="middle" className="sc-verdict">{verdict.toUpperCase()}</text>
+            <text x="0" y="2" textAnchor="middle" className="sc-rule">à toutes les équipes</text>
+            <text x="0" y="22" textAnchor="middle" className="sc-rule">{kpi06} réaffecté ≥ {String(threshold).replace(".", ",")} %</text>
           </>} />
       ),
     },

@@ -68,10 +68,20 @@ export function buildKpiTable(k, pilot) {
     { id: 'KPI-03', label: 'Dossiers complets au premier dépôt', unit: '%', reference: P.reference.kpi03, fin: P.fin.kpi03, temoin: T.fin.kpi03, effet: k.effect.kpi03.attribuable, effetUnit: 'pts', cible: '+20 pts', ok: k.effect.kpi03.attribuable >= 20, basis: 'effet' },
     { id: 'KPI-04', label: 'Appels « où en est mon dossier ? » par dossier', unit: '', reference: P.reference.kpi04, fin: P.fin.kpi04, temoin: T.fin.kpi04, effet: rel('kpi04'), effetUnit: '%', cible: '−40 %', ok: rel('kpi04') <= -40, basis: 'effet' },
     { id: 'KPI-05', label: 'Déclarations en ligne (6e mois)', unit: '%', reference: P.reference.kpi05, fin: lastMonth.kpi05, temoin: T.fin.kpi05, effet: null, cible: '≥ 50 %', ok: lastMonth.kpi05 >= 50, basis: 'mesure' },
-    { id: 'KPI-06', label: 'Taux de concrétisation', unit: '%', reference: 0, fin: P.fin.kpi06, temoin: null, effet: null, cible: `≥ ${fr(THRESHOLDS.payback12)} %`, ok: P.fin.kpi06 >= THRESHOLDS.payback12, basis: 'mesure' },
+    { id: 'KPI-06', label: 'Temps libéré réaffecté (taux de concrétisation)', unit: '%', reference: 0, fin: P.fin.kpi06, temoin: null, effet: null, cible: `≥ ${fr(THRESHOLDS.payback12)} %`, ok: P.fin.kpi06 >= THRESHOLDS.payback12, basis: 'mesure' },
     { id: 'KPI-07', label: 'Correction du pré-remplissage', unit: '%', reference: null, fin: P.fin.kpi07, temoin: null, effet: null, cible: `≤ ${THRESHOLDS.kpi07Max} %`, ok: P.fin.kpi07 <= THRESHOLDS.kpi07Max, basis: 'mesure' },
   ];
 }
+
+/**
+ * The decision rule keeps its business terms (recommandation.md, query 3). Screens show it in plain words,
+ * so a reader who has not opened the case knows what is decided: short form for chips, full form elsewhere.
+ */
+export const VERDICT_TEXT = {
+  'Généraliser': { verdictShort: "Étendre l'outil", verdictLabel: "Étendre l'outil à toutes les équipes" },
+  'Prolonger et corriger': { verdictShort: 'Prolonger le pilote', verdictLabel: 'Prolonger le pilote et corriger' },
+  'Arrêter': { verdictShort: 'Arrêter le pilote', verdictLabel: "Arrêter le pilote, garder l'existant" },
+};
 
 export function computePilotKpis(data, pilot) {
   const facts = dossierFacts(data);
@@ -105,7 +115,7 @@ export function computePilotKpis(data, pilot) {
 
   const P = windows.pilote;
   const checks = [
-    { id: 'KPI-06', label: 'Taux de concrétisation sur les 3 derniers mois', value: kpi06Fin, rule: `≥ ${fr(THRESHOLDS.payback12)} %`, ok: kpi06Fin >= THRESHOLDS.payback12 },
+    { id: 'KPI-06', label: 'Temps libéré réellement réaffecté, sur les 3 derniers mois', value: kpi06Fin, rule: `≥ ${fr(THRESHOLDS.payback12)} %`, ok: kpi06Fin >= THRESHOLDS.payback12 },
     { id: 'KPI-01', label: 'Temps gestionnaire par dossier', value: P.fin.kpi01, rule: `≤ ${THRESHOLDS.kpi01Max} min`, ok: P.fin.kpi01 <= THRESHOLDS.kpi01Max },
     { id: 'KPI-07', label: 'Taux de correction du pré-remplissage', value: P.fin.kpi07, rule: `≤ ${THRESHOLDS.kpi07Max} %`, ok: P.fin.kpi07 <= THRESHOLDS.kpi07Max },
     { id: 'KPI-02', label: 'Délai médian, sans dégradation', value: P.fin.kpi02, rule: `≤ ${P.reference.kpi02} j (référence)`, ok: P.fin.kpi02 <= P.reference.kpi02 },
@@ -114,7 +124,7 @@ export function computePilotKpis(data, pilot) {
   const verdict = checks.every(c => c.ok) ? 'Généraliser' : stop ? 'Arrêter' : 'Prolonger et corriger';
 
   return {
-    monthly, windows, kpi06Monthly, effect, checks, verdict,
+    monthly, windows, kpi06Monthly, effect, checks, verdict, ...VERDICT_TEXT[verdict],
     // What the atelier receives: measured time after correction by the control cell, and the measured rate rounded down to the slider step.
     injection: {
       tempsCible: Math.round(30 + effect.kpi01.attribuable),

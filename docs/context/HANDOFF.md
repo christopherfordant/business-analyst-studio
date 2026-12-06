@@ -151,3 +151,11 @@ L'utilisateur lève l'arrêt des retouches et demande d'appliquer celles que le 
 - Pitchs d'entretien (2 minutes et trois versions de 30 secondes) écrits hors du dépôt, dans le dossier personnel de candidature.
 Passerelle complète au vert ; atelier.spec.js:46 instable une fois (scène 3D non touchée), réussi seul.
 Fusionnée (#26), déploiement vérifié (gate deploy). Ensuite, hors du dépôt : CV ciblé BA/AMOA renvoyant vers la démo et la synthèse PDF, tableau de suivi des candidatures. Prochaine action : candidatures ; dépôt rouvert seulement selon la règle du conseil.
+
+## Checkpoint PORTFOLIO-04-CLARTE-VERDICT (2026-12-05, Claude)
+Demande utilisateur : le verdict « Généraliser » et le code KPI-06 n'étaient pas compréhensibles par un recruteur. Branche clarte-verdict :
+- `computePilotKpis` garde `verdict` (terme de la règle, identique au SQL et à recommandation.md) et ajoute `verdictShort` / `verdictLabel` en clair (`VERDICT_TEXT`) : « Étendre l'outil (à toutes les équipes) », « Prolonger le pilote (et corriger) », « Arrêter le pilote ». Règle de calcul inchangée.
+- Écrans : en-têtes, barre d'état, panneau latéral, sculpture et carotte, accueil, pilotage, détail et pied de page affichent le libellé clair ; KPI-06 accompagné de « temps libéré réaffecté ». Le pilotage cite encore le terme « Généraliser » de la règle.
+- README et synthèse (PDF régénéré, 2 pages) : « généraliser, c'est-à-dire étendre l'outil à toutes les équipes ».
+- Tests mis à jour (libellés) ; passerelle quick et e2e au vert (24/24, 19/19), captures `.qa/shots/verdict` vérifiées en 1440 et 390.
+Non poussé ; fusion et déploiement soumis à l'accord de l'utilisateur.

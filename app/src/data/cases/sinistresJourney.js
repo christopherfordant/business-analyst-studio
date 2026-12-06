@@ -17,7 +17,7 @@ export const KPIS = {
   'KPI-03': 'Dossiers complets au premier dépôt',
   'KPI-04': 'Appels « où en est mon dossier ? »',
   'KPI-05': 'Taux de déclaration en ligne',
-  'KPI-06': 'Taux de concrétisation',
+  'KPI-06': 'Temps libéré réaffecté',
   'KPI-07': 'Corrections du pré-remplissage',
 };
 

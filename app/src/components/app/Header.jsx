@@ -12,7 +12,7 @@ const nf = v => v.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFra
 export function usePilotStatus() {
   return useMemo(() => {
     const k = computePilotKpis(generatePilotData(), PILOT);
-    return { verdict: k.verdict, kpi06: `${nf(k.windows.pilote.fin.kpi06)} %` };
+    return { verdict: k.verdictShort, verdictLabel: k.verdictLabel, kpi06: `${nf(k.windows.pilote.fin.kpi06)} %` };
   }, []);
 }
 
@@ -92,10 +92,10 @@ export function LandingHeader() {
             <a key={p.route} href={hrefOf(p.route)} className="focus-ring"><span className="link-num">{p.num}</span>{p.name}</a>
           ))}
         </nav>
-        <a href={hrefOf("pilotage")} className="verdict-chip focus-ring" aria-label={`Décision du pilote : ${status.verdict}, KPI-06 ${status.kpi06}`}>
+        <a href={hrefOf("pilotage")} className="verdict-chip focus-ring" aria-label={`Décision du pilote : ${status.verdictLabel}, ${status.kpi06} du temps libéré réaffecté`}>
           <span className="live-dot" aria-hidden="true" />
           <span className="verdict-chip-label">{status.verdict}</span>
-          <span className="verdict-chip-value">{status.kpi06}</span>
+          <span className="verdict-chip-value">{status.kpi06} réaffecté</span>
         </a>
         <a href={hrefOf("cas")} className="btn btn-primary btn-sm focus-ring">Ouvrir le cas<ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
         <span className="edge-glow" aria-hidden="true" />
@@ -129,10 +129,10 @@ export function StatusLine() {
   const status = usePilotStatus();
   return (
     <div className="status-line">
-      <a href={hrefOf("pilotage")} className="status-seg is-verdict focus-ring" aria-label={`Décision du pilote : ${status.verdict}`}>
+      <a href={hrefOf("pilotage")} className="status-seg is-verdict focus-ring" aria-label={`Décision du pilote : ${status.verdictLabel}`}>
         <span className="live-dot" aria-hidden="true" />{status.verdict}
       </a>
-      <span className="status-seg is-kpi">KPI-06 <b>{status.kpi06}</b></span>
+      <span className="status-seg is-kpi">Temps réaffecté <b>{status.kpi06}</b></span>
       <span data-testid="compliance-badge-header" className="status-seg is-note">Cas fictif · Données simulées</span>
     </div>
   );

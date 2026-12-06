@@ -56,7 +56,7 @@ export function AppShell({ route, verdict, onReset, isAboutOpen, setIsAboutOpen,
             );
           })}
         </nav>
-        <div className="side-status" aria-label={`Décision calculée : ${verdict}`}>
+        <div className="side-status" aria-label={`Décision calculée : ${verdict}, règle fixée avant le pilote`}>
           <span className="side-status-label"><span className="live-dot" aria-hidden="true" />Décision calculée</span>
           <span className="side-status-value">{verdict}</span>
           <span className="side-status-note">Pilote de 6 mois, données fictives</span>

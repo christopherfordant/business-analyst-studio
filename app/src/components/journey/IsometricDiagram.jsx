@@ -92,7 +92,7 @@ export function IsometricDiagram() {
   const [open, setOpen] = useState(() => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches);
   const stage = useRef(null);
   const list = useRef(null);
-  const verdict = useMemo(() => computePilotKpis(generatePilotData(), PILOT).verdict, []);
+  const verdict = useMemo(() => computePilotKpis(generatePilotData(), PILOT).verdictShort, []);
   const activeLayer = ISOMETRIC_LAYERS.find(l => l.id === activeLayerId) || ISOMETRIC_LAYERS[0];
 
   // The core rises once, on first sight.
@@ -199,7 +199,7 @@ export function IsometricDiagram() {
               <g className="core-flag" aria-hidden="true">
                 <ellipse cx={CX + 18} cy={flagY + 2} rx="9" ry="3" fill="#000" opacity=".3" />
                 <line x1={CX + 18} y1={flagY} x2={CX + 18} y2={flagY - 96} className="core-pole" />
-                <path d={`M${CX + 19},${flagY - 96} h112 l-10 15 l10 15 h-112 z`} className="core-banner" />
+                <path d={`M${CX + 19},${flagY - 96} h132 l-10 15 l10 15 h-132 z`} className="core-banner" />
                 <text x={CX + 28} y={flagY - 76} className="core-banner-text">{verdict}</text>
               </g>
             </g>
